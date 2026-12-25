@@ -6,107 +6,381 @@
 <meta name="robots" content="noindex">
 <title>Samarth Rana · Product work</title>
 <meta name="description" content="Product work by Samarth Rana: decisions, prototypes and case studies.">
+<meta property="og:title" content="Samarth Rana · Product work">
+<meta property="og:description" content="Five products, each turned on one decision: a scholarship portal, a farmer-monitoring platform, a health app, an AI workflow and a CSR dashboard.">
+<meta property="og:url" content="https://samarthrana.github.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A1712">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230A1712%27/%3E%3Cg fill=%27%237DD8AC%27%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%272.2%27/%3E%3Ccircle cx=%2716%27 cy=%2710%27 r=%272.2%27/%3E%3Ccircle cx=%2722%27 cy=%2710%27 r=%272.2%27/%3E%3Ccircle cx=%2710%27 cy=%2716%27 r=%272.2%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%272.2%27/%3E%3Ccircle cx=%2710%27 cy=%2722%27 r=%272.2%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FFFFFF;
-    --ink: #14212B;
-    --muted: #586874;
-    --rule: #DCE3E8;
-    --accent: #0B6E4F;
-    --tint: #EEF6F2;
-    --font: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --bg: #0A1712; --ink: #E6F0EA; --muted: #8DA698; --rule: #1E3329; --deep: #7DD8AC; --dot: #4FA47E; --tint: #12261D;
+    --cap: #A9C2B5; color-scheme: dark;
+    --font: "Epilogue", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font); }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 4.5rem 1.5rem 4rem; }
-  @media (max-width: 600px) { .wrap { padding-top: 2.75rem; } body { font-size: 16px; } }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 300 18px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: var(--deep); text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; border-radius: 4px; }
 
-  header h1 { font-size: 2.6rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 1rem; }
-  .lede { font-size: 1.25rem; line-height: 1.5; margin: 0 0 1.25rem; max-width: 34ch; }
-  .meta { color: var(--muted); margin: 0; }
+  /* one fixed field of points behind the page; shapes are drawn into the right-hand side */
+  canvas#field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+  main { position: relative; z-index: 1; }
+  .col { width: min(560px, 52vw); margin-left: 7vw; }
+  @media (max-width: 900px) { .col { width: auto; margin: 0 6vw; } }
+
+  /* hero */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 10vh 0 12vh; }
+  .name { font-weight: 800; font-size: clamp(2.8rem, 6.4vw, 5.2rem); line-height: .95; letter-spacing: -0.045em; margin: 0 0 1.4rem; }
+  .lede { font-weight: 400; font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.4; margin: 0 0 1.6rem; max-width: 26ch; }
+  .meta { font-size: .95rem; color: var(--muted); margin: 0 0 2rem; }
   .meta a { color: var(--ink); }
+  .cue { font-size: .9rem; color: var(--muted); display: inline-flex; gap: .6rem; align-items: center; }
+  .cue i { width: 1px; height: 34px; background: linear-gradient(var(--muted), transparent); display: inline-block; animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
+  @keyframes cue { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
 
-  section { margin-top: 3.5rem; }
-  .work { list-style: none; margin: 0; padding: 0; }
-  .item { border-top: 1px solid var(--rule); padding: 2rem 0 2.1rem; }
-  .item:last-child { border-bottom: 1px solid var(--rule); }
-  .item h2 { font-size: 1.6rem; line-height: 1.22; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 .55rem; max-width: 30ch; }
-  .what { color: var(--muted); margin: 0 0 .9rem; font-size: .98rem; }
-  .item p.body { margin: 0 0 1rem; max-width: 64ch; }
-  .proof { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
-  .proof a { display: inline-block; padding: .35rem .8rem; border-radius: 6px; background: var(--tint); text-decoration: none; font-weight: 500; font-size: .95rem; }
-  .proof a:hover { background: #DDEFE6; }
-  .note { color: var(--muted); font-size: .92rem; margin: 0; }
+  /* project chapters */
+  .chapter { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 8vh 0; }
+  .hook-m { display: none; font-size: .9rem; color: var(--cap); margin: 0 0 1.6rem; max-width: 34ch; }
+  .fig-m { display: none; font-weight: 800; font-size: 3.2rem; line-height: 1; letter-spacing: -0.04em; color: var(--deep); margin: 0 0 .4rem; }
+  @media (max-width: 900px) { .fig-m { display: block; } .chapter { min-height: auto; padding: 9vh 0; } .hero { justify-content: flex-end; padding-top: 34vh; } .hook-m { display: block; } }
+  .kicker { font-size: .92rem; color: var(--muted); margin: 0 0 .8rem; }
+  .chapter h2 { font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 1.1rem; }
+  .chapter p { margin: 0 0 1rem; }
+  .proof { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+  .proof a { display: inline-block; padding: .5rem 1rem; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 500; font-size: .95rem; transition: transform .2s ease, background .2s; }
+  .proof a:hover { background: var(--deep); color: var(--bg); }
+  .proof a.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+  .proof a.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .note { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
 
-  footer { margin-top: 3rem; color: var(--muted); font-size: .92rem; }
+  /* how I work */
+  .how { padding: 12vh 0 6vh; }
+  .how h2 { font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.35rem); letter-spacing: -0.025em; margin: 0 0 1.6rem; }
+  .how dl { margin: 0; }
+  .how dt { font-weight: 600; margin: 1.3rem 0 .2rem; }
+  .how dd { margin: 0; color: var(--muted); }
+
+  footer { padding: 10vh 0 12vh; }
+  footer h2 { font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -0.04em; line-height: 1; margin: 0 0 1.2rem; }
+  footer p { margin: 0 0 .5rem; }
+  .small { font-size: .85rem; color: var(--muted); margin-top: 2.5rem; }
+
+
+  /* intro: your line rises in from behind masks, then hands over to the field */
+  .intro { position: fixed; inset: 0; z-index: 10; background: var(--bg); display: flex; align-items: center; padding: 0 7vw; cursor: pointer;
+           transition: transform 1s cubic-bezier(.76,0,.24,1); }
+  .intro.out { transform: translateY(-100%); }
+  .intro .lines { font-weight: 800; font-size: clamp(2.6rem, 8vw, 7rem); line-height: 1.02; letter-spacing: -0.045em; color: var(--ink); }
+  .intro .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+  .intro .ln span { display: inline-block; transform: translateY(110%); transition: transform .9s cubic-bezier(.2,.75,.1,1); }
+  .intro.go .ln span { transform: none; }
+  .intro .ln:nth-child(2) span { transition-delay: .12s; } .intro .ln:nth-child(3) span { transition-delay: .24s; }
+  .intro .ln:nth-child(3) span { color: var(--deep); }
+  ::selection { background: var(--deep); color: var(--bg); }
+  .intro .skip { position: absolute; right: 7vw; bottom: 6vh; font-size: .85rem; color: var(--muted); }
+  .proof a { will-change: transform; }
+
+  /* prototype peek: a real recording of the live prototype */
+  .peek { margin: 1.6rem 0 .4rem; border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); background: var(--tint);
+          box-shadow: 0 30px 60px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(125,216,172,.06); position: relative; }
+  .peek video, .peek img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+  .peek figcaption { font-size: .82rem; color: var(--muted); padding: .55rem .9rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 1rem; }
+  .peek .live { color: var(--deep); }
+  .peek .live::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--deep); margin-right: .4rem; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  /* the fork: easy path vs what I chose, native <details> */
+  details.fork { margin: 1.2rem 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  details.fork summary { cursor: pointer; list-style: none; padding: .8rem 0; font-weight: 500; font-size: .95rem; color: var(--deep); display: flex; align-items: center; gap: .6rem; }
+  details.fork summary::-webkit-details-marker { display: none; }
+  details.fork summary::before { content: ""; width: 18px; height: 18px; flex: none; border-radius: 50%; border: 1.5px solid var(--deep);
+     background: linear-gradient(var(--deep), var(--deep)) center/8px 1.5px no-repeat, linear-gradient(var(--deep), var(--deep)) center/1.5px 8px no-repeat; transition: transform .3s; }
+  details.fork[open] summary::before { transform: rotate(45deg); }
+  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; padding: 0 0 1.1rem; animation: unfold .45s ease; }
+  @media (max-width: 600px) { .paths { grid-template-columns: 1fr; } }
+  @keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
+  .path { border: 1px solid var(--rule); border-radius: 10px; padding: .75rem .9rem; font-size: .95rem; line-height: 1.5; }
+  .path b { display: block; font-weight: 600; font-size: .8rem; color: var(--muted); margin-bottom: .25rem; }
+  .path.easy { opacity: .75; }
+  .path.easy p { text-decoration: line-through; text-decoration-color: rgba(141,166,152,.55); margin: 0; }
+  .path.chose { border-color: rgba(125,216,172,.45); background: rgba(125,216,172,.06); }
+  .path.chose b { color: var(--deep); }
+  .path p { margin: 0; }
+  .why { grid-column: 1 / -1; margin: 0; font-size: .92rem; color: var(--muted); }
+  .why b { color: var(--ink); font-weight: 600; }
+
+  /* audit replay card */
+  .audit { display: inline-flex; align-items: center; gap: 1.1rem; margin: .4rem 0 1rem; padding: .8rem 1.1rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--tint); }
+  .audit .lab { font-size: .8rem; color: var(--muted); line-height: 1.3; }
+  .audit .nums { position: relative; font-weight: 800; font-size: 2rem; letter-spacing: -0.03em; min-width: 4.2ch; height: 2.3rem; }
+  .audit .n { position: absolute; left: 0; top: 0; transition: opacity .5s, transform .5s; }
+  .audit .after { color: var(--deep); opacity: 0; transform: translateY(12px); }
+  .audit .bar { position: absolute; left: -4%; top: 52%; height: 3px; width: 0; background: #E0796F; border-radius: 2px; transition: width .5s ease .2s; }
+  .audit.run .bar { width: 108%; }
+  .audit.done .before { opacity: 0; transform: translateY(-12px); }
+  .audit.done .bar { opacity: 0; transform: translateY(-12px); transition: opacity .4s, transform .5s; }
+  .audit.done .after { opacity: 1; transform: none; }
+  .audit .tag { font-size: .8rem; color: var(--muted); }
+  .audit.done .tag { color: var(--deep); }
+
+  /* scroll guide: a quiet rail on the left with one dot per project */
+  .rail { position: fixed; left: 2.2vw; top: 50%; transform: translateY(-50%); z-index: 2; display: flex; flex-direction: column; gap: 1.1rem; padding: .6rem 0; }
+  .rail::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+  .rail .fill { position: absolute; left: 5px; top: 0; width: 1px; background: var(--deep); height: 0; transition: height .3s ease; }
+  .rail a { position: relative; display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--muted); font-size: .78rem; }
+  .rail a i { width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--rule); flex: none; transition: all .3s; z-index: 1; }
+  .rail a span { opacity: 0; transform: translateX(-4px); transition: all .25s; white-space: nowrap; background: var(--bg); padding: .1rem .4rem; border-radius: 4px; }
+  .rail a:hover span, .rail a:focus-visible span { opacity: 1; transform: none; }
+  .rail:hover a span { opacity: 1; transform: none; }
+  .rail a.on i { border-color: var(--deep); background: var(--deep); box-shadow: 0 0 0 4px rgba(125,216,172,.15); }
+  .rail a.on { color: var(--ink); }
+  @media (max-width: 1180px) { .rail { display: none; } }
+
+  .dl { display: inline-flex; align-items: center; gap: .5rem; margin-top: .2rem; padding: .55rem 1.05rem; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .92rem;
+        color: var(--bg); background: var(--deep); transition: transform .2s ease, filter .2s; }
+  .dl:hover { filter: brightness(1.08); }
+  .dl svg { width: 15px; height: 15px; }
+  @media (prefers-reduced-motion: reduce) { .peek .live::before, .paths { animation: none; } .audit .n, .audit .bar { transition: none; } }
+
+  /* text sits on a soft wash so dots never fight with words */
+  .col > * { position: relative; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .cue i { animation: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <h1>Samarth Rana</h1>
-    <p class="lede">I decide what to build from user feedback and live data, then build and test it with Claude Code.</p>
-    <p class="meta">Associate Project Manager doing product management on B2B data platforms, Gurugram, India.
-      <a href="https://www.linkedin.com/in/samarth-rana">LinkedIn</a> ·
-      <a href="mailto:samarthrana1608@gmail.com">samarthrana1608@gmail.com</a></p>
-  </header>
-
-  <section aria-label="Selected work">
-    <ol class="work">
-      <li class="item">
-        <h2>Re-ran all 63 indicators when the client doubted one</h2>
-        <p class="what">Farmer-monitoring platform for a global agricultural sustainability programme · 40,000+ farmers</p>
-        <p class="body">Took it from requirements to production in 3–4 weeks with Lovable and Claude Code. After launch, the client questioned a single number. Instead of patching it, I re-ran every indicator with and without the test account: 32 of 63 were showing only test data. In the same pass, the map went from 30 seconds to 1.1.</p>
-        <ul class="proof">
-          <li><a href="https://samarthrana.github.io/idh-prd/idh-case-study.html">Case study</a></li>
-          <li><a href="https://samarthrana.github.io/idh-prd/prd.html">PRD</a></li>
-        </ul>
-      </li>
-
-      <li class="item">
-        <h2>Calculated health statuses instead of letting field workers pick them</h2>
-        <p class="what">Android data-collection app for a public-health non-profit · 5 programmes, Hindi and Gujarati</p>
-        <p class="body">In the old app, field workers chose a child's nutrition status from a dropdown, which let children be misclassified. I designed the app so 13 values, such as WHO growth z-scores and anaemia status, are worked out from the measurements: a 119-screen flow for 3 user roles, offline-first. I then ran the live platform as it grew from 5 to 7 programmes.</p>
-        <ul class="proof">
-          <li><a href="https://samarthrana.github.io/Content-Nav-Chetna/">App flow previews</a></li>
-        </ul>
-      </li>
-
-      <li class="item">
-        <h2>Cut five manual work states to two</h2>
-        <p class="what">Scholarship and mentorship platform · from pre-sales to a signed contract to build</p>
-        <p class="body">Field staff were entering status twice. Three of the five states could be read from the work they were already doing, so the prototype keeps only two exception flags. I triaged 19 client requests over two rounds with a recorded reason for each, and wrote the counting logic for 67 dashboard metrics, which found 7 counting errors in the staging build.</p>
-        <ul class="proof">
-          <li><a href="samavesh-prototype/">Clickable prototype</a></li>
-        </ul>
-        <p class="note">Demo data only. On the login screen, use the demo shortcuts to switch between the four roles.</p>
-      </li>
-
-      <li class="item">
-        <h2>Rebuilt a score-table dashboard around the questions partners actually asked</h2>
-        <p class="what">Impact dashboard for a corporate CSR programme</p>
-        <p class="body">The old dashboard could show a score but not which partner or intervention was falling behind. The new views came from what partner organisations raised at the client's national programme dissemination, and my data-mapping spec made project-level scores computable for the first time. When the client asked whether anyone checked the numbers, I built a daily audit that has since caught 7 faults.</p>
-        <ul class="proof">
-          <li><a href="https://samarthrana.github.io/parivartan-dashboard-/hdfc-case-study.html">Case study</a></li>
-          <li><a href="https://samarthrana.github.io/HDFC-Impact-Dashboard/">Wireframe</a></li>
-        </ul>
-      </li>
-
-      <li class="item">
-        <h2>Built an AI workflow where the checker never wrote what it checks</h2>
-        <p class="what">Claude Code, 8 subagents · bulk partner-data uploads for the farmer programme</p>
-        <p class="body">Specialist agents turned 16 form and bulk-upload specs into one knowledge base, and a separate verifier that wrote none of it ran 27,800+ automated checks against the source files before anyone relied on it.</p>
-      </li>
-    </ol>
+<div class="intro" id="intro" role="presentation">
+  <div class="lines" aria-hidden="true"><span class="ln"><span>Every product</span></span><span class="ln"><span>turns on one</span></span><span class="ln"><span>decision.</span></span></div>
+  <span class="skip">Click to skip</span>
+</div>
+<canvas id="field" aria-hidden="true"></canvas>
+<nav class="rail" aria-label="Projects"><span class="fill" id="railfill"></span>
+  <a href="#portal"><i></i><span>Scholarship portal</span></a>
+  <a href="#farmers"><i></i><span>Farmer platform</span></a>
+  <a href="#health"><i></i><span>Health app</span></a>
+  <a href="#ai"><i></i><span>AI workflow</span></a>
+  <a href="#csr"><i></i><span>CSR dashboard</span></a>
+</nav>
+<main>
+  <section class="hero col" data-shape="5→2" data-cap="Status updates field staff made by hand, cut to two. The other three are read from the work they already do. Ask me why.">
+    <p class="hook-m">Status updates field staff made by hand, cut to two. The other three are read from the work they already do. Ask me why.</p>
+    <h1 class="name">Samarth Rana</h1>
+    <p class="lede">I design products around how people actually work, then build and test them, from the first user conversation to go-live.</p>
+    <p class="meta">Associate Project Manager doing product management on B2B data platforms · Gurugram, India<br>
+      <a href="https://www.linkedin.com/in/samarth-rana">LinkedIn</a> · <a href="mailto:samarthrana1608@gmail.com">samarthrana1608@gmail.com</a></p>
+    <p style="margin:0 0 2.2rem"><a class="dl" href="assets/Samarth_Rana_Resume.pdf" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg>Download resume (PDF)</a></p>
+    <span class="cue"><i></i>Scroll. The field rearranges for each project.</span>
   </section>
 
-  <footer>Client names appear only inside the linked case studies. All prototypes use demo data.</footer>
+  <section class="chapter col reveal" id="portal" data-shape="38" data-cap="Screens in the clickable prototype, across 4 user roles.">
+    <p class="fig-m">38 screens</p>
+    <p class="kicker">Scholarship and mentorship portal · 4 user roles · pre-sales to a signed contract to build</p>
+    <h2>Cut five manual work states to two</h2>
+    <p>I took the whole portal from pre-sales to a signed contract and into build, starting with a 38-screen clickable prototype for students, Fellows, admins and mentors.</p>
+    <p>Field staff were entering status twice. Three of the five states could be read from the work they were already doing, so the portal keeps only two exception flags. I triaged 19 client requests with a recorded reason for each, wrote the counting logic for 67 dashboard metrics, which found 7 counting errors in the staging build, and caught 2 privacy defects before launch.</p>
+    <details class="fork"><summary>The easy path vs what I chose</summary><div class="paths"><div class="path easy"><b>Easy path</b><p>Keep all five work states as statuses that field staff update by hand.</p></div><div class="path chose"><b>What I chose</b><p>Two exception flags; the other three are read from the work already done.</p></div><p class="why"><b>Why:</b> staff were entering status twice. Fewer clicks, fewer wrong statuses.</p></div></details>
+    <figure class="peek"><video muted loop playsinline preload="none" poster="assets/proto-peek.jpg" aria-label="Silent recording of the prototype: login, Fellow dashboard, applications caseload, approvals, students, admin dashboard and student home"><source src="assets/proto-peek.mp4" type="video/mp4"><source src="assets/proto-peek.webm" type="video/webm"></video><figcaption><span class="live">Recorded from the live prototype</span><span>Fellow · Admin · Student views, demo data</span></figcaption></figure>
+    <ul class="proof"><li><a href="samavesh-prototype/">Try the prototype</a></li></ul>
+  </section>
+
+  <section class="chapter col reveal" id="farmers" data-shape="32/63" data-cap="Indicators showing only test data, found when one number was doubted.">
+    <p class="fig-m">32 / 63</p>
+    <p class="kicker">Farmer-monitoring platform · global agricultural sustainability programme · 40,000+ farmers</p>
+    <h2>Re-ran all 63 indicators when the client doubted one</h2>
+    <p>I took it from requirements to production in 3–4 weeks, building with Lovable and Claude Code. After launch the client questioned a single number. Instead of patching it, I re-ran every indicator with and without the test account: 32 of 63 were showing only test data. Earlier, I had cut the map's load time from 30 seconds to 1.1 by rewriting the query behind it.</p>
+    <details class="fork"><summary>The easy path vs what I chose</summary><div class="paths"><div class="path easy"><b>Easy path</b><p>Patch the one indicator the client questioned and move on.</p></div><div class="path chose"><b>What I chose</b><p>Re-run every indicator, with and without the test account.</p></div><p class="why"><b>Result:</b> 32 of 63 were showing only test data. The test data was cleaned out.</p></div></details>
+    <ul class="proof"><li><a href="https://samarthrana.github.io/idh-prd/idh-case-study.html">Case study</a></li><li><a class="ghost" href="https://samarthrana.github.io/idh-prd/prd.html">PRD</a></li></ul>
+  </section>
+
+  <section class="chapter col reveal" id="health" data-shape="13" data-cap="Values calculated from measurements, not picked from a dropdown.">
+    <p class="fig-m">13</p>
+    <p class="kicker">Android data-collection app · public-health non-profit · Hindi and Gujarati</p>
+    <h2>Calculated health statuses instead of letting field workers pick them</h2>
+    <p>In the old app, field workers chose a child's nutrition status from a dropdown, which let children be misclassified. I designed the app so 13 values, such as WHO growth z-scores and anaemia status, are worked out from the measurements: a 119-screen, offline-first flow for 5 programmes and 3 user roles. I then ran the live platform as it grew to 7 programmes.</p>
+    <details class="fork"><summary>The easy path vs what I chose</summary><div class="paths"><div class="path easy"><b>Easy path</b><p>Keep the dropdown: the field worker picks the child's nutrition status.</p></div><div class="path chose"><b>What I chose</b><p>Work out 13 values, such as WHO growth z-scores, from the measurements.</p></div><p class="why"><b>Why:</b> a dropdown lets a tired worker pick the wrong category, and a child can drop out of referral.</p></div></details>
+    <ul class="proof"><li><a href="https://samarthrana.github.io/Content-Nav-Chetna/">App flow previews</a></li></ul>
+  </section>
+
+  <section class="chapter col reveal" id="ai" data-shape="27,800+" data-cap="Checks run by a verifier that wrote none of the files it checked.">
+    <p class="fig-m">27,800+</p>
+    <p class="kicker">Claude Code · 8 subagents · bulk partner-data uploads</p>
+    <h2>Built an AI workflow where the checker never wrote what it checks</h2>
+    <p>Specialist agents turned 16 form and bulk-upload specs into one knowledge base. A separate verifier, which wrote none of it, ran 27,800+ automated checks against the source files before anyone relied on it.</p>
+    <details class="fork"><summary>The easy path vs what I chose</summary><div class="paths"><div class="path easy"><b>Easy path</b><p>Let the same agents that wrote the knowledge base check their own work.</p></div><div class="path chose"><b>What I chose</b><p>A separate verifier that wrote none of it checks every file against the sources.</p></div><p class="why"><b>Why:</b> an author misses its own mistakes. 27,800+ checks ran before the team relied on it.</p></div></details>
+  </section>
+
+  <section class="chapter col reveal" id="csr" data-shape="7" data-cap="Dashboard faults caught by a daily audit I built.">
+    <p class="fig-m">7</p>
+    <p class="kicker">Impact dashboard · corporate CSR programme</p>
+    <h2>Rebuilt a score-table dashboard around the questions partners asked</h2>
+    <p>The old dashboard could show a score but not which partner or intervention was falling behind. The new views came from what partner organisations raised at the client's national programme dissemination, and my data-mapping spec made project-level scores computable for the first time. When the client asked whether anyone checked the numbers, I built a daily audit that has since caught 7 faults.</p>
+    <details class="fork"><summary>The easy path vs what I chose</summary><div class="paths"><div class="path easy"><b>Easy path</b><p>Restyle the existing score tables.</p></div><div class="path chose"><b>What I chose</b><p>Rebuild the views around the questions partners raised, backed by a new data-mapping spec.</p></div><p class="why"><b>Why:</b> the client needed to see which partner or intervention was falling behind, not just a score.</p></div></details>
+    <ul class="proof"><li><a href="https://samarthrana.github.io/parivartan-dashboard-/hdfc-case-study.html">Case study</a></li><li><a class="ghost" href="https://samarthrana.github.io/HDFC-Impact-Dashboard/">Wireframe</a></li></ul>
+  </section>
+
+  <section class="how col reveal" data-shape="✓" data-cap="">
+    <h2>How I work</h2>
+    <dl>
+      <dt>Start from the user and the live data</dt><dd>Field visits, partner reviews and the numbers themselves decide what gets built, not the first request.</dd>
+      <dt>Build it, then prove it</dt><dd>I write the requirements and the flows, build with Claude Code, and test releases before clients see them.</dd>
+      <dt>Check before I trust</dt><dd>A number isn't done until it has been checked against its source.</dd>
+    </dl>
+  </section>
+
+  <footer class="col reveal" data-shape="hi" data-cap="">
+    <h2>Let's talk about your product.</h2>
+    <p><a href="mailto:samarthrana1608@gmail.com">samarthrana1608@gmail.com</a></p>
+    <p><a href="https://www.linkedin.com/in/samarth-rana">linkedin.com/in/samarth-rana</a></p>
+    <p style="margin-top:1.2rem"><a class="dl" href="assets/Samarth_Rana_Resume.pdf" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg>Download resume (PDF)</a></p>
+    <p class="small">Client names appear only inside the linked case studies. All prototypes use demo data.</p>
+  </footer>
 </main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = document.getElementById('field'), ctx = cv.getContext('2d');
+  const sections = [...document.querySelectorAll('[data-shape]')];
+  const css = getComputedStyle(document.documentElement); const C_SHAPE = css.getPropertyValue('--deep').trim(), C_AMB = css.getPropertyValue('--dot').trim(), C_CAP = css.getPropertyValue('--cap').trim();
+  let hold = true; window.releaseField = () => { hold = false; };
+  let W, H, dpr, pts = [], mouse = { x: -9999, y: -9999 }, running = true, current = -1, caption = '', capAlpha = 0, wide = true, t0 = performance.now();
+  let N;
+
+  function sample(text) {
+    const o = document.createElement('canvas'), oc = o.getContext('2d');
+    o.width = W; o.height = H;
+    const area = wide ? { cx: W * 0.78, cy: H * 0.46, w: W * 0.36, h: H * 0.5 } : { cx: W * 0.5, cy: H * 0.2, w: W * 0.84, h: H * 0.2 };
+    let fs = area.h;
+    oc.font = `800 ${fs}px Epilogue, system-ui, sans-serif`;
+    const mw = oc.measureText(text).width;
+    if (mw > area.w) fs = fs * area.w / mw;
+    oc.font = `800 ${fs}px Epilogue, system-ui, sans-serif`;
+    oc.textAlign = 'center'; oc.textBaseline = 'middle'; oc.fillStyle = '#000';
+    oc.fillText(text, area.cx, area.cy);
+    const d = oc.getImageData(0, 0, W, H).data, out = [];
+    const step = Math.max(3, Math.round(fs / 34));
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 128) out.push([x, y]);
+    // shuffle so points travel from everywhere
+    for (let i = out.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  }
+  function setShape(i) {
+    if (i === current) return; current = i;
+    const s = sections[i], tg = sample(s.dataset.shape);
+    caption = s.dataset.cap || ''; capAlpha = 0;
+    pts.forEach((p, k) => {
+      if (k < tg.length) { p.tx = tg[k][0]; p.ty = tg[k][1]; p.shape = true; }
+      else { p.tx = p.hx; p.ty = p.hy; p.shape = false; }
+    });
+  }
+  function init() {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; wide = W > 900;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    N = Math.min(3200, Math.round(W * H / 380));
+    pts = Array.from({ length: N }, () => {
+      const hx = Math.random() * W, hy = Math.random() * H;
+      return { x: Math.random() * W, y: Math.random() * H, hx, hy, tx: hx, ty: hy, shape: false, ph: Math.random() * 6.283, vx: 0, vy: 0 };
+    });
+    const keep = current; current = -1; setShape(Math.max(0, keep));
+    if (reduce) pts.forEach(p => { p.x = p.tx; p.y = p.ty; });
+  }
+  function frame(now) {
+    if (!running) return;
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    // in narrow screens, fade the field out once past the hero so text stays clean
+    const fade = wide ? 1 : Math.max(0, 1 - scrollY / (H * 0.6));
+    for (const p of pts) {
+      const amp = p.shape ? 0.5 : 7;
+      const gx = p.tx + Math.sin(t * .55 + p.ph) * amp, gy = p.ty + Math.cos(t * .5 + p.ph) * amp;
+      if (!hold) { p.vx += (gx - p.x) * 0.035; p.vy += (gy - p.y) * 0.035; }
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 8000) { const f = (8000 - d2) / 8000 * 2.4, d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
+      p.vx *= 0.85; p.vy *= 0.85; p.x += p.vx; p.y += p.vy;
+      const calm = (!p.shape && wide && p.x < W * 0.6) ? 0.35 : 1; // keep the text column quiet
+      ctx.globalAlpha = (p.shape ? 0.95 : 0.22) * fade * calm;
+      ctx.fillStyle = p.shape ? C_SHAPE : C_AMB;
+      ctx.fillRect(p.x - (p.shape ? 1.3 : 1), p.y - (p.shape ? 1.3 : 1), p.shape ? 2.6 : 2, p.shape ? 2.6 : 2);
+    }
+    // caption under the shape (wide screens)
+    if (wide && caption) {
+      capAlpha = Math.min(1, capAlpha + 0.02);
+      ctx.globalAlpha = capAlpha; ctx.fillStyle = C_CAP;
+      ctx.font = '500 16px Epilogue, system-ui, sans-serif'; ctx.textAlign = 'center';
+      wrapText(caption, W * 0.78, H * 0.46 + H * 0.2, W * 0.3, 21);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  function wrapText(text, x, y, maxW, lh) {
+    const words = text.split(' '); let line = '';
+    for (const w of words) { const test = line ? line + ' ' + w : w; if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, y); line = w; y += lh; } else line = test; }
+    ctx.fillText(line, x, y);
+  }
+  function pick() {
+    const mid = innerHeight * 0.5; let best = 0, bestD = Infinity;
+    sections.forEach((s, i) => { const r = s.getBoundingClientRect(); const c = r.top + r.height / 2; const d = Math.abs(c - mid); if (d < bestD) { bestD = d; best = i; } });
+    setShape(best);
+  }
+  addEventListener('scroll', pick, { passive: true });
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(init, 150); });
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+  document.fonts.ready.then(() => { init(); pick(); requestAnimationFrame(frame); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+})();
+</script>
+
+<script>
+(() => {
+  const intro = document.getElementById('intro');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = sessionStorage.getItem('introSeen');
+  function done() { if (!intro || intro.dataset.done) return; intro.dataset.done = 1; intro.classList.add('out'); sessionStorage.setItem('introSeen', '1');
+    window.releaseField && window.releaseField(); setTimeout(() => intro.remove(), 1100); }
+  if (reduce || seen) { intro.remove(); window.releaseField && window.releaseField(); }
+  else {
+    requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add('go')));
+    setTimeout(done, 1900);
+    intro.addEventListener('click', done); addEventListener('keydown', done, { once: true });
+  }
+  // prototype video plays only while on screen
+  const vid = document.querySelector('.peek video');
+  if (vid) {
+    if (reduce) { vid.removeAttribute('loop'); vid.setAttribute('controls', ''); }
+    else new IntersectionObserver(([e]) => { if (e.isIntersecting) { vid.preload = 'auto'; vid.play().catch(() => {}); } else vid.pause(); }, { threshold: .35 }).observe(vid);
+  }
+  // audit replay: 475 -> struck -> 0 when the card scrolls into view
+  const audit = document.querySelector('.audit');
+  if (audit) {
+    const run = () => { audit.classList.add('run'); setTimeout(() => { audit.classList.add('done'); audit.querySelector('.tag').textContent = 'real value, after the audit'; }, reduce ? 0 : 900); };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setTimeout(run, reduce ? 0 : 500); o.disconnect(); } }, { threshold: .9 }).observe(audit);
+  }
+  // scroll guide
+  const railLinks = [...document.querySelectorAll('.rail a')], fill = document.getElementById('railfill');
+  const targets = railLinks.map(a => document.querySelector(a.getAttribute('href')));
+  const onRail = () => {
+    let on = -1; targets.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * .55) on = i; });
+    railLinks.forEach((a, i) => a.classList.toggle('on', i === on));
+    if (fill && on >= 0) { const a = railLinks[on]; fill.style.height = (a.offsetTop + 6) + 'px'; } else if (fill) fill.style.height = '0';
+  };
+  addEventListener('scroll', onRail, { passive: true }); onRail();
+  // magnetic buttons: lean a few pixels toward the cursor
+  if (!reduce && matchMedia('(pointer: fine)').matches) document.querySelectorAll('.proof a').forEach(a => {
+    a.addEventListener('pointermove', e => { const r = a.getBoundingClientRect(); const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      a.style.transform = `translate(${x * .25}px, ${y * .35}px)`; });
+    a.addEventListener('pointerleave', () => { a.style.transform = ''; });
+  });
+})();
+</script>
 </body>
 </html>
