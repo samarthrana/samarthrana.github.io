@@ -70,9 +70,9 @@
       </li>
 
       <li class="item">
-        <h2>Calculated 13 health statuses instead of letting field workers pick them</h2>
+        <h2>Calculated health statuses instead of letting field workers pick them</h2>
         <p class="what">Android data-collection app for a public-health non-profit · 5 programmes, Hindi and Gujarati</p>
-        <p class="body">In the old app, field workers chose a child's nutrition status from a dropdown, and that was the biggest source of misclassification. I designed the app so statuses like WHO growth z-scores are worked out from the measurements: a 119-screen flow for 3 user roles, offline-first. I then ran the live platform as it grew from 5 to 7 programmes.</p>
+        <p class="body">In the old app, field workers chose a child's nutrition status from a dropdown, which let children be misclassified. I designed the app so 13 values, such as WHO growth z-scores and anaemia status, are worked out from the measurements: a 119-screen flow for 3 user roles, offline-first. I then ran the live platform as it grew from 5 to 7 programmes.</p>
         <ul class="proof">
           <li><a href="https://samarthrana.github.io/Content-Nav-Chetna/">App flow previews</a></li>
         </ul>
@@ -81,7 +81,7 @@
       <li class="item">
         <h2>Cut five manual work states to two</h2>
         <p class="what">Scholarship and mentorship platform · from pre-sales to a signed contract to build</p>
-        <p class="body">Field staff were entering status twice. Three of the five states could be read from the work they were already doing, so the prototype keeps only two exception flags. I triaged 19 client requests over two rounds with a recorded reason for each, and checked 67 dashboard metrics against the staging build.</p>
+        <p class="body">Field staff were entering status twice. Three of the five states could be read from the work they were already doing, so the prototype keeps only two exception flags. I triaged 19 client requests over two rounds with a recorded reason for each, and wrote the counting logic for 67 dashboard metrics, which found 7 counting errors in the staging build.</p>
         <ul class="proof">
           <li><a href="samavesh-prototype/">Clickable prototype</a></li>
         </ul>
@@ -91,7 +91,7 @@
       <li class="item">
         <h2>Rebuilt a score-table dashboard around the questions partners actually asked</h2>
         <p class="what">Impact dashboard for a corporate CSR programme</p>
-        <p class="body">The old dashboard could show a score but not which partner or intervention was falling behind. The new views came from what partner organisations raised at the client's national review, and my data-mapping spec made project-level scores computable for the first time. When the client asked whether anyone checked the numbers, I built a daily audit that has since caught 7 faults.</p>
+        <p class="body">The old dashboard could show a score but not which partner or intervention was falling behind. The new views came from what partner organisations raised at the client's national programme dissemination, and my data-mapping spec made project-level scores computable for the first time. When the client asked whether anyone checked the numbers, I built a daily audit that has since caught 7 faults.</p>
         <ul class="proof">
           <li><a href="https://samarthrana.github.io/parivartan-dashboard-/hdfc-case-study.html">Case study</a></li>
           <li><a href="https://samarthrana.github.io/HDFC-Impact-Dashboard/">Wireframe</a></li>
@@ -99,9 +99,9 @@
       </li>
 
       <li class="item">
-        <h2>Built an AI workflow where the checker never grades its own work</h2>
-        <p class="what">Claude Code, 8 subagents · partner-data uploads for the farmer platform</p>
-        <p class="body">Specialist agents turned 16 form and bulk-upload specs into one knowledge base, and a separate verifier checked every file it did not write: 27,800+ automated checks against the source files before anyone relied on it.</p>
+        <h2>Built an AI workflow where the checker never wrote what it checks</h2>
+        <p class="what">Claude Code, 8 subagents · bulk partner-data uploads for the farmer programme</p>
+        <p class="body">Specialist agents turned 16 form and bulk-upload specs into one knowledge base, and a separate verifier that wrote none of it ran 27,800+ automated checks against the source files before anyone relied on it.</p>
       </li>
     </ol>
   </section>
