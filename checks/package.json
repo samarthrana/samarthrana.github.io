@@ -12,6 +12,8 @@
     "check:dead-css": "node dead-css.mjs",
     "check:js-off": "node js-off.mjs",
     "check:behaviour": "node behaviour.mjs",
+    "check:head": "node head.mjs",
+    "og": "node og.mjs",
     "check": "node run.mjs"
   },
   "devDependencies": {

@@ -12,9 +12,9 @@ export const PAGES = [
 
 export const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
 
-/** Pages named on the command line (any part of the path), or all of them: `node a11y.mjs idh`. */
+/** Pages named on the command line (any part of the path; `/` alone means the hub), or all of them: `node a11y.mjs idh`. */
 export function selected(args = process.argv.slice(2)) {
-  const pages = args.length ? PAGES.filter((page) => args.some((arg) => page.path.includes(arg))) : PAGES;
+  const pages = args.length ? PAGES.filter((page) => args.some((arg) => (arg === '/' ? page.path === '/' : page.path.includes(arg)))) : PAGES;
   if (!pages.length) throw new Error(`No page matches: ${args.join(' ')}`);
   return pages;
 }
