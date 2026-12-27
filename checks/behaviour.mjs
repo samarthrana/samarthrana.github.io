@@ -1,9 +1,8 @@
 // The hub with JavaScript on: tabbed project viewer, hash and keyboard control, copy-email,
 // the dot field, the facts count-up and the portal recording. DOM state only, no layout.
 import { withPage } from './lib/browser.mjs';
-import { BASE } from './pages.mjs';
+import { BASE, ORDER } from './pages.mjs';
 
-const ORDER = ['portal', 'farmer', 'health', 'ai', 'csr'];
 const EMAIL = 'samarthrana1608@gmail.com';
 
 const problems = [];

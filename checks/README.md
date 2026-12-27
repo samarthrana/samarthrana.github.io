@@ -42,7 +42,7 @@ the app flows) are exempt from `html` and `lint`, but not from `links` or `a11y`
 `{ result, errors }`.
 
 A separate claim check (never-use phrases, client-internal terms, unsupported numbers) lives in
-the private Resume-Building repo, because its term list must not be public.
+a private repo, because its term list must not be public.
 
 ## Baseline 27 Dec
 

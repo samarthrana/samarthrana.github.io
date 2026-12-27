@@ -1,9 +1,8 @@
 // Fails on: a samarthdris URL, an <a href> off the allow-list, a GitHub URL outside
 // samarthrana, a same-origin URL that is not 200, or a console error.
 import { withPage } from './lib/browser.mjs';
-import { BASE, selected } from './pages.mjs';
+import { BASE, SITE, selected } from './pages.mjs';
 
-const LIVE = 'https://samarthrana.github.io';
 const OWN_GITHUB = /^https:\/\/github\.com\/samarthrana(\/|$)/i;
 const OWN_LINKEDIN = /^https:\/\/(www\.)?linkedin\.com\/in\/samarth-rana\/?$/i;
 const origin = new URL(BASE).origin;
@@ -22,7 +21,7 @@ async function status(url) {
 /** Where an <a href> may point: this site, his GitHub, his LinkedIn, or an email address. */
 function allowed(url) {
   const { protocol, origin: target } = new URL(url);
-  return protocol === 'mailto:' || target === origin || target === LIVE || OWN_GITHUB.test(url) || OWN_LINKEDIN.test(url);
+  return protocol === 'mailto:' || target === origin || target === SITE || OWN_GITHUB.test(url) || OWN_LINKEDIN.test(url);
 }
 
 async function problemWith(url, isLink) {
@@ -32,7 +31,7 @@ async function problemWith(url, isLink) {
   if (!protocol.startsWith('http')) return null;
   if (hostname === 'github.com' && !OWN_GITHUB.test(href)) return 'GitHub link outside samarthrana';
   // Our own live URLs (og:image and so on) are checked against the copy being tested.
-  const target = href.startsWith(`${LIVE}/`) ? origin + href.slice(LIVE.length) : href;
+  const target = href.startsWith(`${SITE}/`) ? origin + href.slice(SITE.length) : href;
   if (new URL(target).origin !== origin && hostname !== 'github.com') return null;
   const code = await status(target.split('#')[0]);
   return code === 200 ? null : `returns ${code}`;

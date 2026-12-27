@@ -3,9 +3,8 @@
 // og:title, og:description, og:image:alt or favicon, or an og:image that is not an absolute
 // https://samarthrana.github.io URL, does not load, or is not a 1200×627 PNG.
 // Locally (BASE is not the live site) the og:image is fetched from BASE at the same path.
-import { BASE, selected } from './pages.mjs';
+import { BASE, SITE, selected } from './pages.mjs';
 
-const SITE = 'https://samarthrana.github.io';
 
 /** Width and height from a PNG's IHDR chunk, or null if the bytes are not a PNG. */
 export function pngSize(bytes) {

@@ -3,9 +3,8 @@
 // `hidden` attribute (the skill tags until they are signed off) is exempt, and the controls
 // that only work with JS (tabs, position, build toggles, Next, Copy email) must stay hidden.
 import { withPage } from './lib/browser.mjs';
-import { BASE } from './pages.mjs';
+import { BASE, ORDER } from './pages.mjs';
 
-const ORDER = ['portal', 'farmer', 'health', 'ai', 'csr'];
 const LINKS = [
   'assets/Samarth_Rana_Resume.pdf',
   'https://www.linkedin.com/in/samarth-rana',

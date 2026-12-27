@@ -3,10 +3,9 @@
 // from the page's own og:image URL, so a card can never disagree with its page. Run with the server up.
 import { writeFile } from 'node:fs/promises';
 import { withPage } from './lib/browser.mjs';
-import { BASE, selected } from './pages.mjs';
+import { BASE, SITE, selected } from './pages.mjs';
 import { fileFor } from './serve.mjs';
 
-const SITE = 'https://samarthrana.github.io';
 const MAX_BYTES = 300 * 1024;
 
 const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
