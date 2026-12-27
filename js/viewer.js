@@ -51,6 +51,7 @@ export function initViewer(root) {
     const held = previous?.contains(document.activeElement) ? document.activeElement : null;
     current = id;
     render();
+    reveal(tabs[index]);
     const project = projects[index];
     if (focus) {
       tabs[index].focus();
@@ -64,6 +65,14 @@ export function initViewer(root) {
       project.classList.add('is-entering');
     }
     root.dispatchEvent(new CustomEvent('project:show', { detail: id }));
+  }
+
+  // Where the strip scrolls sideways (phones), bring the selected tab into it. Only the strip moves, never the page.
+  function reveal(tab) {
+    const strip = tablist.getBoundingClientRect();
+    const box = tab.getBoundingClientRect();
+    if (box.left < strip.left) tablist.scrollLeft -= strip.left - box.left;
+    else if (box.right > strip.right) tablist.scrollLeft += box.right - strip.right;
   }
 
   // What the reader (or the caller) asks for; unlike a page load, it is written to the address bar.

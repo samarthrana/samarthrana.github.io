@@ -62,7 +62,20 @@ export function hubProblems() {
   };
   const visible = (selector) => [...document.querySelectorAll(selector)].filter((el) => el.checkVisibility());
 
+  // base.css clips sideways overflow on html and body, so scrollWidth alone can't see it: measure every box.
   if (document.documentElement.scrollWidth > innerWidth + 1) problems.add('page scrolls sideways');
+  const screen = document.documentElement.clientWidth;
+  const scrolls = (el) => ['auto', 'scroll'].includes(getComputedStyle(el).overflowX);
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.tagName === 'CANVAS' || (el.closest('svg') && el.closest('svg') !== el)) continue;
+    const box = el.getBoundingClientRect();
+    if (!box.width || !box.height) continue;
+    // Inside a sideways scroller (the tab strip) a box may sit out of view; the scroller itself is measured.
+    let scroller = el.parentElement;
+    while (scroller && scroller !== document.body && !scrolls(scroller)) scroller = scroller.parentElement;
+    if (scroller && scroller !== document.body) continue;
+    if (box.right > screen + 1 || box.left < -1) problems.add(`off the screen sideways: ${label(el)}`);
+  }
   for (const el of document.querySelectorAll('body *')) {
     const style = getComputedStyle(el);
     if (style.display === 'none' || style.overflowX !== 'visible' || el.tagName === 'CANVAS' || el.closest('svg')) continue;
@@ -111,22 +124,31 @@ export function hubProblems() {
   const inner = { left: barBox.left + parseFloat(barStyle.paddingLeft), right: barBox.right - parseFloat(barStyle.paddingRight) };
   const name = bar.querySelector('.bar__name');
   if (clipped(name, bar) || lines(name) > 1) problems.add('header name truncated or wrapped');
+  // The role shows at every width; it may wrap onto a row of its own, never be cut.
   const role = bar.querySelector('.bar__role');
-  if (role.checkVisibility() && (clipped(role, bar) || lines(role) > 1)) problems.add('header role truncated or wrapped');
-  const items = [name, role, ...bar.querySelector('.bar__actions').children].filter((el) => el.checkVisibility());
-  const boxes = items.map((el) => (el.matches('.bar__name, .bar__role') ? textBox(el) : el.getBoundingClientRect()));
+  if (!role.checkVisibility()) problems.add('header role hidden');
+  else if (clipped(role, bar)) problems.add('header role truncated');
+  // The address that replaces Copy email (clipboard refused) shows in full, on one line.
+  const address = bar.querySelector('a#copy-email');
+  if (address && (clipped(address, bar) || lines(address) > 1)) problems.add('header email address truncated or wrapped');
+  const actions = [...bar.querySelector('.bar__actions').children].filter((el) => el.checkVisibility());
+  const items = [name, role, ...actions].filter((el) => el.checkVisibility());
+  const boxes = items.map((el) => (el.matches('.bar__name, .bar__role, a#copy-email') ? textBox(el) : el.getBoundingClientRect()));
   boxes.forEach((box, i) => {
     if (box.right > inner.right + 1 || box.left < inner.left - 1) problems.add(`header item outside the bar: ${label(items[i])}`);
   });
   for (let i = 0; i < boxes.length; i += 1) {
     for (let j = i + 1; j < boxes.length; j += 1) {
       const [a, b] = [boxes[i], boxes[j]];
-      const sameRow = a.top < b.bottom && b.top < a.bottom;
-      if (!sameRow) problems.add('header items on two rows');
-      else if (a.left < b.right - 1 && b.left < a.right - 1) problems.add(`header items overlap: ${label(items[i])} and ${label(items[j])}`);
+      if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) {
+        problems.add(`header items overlap: ${label(items[i])} and ${label(items[j])}`);
+      }
     }
   }
-  for (const action of items.slice(2)) if (action.checkVisibility() && lines(action) > 1) problems.add(`header button wraps: ${label(action)}`);
+  // The name and the buttons share one row; only the role and the address may take rows of their own.
+  const row = [name, ...actions.filter((el) => el !== address)].map((el) => el.getBoundingClientRect());
+  if (row.some((box) => box.top >= row[0].bottom || box.bottom <= row[0].top)) problems.add('header name and buttons on two rows');
+  for (const action of actions) if (lines(action) > 1) problems.add(`header button wraps: ${label(action)}`);
   return [...problems];
 }
 
@@ -155,6 +177,11 @@ export async function layoutProblems(page) {
     }
   }
   await page.evaluate(() => document.querySelectorAll('.project__tags').forEach((list) => { list.hidden = true; }));
+  // Copied: the button shows its success state for 1.8 s.
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.click('#copy-email');
+  await page.waitForSelector('#copy-email[aria-label="Copied"]');
+  await check('email copied');
   // The clipboard refused: the address replaces the button and must fit the bar too.
   await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); });
   await page.click('#copy-email');
@@ -173,7 +200,15 @@ export async function heightMeasures(page, { tags = false } = {}) {
     measures.push(await page.evaluate(() => {
       scrollTo(0, 0);
       const project = document.querySelector('.project:not([hidden])');
-      return { id: project.id, bottom: Math.ceil(project.querySelector('.project__actions').getBoundingClientRect().bottom), height: innerHeight };
+      // The rule must be met by sizing, never by hiding: the visual and the fork have to be on screen.
+      const shown = (el) => (el?.checkVisibility() ? Math.round(el.getBoundingClientRect().height) : 0);
+      return {
+        id: project.id,
+        bottom: Math.ceil(project.querySelector('.project__actions').getBoundingClientRect().bottom),
+        height: innerHeight,
+        visual: shown(project.querySelector('.project__visual')),
+        fork: shown(project.querySelector('.fork')),
+      };
     }));
   }
   return measures;
@@ -220,6 +255,7 @@ async function main() {
       }, { ...size, reducedMotion: true, blockFonts });
       const line = result.map(({ id, bottom }) => `${id} ${bottom}`).join(' · ');
       const over = result.filter(({ bottom, height }) => bottom > height).map(({ id, bottom, height }) => `one screen: ${id} actions end at ${bottom} px, below the ${height} px screen${tags ? ' (tags shown)' : ''}`);
+      over.push(...result.filter(({ visual, fork }) => !visual || !fork).map(({ id }) => `one screen: ${id} has its visual or fork hidden`));
       report(`height @ ${size.width}×${size.height}${tags ? ', tags shown' : ''}: ${line}`, [...over, ...consoleProblems(errors)]);
     }
   }

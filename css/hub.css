@@ -53,23 +53,31 @@ body {
   display: none;
 }
 
-/* Clipboard refused: the address replaces the button; it may shorten with an ellipsis, nothing else does */
-.bar:has(a#copy-email) .bar__role {
-  display: none;
+/* Clipboard refused: the address replaces the button and gets a row of its own, in full.
+   The bar's buttons become its own items; ::after breaks the line before the address. */
+.bar:has(a#copy-email) {
+  flex-wrap: wrap;
+  gap: 0 var(--s-2);
 }
 
 .bar:has(a#copy-email) .bar__actions {
-  flex-shrink: 1;
-  min-width: 0;
+  display: contents;
+}
+
+.bar:has(a#copy-email) .bar__id {
+  margin-right: auto;
+}
+
+.bar:has(a#copy-email)::after {
+  content: "";
+  flex-basis: 100%;
+  order: 1;
 }
 
 .bar a#copy-email {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
+  order: 2;
+  margin: var(--s-1) 0 0 auto;
   font-size: .875rem;
-  line-height: 22px;
-  text-overflow: ellipsis;
 }
 
 /* Page grid */
@@ -608,6 +616,25 @@ body {
   background: var(--sage);
 }
 
+/* Copied: the envelope turns into a tick, so the success shows even where the button is icon-only */
+#copy-email[aria-label="Copied"] {
+  border-color: var(--mint);
+}
+
+#copy-email[aria-label="Copied"] svg {
+  display: none;
+}
+
+#copy-email[aria-label="Copied"]::before {
+  content: "";
+  width: 12px;
+  height: 7px;
+  margin: -3px 2px 0;
+  border-bottom: 2px solid var(--mint);
+  border-left: 2px solid var(--mint);
+  transform: rotate(-45deg);
+}
+
 /* Footer */
 .site-foot {
   display: flex;
@@ -633,8 +660,58 @@ body {
 
 /* The role line needs about 1260 px with the buttons: below that the name stands alone */
 @media (width <= 1279px) {
+  .bar__id {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
   .bar__role {
+    font-size: .75rem;
+    line-height: 16px;
+  }
+}
+
+/* Short button labels (Resume, icon-only email and LinkedIn) leave the role room beside the name */
+@media (width <= 1059px) {
+  .bar__actions {
+    gap: 6px;
+  }
+
+  .bar .label-long {
     display: none;
+  }
+
+  .label-short {
+    display: inline;
+  }
+
+  .bar .btn {
+    padding-inline: 10px;
+  }
+}
+
+/* Narrow: the role takes a row of its own under the name and the buttons, wrapping if it must */
+@media (width <= 819px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 0 6px;
+  }
+
+  .bar__id,
+  .bar__actions {
+    display: contents;
+  }
+
+  .bar__name {
+    margin-right: auto;
+  }
+
+  .bar__role {
+    flex-basis: 100%;
+    order: 3;
+    margin-top: var(--s-1);
+    white-space: normal;
   }
 }
 
@@ -675,42 +752,8 @@ body {
     --gutter: var(--s-4);
   }
 
-  .bar {
-    gap: var(--s-2);
-  }
-
   .bar__name {
     font-size: 1.125rem;
-  }
-
-  .bar__actions {
-    gap: 6px;
-  }
-
-  .bar .label-long {
-    display: none;
-  }
-
-  .label-short {
-    display: inline;
-  }
-
-  .bar .btn {
-    padding-inline: 10px;
-  }
-
-  /* With the address in the bar, Resume keeps its icon and its name for screen readers only */
-  .bar:has(a#copy-email) .label-short {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .bar a#copy-email {
-    font-size: .8125rem;
   }
 
   .project {
@@ -749,10 +792,6 @@ body {
 
   .bar .btn--primary svg {
     display: none;
-  }
-
-  .bar:has(a#copy-email) .btn--primary svg {
-    display: block;
   }
 }
 

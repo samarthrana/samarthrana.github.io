@@ -148,6 +148,19 @@ await test('Next advances, wraps and keeps keyboard focus on a Next button', asy
   expect('focus', await page.evaluate(() => document.activeElement.closest('article')?.id), 'portal');
 });
 
+await test('on a phone, Next brings the selected tab into the strip without moving the page', async (page, expect) => {
+  await page.evaluate(() => scrollTo(0, document.querySelector('.project__actions').getBoundingClientRect().top + scrollY - 300));
+  for (let i = 0; i < 4; i += 1) await page.locator('.project:not([hidden]) .project__next').evaluate((el) => el.click());
+  await expectProject(page, expect, 'after four Nexts', 'csr');
+  expect('tab inside the strip', await page.evaluate(() => {
+    const strip = document.querySelector('.viewer__tabs').getBoundingClientRect();
+    const tab = document.querySelector('#tab-csr').getBoundingClientRect();
+    return tab.left >= strip.left - 1 && tab.right <= strip.right + 1;
+  }), true);
+  // The strip was scrolled out of view above; revealing the tab must not pull the page back up to it.
+  expect('strip still above the screen', await page.evaluate(() => document.querySelector('.viewer__tabs').getBoundingClientRect().bottom < 0), true);
+}, { width: 390, height: 844 });
+
 await test('the build layer toggles and stays open across projects', async (page, expect) => {
   await page.click('#tab-farmer');
   await page.click('#farmer .build-toggle');
