@@ -839,7 +839,8 @@ body {
    arrives: one project (the #target, else the first), build layers closed, and the tab strip and Copy email held as
    invisible boxes of their real size. The strip's height is its padding and border plus one tab:
    7px padding and 1px border twice, the label line (.9rem × 1.25), 2px, the metric line (.78rem × 1.3).
-   With scripting off none of this applies; if the script fails to load, index.html removes the placeholders. */
+   With scripting off none of this applies. If a script fails to load or throws, its control is still [hidden] at
+   window load, and index.html removes it, so every project shows again. */
 @media (scripting: enabled) {
   .viewer:has(> .viewer__tabs[hidden]) .project:not(:first-of-type, :target),
   .viewer:has(> .viewer__tabs[hidden]):has(> .project:target) .project:first-of-type:not(:target),
