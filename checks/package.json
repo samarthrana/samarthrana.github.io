@@ -11,6 +11,7 @@
     "check:contrast": "node contrast.mjs",
     "check:dead-css": "node dead-css.mjs",
     "check:js-off": "node js-off.mjs",
+    "check:behaviour": "node behaviour.mjs",
     "check": "node run.mjs"
   },
   "devDependencies": {

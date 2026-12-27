@@ -1,0 +1,319 @@
+// The hub with JavaScript on: tabbed project viewer, hash and keyboard control, copy-email,
+// the dot field, the facts count-up and the portal recording. DOM state only, no layout.
+import { withPage } from './lib/browser.mjs';
+import { BASE } from './pages.mjs';
+
+const ORDER = ['portal', 'farmer', 'health', 'ai', 'csr'];
+const EMAIL = 'samarthrana1608@gmail.com';
+
+const problems = [];
+let count = 0;
+
+/** Run one case on a fresh hub page; any failed expectation or console error fails it. */
+async function test(name, fn, { hash = '', init, before, ...options } = {}) {
+  count += 1;
+  const found = [];
+  const expect = (label, actual, wanted) => {
+    const [a, w] = [JSON.stringify(actual), JSON.stringify(wanted)];
+    if (a !== w) found.push(`${label}: got ${a}, expected ${w}`);
+  };
+  try {
+    const { errors } = await withPage(async (page) => {
+      page.setDefaultTimeout(4000);
+      if (init) await page.addInitScript(init);
+      if (before) await before(page);
+      await page.goto(`${BASE}/${hash}`, { waitUntil: 'load' });
+      await fn(page, expect);
+    }, options);
+    // css/hub.css does not exist until the layout task.
+    found.push(...errors.filter((error) => !/404.*\/css\/hub\.css$/.test(error)));
+  } catch (error) {
+    found.push(error.message.split('\n').slice(0, 3).join(' '));
+  }
+  console.log(`${found.length ? 'FAIL' : 'ok  '} ${name}`);
+  for (const problem of found) console.log(`     ${problem}`);
+  if (found.length) problems.push(name);
+}
+
+const state = (page) => page.evaluate(() => ({
+  shown: [...document.querySelectorAll('article.project')].filter((el) => !el.hidden).map((el) => el.id).join(),
+  built: [...document.querySelectorAll('.project:not([hidden]) .project__build')].some((el) => !el.hidden),
+  hash: location.hash,
+  pos: document.querySelector('.viewer__pos').textContent,
+  selected: [...document.querySelectorAll('[role=tab][aria-selected=true]')].map((el) => el.id).join(),
+  focus: document.activeElement === document.body ? '' : document.activeElement.id || document.activeElement.className,
+}));
+
+async function expectProject(page, expect, label, id, built = false) {
+  const { shown, built: isBuilt, hash, pos, selected } = await state(page);
+  expect(label, { shown, built: isBuilt, hash, pos, selected }, {
+    shown: id,
+    built,
+    hash: `#${id}${built ? '-build' : ''}`,
+    pos: `${ORDER.indexOf(id) + 1} of 5`,
+    selected: `tab-${id}`,
+  });
+}
+
+await test('tabs are built with the full ARIA wiring and the JS-only controls appear', async (page, expect) => {
+  await expectProject(page, expect, 'initial', 'portal');
+  const tabs = await page.locator('[role=tablist] > button[role=tab]').evaluateAll((els) => els.map((el) => [
+    el.id, el.type, el.getAttribute('aria-controls'), el.tabIndex,
+    el.querySelector('.tab__label')?.textContent, el.querySelector('.tab__metric')?.textContent,
+  ]));
+  expect('tab ids', tabs.map((t) => t[0]), ORDER.map((id) => `tab-${id}`));
+  expect('first tab', tabs[0], ['tab-portal', 'button', 'portal', 0, 'Scholarship portal', '38 screens']);
+  expect('roving tabindex', tabs.map((t) => t[3]), [0, -1, -1, -1, -1]);
+  expect('panels', await page.locator('article.project').evaluateAll((els) => els.map(
+    (el) => `${el.getAttribute('role')} ${el.getAttribute('aria-labelledby')}`,
+  )), ORDER.map((id) => `tabpanel tab-${id}`));
+  expect('still hidden', await page.locator('.viewer__tabs[hidden], .viewer__pos[hidden], .build-toggle[hidden], .project__next[hidden]').count(), 0);
+  expect('entering on load', await page.locator('.is-entering').count(), 0);
+});
+
+await test('clicking a tab shows that project and focuses the tab', async (page, expect) => {
+  await page.click('#tab-farmer');
+  await expectProject(page, expect, 'farmer', 'farmer');
+  expect('focus', (await state(page)).focus, 'tab-farmer');
+  expect('visible', await page.locator('article.project').evaluateAll((els) => els.filter((el) => el.checkVisibility()).map((el) => el.id)), ['farmer']);
+  expect('fade class', await page.locator('#farmer.is-entering').count(), 1);
+  expect('tabindex', await page.locator('[role=tab][tabindex="0"]').getAttribute('id'), 'tab-farmer');
+});
+
+await test('number and arrow keys change project without moving focus', async (page, expect) => {
+  await page.keyboard.press('3');
+  await expectProject(page, expect, 'key 3', 'health');
+  expect('focus', (await state(page)).focus, '');
+  await page.keyboard.press('5');
+  await page.keyboard.press('ArrowRight');
+  await expectProject(page, expect, 'ArrowRight from csr', 'portal');
+  await page.keyboard.press('ArrowLeft');
+  await expectProject(page, expect, 'ArrowLeft from portal', 'csr');
+  for (const key of ['6', '0', 'Control+1', 'Alt+1', 'Meta+1', 'Shift+ArrowRight', 'Control+ArrowRight']) await page.keyboard.press(key);
+  await expectProject(page, expect, 'ignored keys', 'csr');
+});
+
+await test('arrows, Home and End inside the tablist move focus with the selection', async (page, expect) => {
+  await page.focus('#tab-portal');
+  await page.keyboard.press('ArrowRight');
+  await expectProject(page, expect, 'ArrowRight', 'farmer');
+  expect('focus', (await state(page)).focus, 'tab-farmer');
+  await page.keyboard.press('End');
+  await expectProject(page, expect, 'End', 'csr');
+  await page.keyboard.press('Home');
+  await expectProject(page, expect, 'Home', 'portal');
+  expect('focus after Home', (await state(page)).focus, 'tab-portal');
+});
+
+await test('keys typed into form fields are left alone', async (page, expect) => {
+  await page.evaluate(() => document.body.insertAdjacentHTML('afterbegin', '<input id="i"><textarea id="t"></textarea><select id="s"><option>a</option></select><div id="c" contenteditable><b>x</b></div>'));
+  for (const field of ['#i', '#t', '#s', '#c b']) {
+    await page.focus(field === '#c b' ? '#c' : field);
+    await page.keyboard.press('3');
+    await page.keyboard.press('ArrowRight');
+  }
+  await expectProject(page, expect, 'unchanged', 'portal');
+  expect('typed', await page.inputValue('#i'), '3');
+});
+
+await test('Next advances, wraps and keeps keyboard focus on a Next button', async (page, expect) => {
+  await page.click('#portal .project__next');
+  await expectProject(page, expect, 'next', 'farmer');
+  await page.keyboard.press('Enter');
+  await expectProject(page, expect, 'Enter on the focused Next', 'health');
+  await page.keyboard.press('5');
+  await page.click('#csr .project__next');
+  await expectProject(page, expect, 'wrap', 'portal');
+  expect('focus', await page.evaluate(() => document.activeElement.closest('article')?.id), 'portal');
+});
+
+await test('the build layer toggles and stays open across projects', async (page, expect) => {
+  await page.click('#tab-farmer');
+  await page.click('#farmer .build-toggle');
+  await expectProject(page, expect, 'opened', 'farmer', true);
+  expect('expanded', await page.locator('#farmer .build-toggle').getAttribute('aria-expanded'), 'true');
+  await page.click('#farmer .project__next');
+  await expectProject(page, expect, 'next keeps it open', 'health', true);
+  expect('expanded there', await page.locator('#health .build-toggle').getAttribute('aria-expanded'), 'true');
+  await page.click('#health .build-toggle');
+  await expectProject(page, expect, 'closed', 'health');
+  expect('collapsed', await page.locator('.build-toggle[aria-expanded="true"]').count(), 0);
+});
+
+await test('a #<id>-build link opens that project with the build layer', async (page, expect) => {
+  await expectProject(page, expect, 'load', 'ai', true);
+}, { hash: '#ai-build' });
+
+await test('a #<id> link opens that project', async (page, expect) => {
+  await expectProject(page, expect, 'load', 'csr');
+}, { hash: '#csr' });
+
+for (const hash of ['#foo', '#ai-bogus', '#ai-build-x', '#build-ai', '#%', '#projects']) {
+  await test(`unknown hash ${hash} falls back to the first project`, async (page, expect) => {
+    await expectProject(page, expect, 'load', 'portal');
+  }, { hash });
+}
+
+await test('a hash changed after load is followed; the skip link keeps the current project', async (page, expect) => {
+  const go = async (hash) => {
+    await page.evaluate((value) => new Promise((done) => {
+      addEventListener('hashchange', () => done(), { once: true });
+      location.hash = value;
+    }), hash);
+  };
+  await go('health-build');
+  await expectProject(page, expect, '#health-build', 'health', true);
+  await go('projects');
+  await expectProject(page, expect, '#projects', 'health', true);
+  await go('nonsense');
+  await expectProject(page, expect, '#nonsense', 'portal');
+});
+
+await test('changing project adds no history entries', async (page, expect) => {
+  const before = await page.evaluate(() => history.length);
+  await page.click('#tab-ai');
+  await page.keyboard.press('2');
+  expect('history.length', await page.evaluate(() => history.length), before);
+});
+
+const label = (page) => page.locator('#copy-email').evaluate((el) => [el.textContent.trim(), el.getAttribute('aria-label')]);
+
+await test('copy email writes the address, says Copied for 1.8 s, then restores', async (page, expect) => {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.clock.install();
+  await page.click('#copy-email');
+  await page.waitForFunction(() => document.querySelector('#copy-email').textContent.trim() === 'Copied');
+  expect('clipboard', await page.evaluate(() => navigator.clipboard.readText()), EMAIL);
+  expect('copied', await label(page), ['Copied', 'Copied']);
+  await page.clock.runFor(1000);
+  await page.click('#copy-email');
+  await page.clock.runFor(1000);
+  expect('a second click restarts the timer', await label(page), ['Copied', 'Copied']);
+  await page.clock.runFor(900);
+  expect('restored', await label(page), ['Copy email', 'Copy email address']);
+});
+
+async function expectAddress(page, expect) {
+  await page.click('#copy-email');
+  const shown = page.locator('a#copy-email');
+  await shown.waitFor();
+  expect('address', [await shown.textContent(), await shown.getAttribute('href')], [EMAIL, `mailto:${EMAIL}`]);
+  expect('selected', await page.evaluate(() => String(getSelection())), EMAIL);
+  expect('focused', (await state(page)).focus, 'copy-email');
+  expect('no stale aria-label', await shown.getAttribute('aria-label'), null);
+}
+
+await test('a refused clipboard shows the address, selected', async (page, expect) => {
+  await page.context().grantPermissions([]);
+  await expectAddress(page, expect);
+}, { init: () => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); } });
+
+await test('no Clipboard API (insecure context) shows the address, selected', expectAddress, {
+  init: () => { Object.defineProperty(navigator, 'clipboard', { value: undefined }); },
+});
+
+const video = (page) => page.locator('#portal video').evaluate((el) => ({ autoplay: el.autoplay, controls: el.controls, paused: el.paused }));
+const playing = (page) => page.waitForFunction(() => !document.querySelector('#portal video').paused);
+
+await test('the recording plays, pauses while its panel is hidden and resumes', async (page, expect) => {
+  await playing(page);
+  expect('playing', await video(page), { autoplay: true, controls: false, paused: false });
+  await page.click('#tab-farmer');
+  expect('hidden', (await video(page)).paused, true);
+  await page.click('#tab-portal');
+  await playing(page);
+});
+
+await test('the recording does not play behind a deep link to another project', async (page, expect) => {
+  await page.waitForTimeout(500);
+  expect('paused', (await video(page)).paused, true);
+  await page.click('#tab-portal');
+  await playing(page);
+}, { hash: '#farmer' });
+
+await test('blocked autoplay leaves the poster, offers controls and logs nothing', async (page, expect) => {
+  await page.waitForTimeout(500);
+  expect('video', await video(page), { autoplay: false, controls: true, paused: true });
+  expect('poster', await page.locator('#portal video').getAttribute('poster'), 'assets/products/portal-poster.webp');
+  await page.click('#tab-farmer');
+  await page.click('#tab-portal');
+}, { init: () => { HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('blocked', 'NotAllowedError')); } });
+
+await test('reduced motion: no autoplay, controls, no dot field, no count-up', async (page, expect) => {
+  await page.click('#tab-farmer');
+  await page.click('#tab-portal');
+  await page.waitForTimeout(300);
+  expect('video', await video(page), { autoplay: false, controls: true, paused: true });
+  expect('canvas', await page.locator('canvas').count(), 0);
+  expect('count-up', await page.evaluate(() => window.seen), []);
+}, {
+  reducedMotion: true,
+  init: () => {
+    window.seen = [];
+    new MutationObserver((records) => {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) if (document.readyState !== 'loading' && node.matches?.('.facts__num')) window.seen.push(node.textContent);
+      }
+    }).observe(document, { childList: true, subtree: true });
+  },
+});
+
+const pixels = (page) => page.evaluate(() => document.querySelector('canvas.field').toDataURL());
+
+await test('the dot field drifts in --dot, is DPR-capped, resizes and stays out of the way', async (page, expect) => {
+  const info = () => page.evaluate(() => {
+    const canvas = document.querySelector('canvas.field');
+    return [canvas.getAttribute('aria-hidden'), canvas.tabIndex, canvas.width / document.documentElement.clientWidth];
+  });
+  expect('hidden, unfocusable, DPR 2', await info(), ['true', -1, 2]);
+  const first = await pixels(page);
+  await page.waitForTimeout(400);
+  expect('moving', (await pixels(page)) !== first, true);
+  expect('colour', await page.evaluate(() => {
+    const ctx = document.querySelector('canvas.field').getContext('2d');
+    const probe = document.createElement('canvas').getContext('2d');
+    probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--dot').trim();
+    return ctx.fillStyle === probe.fillStyle;
+  }), true);
+  await page.setViewportSize({ width: 800, height: 600 });
+  await page.waitForTimeout(100);
+  expect('resized', (await info())[2], 2);
+}, { init: () => { Object.defineProperty(window, 'devicePixelRatio', { get: () => 3 }); } });
+
+await test('the dot field pauses while the document is hidden', async (page, expect) => {
+  const hide = (hidden) => page.evaluate((value) => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => value });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, hidden);
+  await hide(true);
+  const still = await pixels(page);
+  await page.waitForTimeout(400);
+  expect('paused', (await pixels(page)) === still, true);
+  await hide(false);
+  await page.waitForTimeout(400);
+  expect('resumed', (await pixels(page)) !== still, true);
+});
+
+const facts = (page) => page.locator('.facts dt').evaluateAll((els) => els.map((el) => {
+  const heard = [...el.querySelectorAll('.facts__num:not([aria-hidden])')].map((n) => n.textContent);
+  const drawn = el.querySelector('.facts__num[aria-hidden]')?.textContent ?? null;
+  return [heard.join('|'), drawn];
+}));
+
+await test('facts count up once; ranges are left alone and screen readers get the final value', async (page, expect) => {
+  await page.clock.runFor(200);
+  const mid = await facts(page);
+  expect('heard', mid.map((f) => f[0]), ['5', '3–4', '27,800+']);
+  expect('range not animated', mid[1][1], null);
+  expect('counting', /^\d{1,2},\d{3}\+$/.test(mid[2][1]) && mid[2][1] !== '27,800+', true);
+  await page.clock.runFor(2000);
+  expect('settled', await facts(page), [['5', null], ['3–4', null], ['27,800+', null]]);
+  expect('no leftover style', await page.locator('.facts__num[style]:not([style=""])').count(), 0);
+}, { before: async (page) => {
+  // Freeze time before the page loads so the count can be read mid-way.
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
+} });
+
+console.log(problems.length ? `behaviour: ${problems.length} of ${count} failed` : `behaviour: all ${count} pass`);
+process.exitCode = problems.length ? 1 : 0;
