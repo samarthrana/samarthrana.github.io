@@ -10,6 +10,7 @@
     "check:lint": "node lint.mjs",
     "check:contrast": "node contrast.mjs",
     "check:dead-css": "node dead-css.mjs",
+    "check:layout": "node layout.mjs",
     "check:reading-layout": "node reading-layout.mjs",
     "check:js-off": "node js-off.mjs",
     "check:behaviour": "node behaviour.mjs",
