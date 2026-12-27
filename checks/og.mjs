@@ -49,7 +49,7 @@ async function readPage(page, path) {
       image,
       display: headline.length > 0,
       lines: headline.length ? headline : [text('h1') || document.title],
-      kicker: text('.page-head__kicker') || text('.bar__role') || document.querySelector('meta[property="og:description"]')?.content || '',
+      kicker: text('.page-head__kicker') || text('.bar__role') || document.querySelector('meta[property="og:title"]')?.content || '',
     };
   });
 }
