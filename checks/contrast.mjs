@@ -39,15 +39,7 @@ export function ratio(a, b) {
 }
 
 async function main() {
-  let css;
-  try {
-    css = await readFile(join(CSS_DIR, 'tokens.css'), 'utf8');
-  } catch {
-    console.log('FAIL tokens.css not found');
-    process.exitCode = 1;
-    return;
-  }
-  const tokens = parseTokens(css);
+  const tokens = parseTokens(await readFile(join(CSS_DIR, 'tokens.css'), 'utf8'));
   const problems = [];
   for (const [text, bg, min] of PAIRS) {
     if (!tokens[text] || !tokens[bg]) {
