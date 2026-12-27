@@ -1,0 +1,63 @@
+# Checks
+
+Gates for the whole portfolio. They serve the hub repo and its three sibling clones
+(`idh-prd`, `parivartan-dashboard-`, `health-app-flows`, all side by side) as one origin,
+the way GitHub Pages does.
+
+## Run
+
+```
+cd checks
+npm install
+npx playwright install chromium    # once
+npm run serve                      # leave running: http://localhost:4321
+npm run check                      # second terminal: every gate, non-zero exit if any fails
+```
+
+One gate: `npm run check:links` (or `check:a11y`, `check:html`, `check:lint`).
+Some pages only: `node a11y.mjs idh hdfc` (any part of the path).
+Against the live site: `BASE_URL=https://samarthrana.github.io npm run check`
+(`check:html` and `check:lint` always read the local files).
+
+## Gates
+
+| Gate | Fails on |
+|---|---|
+| `links` | a `samarthdris` or private-repo link, a GitHub link outside `samarthrana`, a same-origin or own-GitHub URL that is not 200, a console error, a missing page |
+| `a11y` | any serious or critical axe-core violation, at 1366 and 390 px (reduced motion on) |
+| `html` | `html-validate:recommended` on the hub and reading pages |
+| `lint` | ESLint (`../eslint.config.js`) on `js/` and `checks/`; Stylelint (`../.stylelintrc.json`) on `css/`, with literal colours allowed only in `css/tokens.css` |
+
+`run.mjs` also picks up later gates (`contrast`, `dead-css`, `layout`, `reading-layout`,
+`behaviour`, `js-off`, `prototype`, `head`) as soon as their `.mjs` file exists.
+
+`pages.mjs` lists the pages and their kind. `artifact` pages (the prototype, the wireframe,
+the app flows) are exempt from `html` and `lint`, but not from `links` or `a11y`.
+`lib/browser.mjs` is the shared Playwright wrapper: `withPage(fn, options)` resolves to
+`{ result, errors }`.
+
+A separate claim check (never-use phrases, client-internal terms, unsupported numbers) lives in
+the private Resume-Building repo, because its term list must not be public.
+
+## Baseline 27 Dec
+
+First run, against the pages as they were before the rework. Failures here are expected.
+
+| Gate | Result |
+|---|---|
+| `links` | only `/how-i-check/` (not built yet); the other 7 pages pass |
+| `lint` | pass (no `css/` or `js/` yet) |
+| `html` | 8 problems: hub 4, IDH PRD 3, HDFC case study 1 |
+| `a11y` | 72 violations, below |
+
+`a11y` (serious or critical; `/how-i-check/` counts as one "page missing" per width):
+
+| Page | 1366 | 390 |
+|---|---|---|
+| `/` | pass | pass |
+| `/idh-prd/idh-case-study.html` | pass | pass |
+| `/idh-prd/prd.html` | pass | 1: `scrollable-region-focusable` (`.tbl-wrap`) |
+| `/parivartan-dashboard-/hdfc-case-study.html` | 5: `color-contrast` (`.cs-sub`, `.stat-l` x2, `.dec-label`, `.author-info`) | 5: the same |
+| `/samavesh-prototype/` | 21: `color-contrast` (sign-in card, pills, demo shortcuts) | 19: `color-contrast` |
+| `/parivartan-dashboard-/` | 13 `color-contrast`, 1 `scrollable-region-focusable` (`.scroll`) | 4 `color-contrast`, 1 `scrollable-region-focusable` |
+| `/health-app-flows/` | pass | pass |

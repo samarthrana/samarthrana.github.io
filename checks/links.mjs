@@ -1,0 +1,70 @@
+// Fails on: a samarthdris or private-repo link, a GitHub link outside samarthrana,
+// a same-origin URL that is not 200, or a console error.
+import { withPage } from './lib/browser.mjs';
+import { BASE, selected } from './pages.mjs';
+
+const LIVE = 'https://samarthrana.github.io';
+const OWN_GITHUB = /^https:\/\/github\.com\/samarthrana(\/|$)/i;
+const PRIVATE_REPOS = /HDFC-Impact-Dashboard|Content-Nav-Chetna/i;
+const origin = new URL(BASE).origin;
+const statuses = new Map();
+
+async function status(url) {
+  if (!statuses.has(url)) {
+    statuses.set(url, fetch(url).then(async (response) => {
+      await response.body?.cancel();
+      return response.status;
+    }, (error) => error.cause?.code ?? error.message));
+  }
+  return statuses.get(url);
+}
+
+async function problemWith(url) {
+  if (/samarthdris/i.test(url)) return 'links the samarthdris account';
+  if (PRIVATE_REPOS.test(url)) return 'links a private repo';
+  const { protocol, hostname, href } = new URL(url);
+  if (!protocol.startsWith('http')) return null;
+  if (hostname === 'github.com' && !OWN_GITHUB.test(href)) return 'GitHub link outside samarthrana';
+  // Our own live URLs (og:image and so on) are checked against the copy being tested.
+  const target = href.startsWith(`${LIVE}/`) ? origin + href.slice(LIVE.length) : href;
+  if (new URL(target).origin !== origin && hostname !== 'github.com') return null;
+  const code = await status(target.split('#')[0]);
+  return code === 200 ? null : `returns ${code}`;
+}
+
+let failures = 0;
+for (const { path } of selected()) {
+  const { result, errors } = await withPage(async (page) => {
+    const response = await page.goto(BASE + path, { waitUntil: 'load' });
+    if (!response.ok()) return { missing: response.status() };
+    await page.waitForTimeout(500);
+    const urls = await page.evaluate(() => [
+      ...[...document.querySelectorAll('a[href], area[href], link[href]:not([rel~="preconnect"]):not([rel~="dns-prefetch"])')].map((el) => el.href),
+      ...[...document.querySelectorAll('[src]')].map((el) => el.src),
+      ...[...document.querySelectorAll('video[poster]')].map((el) => el.poster),
+      ...[...document.querySelectorAll('meta[property="og:image"], meta[property="og:url"]')]
+        .map((el) => new URL(el.content, location.href).href),
+    ]);
+    return { urls, source: await response.text() };
+  });
+
+  const found = [];
+  if (result.missing) {
+    found.push(`page missing (${result.missing})`);
+  } else {
+    for (const url of new Set(result.urls)) {
+      const problem = await problemWith(url);
+      if (problem) found.push(`${problem}: ${url}`);
+    }
+    // Links that only scripts build are not in the DOM yet, so also read the source.
+    if (/(github\.com\/samarthdris|samarthdris\.github\.io)/i.test(result.source)) {
+      found.push('page source mentions a samarthdris URL');
+    }
+    found.push(...errors.map((error) => `console error: ${error}`));
+  }
+  console.log(`${found.length ? 'FAIL' : 'ok  '} ${path}`);
+  for (const line of found) console.log(`     ${line}`);
+  failures += found.length;
+}
+console.log(failures ? `links: ${failures} problem(s)` : 'links: all pass');
+process.exitCode = failures ? 1 : 0;
