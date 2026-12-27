@@ -1,4 +1,4 @@
-// The archived scholarship-portal prototype (samavesh-prototype/). Fails on: internal team notes
+// The archived scholarship-portal prototype (samavesh-prototype/). Fails on: internal team notes, requirement IDs or build notes
 // anywhere in the source (comments ship to View Source), an emoji in the source or in CSS generated
 // content, a WhatsApp link, a missing or covered guide bar, sideways scroll, a deep link that lands on the sign-in
 // card or the wrong screen, a screen left invisible by reduced motion, the app's bottom nav on the
@@ -12,13 +12,23 @@ const ROOT = '/samavesh-prototype/';
 const BACK = 'https://samarthrana.github.io/#portal';
 const DEEP = `${ROOT}?role=admin&screen=a-home`;
 const INTERNAL = [
-  /Dhwani bench/i,
   /\bbench\b/i,
   /BUILD_STATUS|design doc|docs\/(source|superpowers)|wireframe\/img|img\/frappe/i,
   /\bclient(?:['’]s)?\b(?![-.:])/i,
   /\bRBAC\b|\bBRD\b|\bMoM\b|\bOI-\d|\bmForm\b/,
   /\b(Point|Task|ID|Module) \d/,
   /user decision|watch-item|redacted/i,
+  // Requirement IDs: BR-01, BR-MENT-07, ONB-08. Camp IDs such as SIR-02/09/26 are demo data.
+  /\bBR-\d/,
+  /\b(?:BR(?:-[A-Z]+)?|OI|FR|[A-Z]{3,4})-\d{2}\b(?![/-])/,
+  // Build notes. The page is a demo, so it has no need for "production" or "wireframe" at all,
+  // which also catches "Production: POST to …" and "production renders …".
+  /\bin production\b/i,
+  /\bproduction\b/i,
+  /wireframe/i,
+  /\/api\/method|\bponytail\b|\bstub\b/i,
+  // Script-built links never reach the DOM check below until their screen is opened.
+  /wa\.me|whatsapp\.com/i,
 ];
 const EMOJI = /\p{Extended_Pictographic}|\\(?:2[67][0-9A-Fa-f]{2}|1F[0-9A-Fa-f]{3})|&#x?(?:2[67][0-9A-Fa-f]{2}|1[0-9]{5});/u;
 
@@ -72,7 +82,7 @@ async function rendered(page, label) {
 
 for (const width of [1366, 390]) {
   const { errors } = await withPage(async (page) => {
-    // Sign-in page, then each demo role, so script-built markup is checked too.
+    // Sign-in page, the admin deep link, the workflow map, then every screen the map links to.
     await page.goto(BASE + ROOT, { waitUntil: 'load' });
     await guideBar(page, `sign-in @ ${width}`);
     await rendered(page, `sign-in @ ${width}`);
@@ -98,6 +108,7 @@ for (const width of [1366, 390]) {
       if (await page.locator('#loginCardSignin').isVisible()) problems.push(`${label}: lands on the sign-in card`);
       if (!(await page.locator(`#${screen}`).isVisible())) problems.push(`${label}: screen is not visible`);
       await rendered(page, label);
+      await noSideways(page, label);
     }
   }, { width, reducedMotion: true });
   problems.push(...errors.map((error) => `console error @ ${width}: ${error}`));

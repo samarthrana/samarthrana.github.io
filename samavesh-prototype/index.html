@@ -263,6 +263,7 @@ img{max-width:100%}
 .arr-head .dn b{font-weight:600;font-size:14.5px;display:block}
 .arr-head .dn small{color:var(--muted);font-size:12.5px}
 .arr-head .chev{color:var(--muted);transition:.25s;flex:0 0 auto}
+@media (max-width:420px){.arr-head{gap:8px;padding:16px 12px;flex-wrap:wrap}.arr-head .dn{flex-basis:calc(100% - 52px)}.arr-head .chev{margin-left:auto}.doc-row{flex-wrap:wrap}.doc-row .dn{flex-basis:calc(100% - 60px)}}
 .arr-card.open .chev{transform:rotate(180deg)}
 /* micro stepper per document */
 .docflow{display:flex;align-items:flex-start;gap:0;padding:6px 18px 14px}
@@ -508,7 +509,7 @@ img{max-width:100%}
 .check-email-toast{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .25s ease;pointer-events:none}
 .check-email-toast.on{opacity:1}
 
-/* Fake Google OAuth picker overlay (wireframe only) */
+/* Demo Google account picker */
 .gpicker-overlay{display:none;position:fixed;inset:0;background:rgba(15,30,28,.55);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(4px);animation:fade .2s ease}
 .gpicker-overlay.on{display:flex}
 .gpicker-card{background:#fff;border-radius:12px;padding:24px;width:380px;max-width:92vw;box-shadow:0 12px 48px rgba(0,0,0,.28);animation:gpop .2s cubic-bezier(.34,1.56,.64,1)}
@@ -1428,7 +1429,7 @@ img{max-width:100%}
     </div>
   </div>
 
-  <!-- ===== Fake Google OAuth picker (wireframe only) ===== -->
+  <!-- ===== Demo Google account picker ===== -->
   <div class="gpicker-overlay" id="googleOAuthOverlay" onclick="if(event.target===this)closeOAuthOverlay()">
     <div class="gpicker-card" role="dialog" aria-label="Choose an account">
       <div class="glogo">
@@ -1593,11 +1594,11 @@ img{max-width:100%}
           <h4 class="serif" style="font-size:17px;margin:0 0 4px">Have a question? Reach out on WhatsApp</h4>
           <p style="color:var(--ink-soft);font-size:13.5px;margin:0 0 12px">Message your Fellow for anything about your scholarships or documents, or the Samavesh helpline for general help.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" class="wa-cta" onclick="alert('Demo: in a live build this opens a WhatsApp chat with your Fellow.')">
+            <button type="button" class="wa-cta" onclick="alert('Demo: the WhatsApp chat with your Fellow is not connected.')">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.3.6-.6.8-.8 1-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg>
               Message my Fellow
             </button>
-            <button type="button" class="wa-cta alt" onclick="alert('Demo: in a live build this opens a WhatsApp chat with the helpline.')">
+            <button type="button" class="wa-cta alt" onclick="alert('Demo: the WhatsApp chat with the helpline is not connected.')">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.3.6-.6.8-.8 1-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg>
               Samavesh helpline
             </button>
@@ -2268,7 +2269,7 @@ img{max-width:100%}
               <button class="btn btn-ghost btn-sm" onclick="mSession(this,'cancel')">Cancel / Reschedule</button>
               <button class="btn btn-ghost btn-sm" onclick="mNote(this)">+ Mentor note</button>
             </div>
-            <div style="font-size:12px;color:var(--muted);margin-top:8px">Penalty-free up to 4 hours before start; later cancellations and no-shows are recorded (BR-MENT-07).</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:8px">Penalty-free up to 4 hours before start; later cancellations and no-shows are recorded.</div>
           </div>
           <div class="card">
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h4 class="serif" style="font-size:17px">Imran S.</h4><span class="pill blue"><span class="pdot"></span>Scheduled</span></div>
@@ -2304,7 +2305,7 @@ img{max-width:100%}
               <div style="color:var(--ink-soft);font-size:14px">Career Counsellor · 12 yrs experience</div>
               <div style="margin-top:8px"><span class="pill green"><span class="pdot"></span>Approved · publicly listed</span></div>
             </div>
-            <button class="btn btn-primary btn-sm" onclick="alert('Profile saved. Changes are re-published after Program Admin review (BR-MENT-01).')">Save profile</button>
+            <button class="btn btn-primary btn-sm" onclick="alert('Profile saved. Changes are re-published after Program Admin review.')">Save profile</button>
           </div>
           <p style="font-size:12.5px;color:var(--muted);margin:12px 0 4px">Your profile is publicly listed to students only after Program Admin approval. Your monthly hour commitment is a hard cap on bookings.</p>
           <div class="form-grid">
@@ -2588,7 +2589,7 @@ img{max-width:100%}
         <div class="dt-actions" id="faActionBar" style="position:sticky;bottom:0;z-index:5">
           <div class="dt-act-meta">Reviewing self-registered onboarding submission</div>
           <div class="dt-act-btns">
-            <button type="button" class="btn btn-ghost btn-sm" id="faWhatsapp" onclick="alert('Demo: in a live build this opens a WhatsApp chat with this student.')"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2Z"/></svg>Message student</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="faWhatsapp" onclick="alert('Demo: the WhatsApp chat with this student is not connected.')"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2Z"/></svg>Message student</button>
             <button class="btn btn-primary" onclick="approveOnboarding(document.getElementById('faActionBar').dataset.aid)">Approve onboarding</button>
           </div>
         </div>
@@ -2601,7 +2602,7 @@ img{max-width:100%}
 
         <div class="dupbox">
           <div class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>First, check for an existing profile</div>
-          <p>A student can be onboarded only once. Search by <b>email</b> or <b>full name</b> — duplicates are blocked (BR-01).</p>
+          <p>A student can be onboarded only once. Search by <b>email</b> or <b>full name</b> — duplicates are blocked.</p>
           <div class="sbar"><input placeholder="Enter email or student's full name…" id="dupSearchInput" /><button class="btn btn-ghost btn-sm" onclick="dupSearch()">Search</button></div>
         </div>
 
@@ -2656,7 +2657,7 @@ img{max-width:100%}
                 </div>
                 <div class="q"><div class="qen">Gender <span class="req">*</span></div>
                   <select id="onbGender"><option value="">Select</option></select>
-                  <div class="qhelp">Driven by the Gender master (Frappe Link field in production).</div>
+                  <div class="qhelp">Driven by the Gender master.</div>
                 </div>
                 <div class="q"><div class="qen">Contact Number (preferably WhatsApp) <span class="req">*</span></div>
                   <div class="mobile-input">
@@ -2666,9 +2667,9 @@ img{max-width:100%}
                   <div class="qhelp">Validated as Indian 10-digit mobile (starts with 6/7/8/9). Used for SMS reminders only — login is by email.</div>
                 </div>
                 <div class="q"><div class="qen">Date of Form Submission <span class="req">*</span></div><input type="date" id="onbFormDate" value="2026-06-09" /><div class="qhelp">Auto-filled to today — override only for back-dated entries.</div></div>
-                <div class="q"><div class="qen">Aadhaar Number <span class="req">*</span></div><input type="text" id="onbAadhaar" inputmode="numeric" maxlength="12" placeholder="12-digit Aadhaar number" /><div class="qhelp">Masked everywhere else (xxxx xxxx 1234); each reveal is logged (ONB-08).</div></div>
+                <div class="q"><div class="qen">Aadhaar Number <span class="req">*</span></div><input type="text" id="onbAadhaar" inputmode="numeric" maxlength="12" placeholder="12-digit Aadhaar number" /><div class="qhelp">Masked everywhere else (xxxx xxxx 1234); each reveal is logged.</div></div>
                 <div class="q"><div class="qen">Guardian Name <span class="req">*</span></div><input type="text" id="onbGuardian" placeholder="Parent / guardian full name" /></div>
-                <div class="q"><div class="qen">Guardian Relationship <span class="req">*</span></div><select id="onbGuardianRel"><option value="">Select</option><option>Father</option><option>Mother</option><option>Guardian</option></select><div class="qhelp">The guardian gives consent when the student is under 18 (BR-03).</div></div>
+                <div class="q"><div class="qen">Guardian Relationship <span class="req">*</span></div><select id="onbGuardianRel"><option value="">Select</option><option>Father</option><option>Mother</option><option>Guardian</option></select><div class="qhelp">The guardian gives consent when the student is under 18.</div></div>
               </div>
             </section>
 
@@ -2698,7 +2699,7 @@ img{max-width:100%}
               <div class="dt-grid">
                 <div class="q"><div class="qen">College Name <span class="req">*</span></div>
                   <select id="onbCollege"></select>
-                  <div class="qhelp">Searchable dropdown — full college list maintained by Admin in production.</div></div>
+                  <div class="qhelp">Searchable dropdown — full college list maintained by the Admin.</div></div>
                 <div class="q"><div class="qen">How did you hear about SAMAVESH? <span class="req">*</span></div>
                   <select id="onbHeard">
                     <option value="">Select</option>
@@ -3505,7 +3506,7 @@ img{max-width:100%}
                     <option>Other</option>
                   </select>
                 </div>
-                <div class="q full"><div class="qen">College Name <span class="req">*</span></div><select id="schCollege"></select><div class="qhelp">Searchable — full list maintained centrally in production.</div></div>
+                <div class="q full"><div class="qen">College Name <span class="req">*</span></div><select id="schCollege"></select><div class="qhelp">Searchable — full list maintained centrally.</div></div>
               </div>
             </section>
 
@@ -3529,7 +3530,7 @@ img{max-width:100%}
             <section class="dt-section" id="sch-sch" data-branch="A">
               <h3 class="dt-sec-title"><span class="anum">6</span>Scholarship Application Details</h3>
               <div class="dt-sec-lead">Path A · Scholarship Support</div>
-              <div class="seczone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div><b>Security notice:</b> portal credentials are sensitive. In production these move to a secure credential vault — never stored in plain text.</div></div>
+              <div class="seczone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div><b>Security notice:</b> portal credentials are sensitive. Demo: do not enter real credentials.</div></div>
               <div class="dt-grid">
                 <div class="q"><div class="qen">Applicant User Name <span class="req">*</span></div><input type="text" placeholder="Username on the portal" style="font-family:'Courier New',monospace" /></div>
                 <div class="q"><div class="qen">Applicant Password <span class="req">*</span></div><div class="cred"><input type="password" placeholder="Portal password" /><span class="eye" onclick="eye(this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span></div></div>
@@ -3569,7 +3570,7 @@ img{max-width:100%}
             <section class="dt-section hidden" id="sch-tech" data-branch="B">
               <h3 class="dt-sec-title"><span class="anum">6</span>Technical Support</h3>
               <div class="dt-sec-lead">Path B · KYC services such as Aadhar seeding and bank linkage.</div>
-              <div class="seczone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div><b>Security notice:</b> credentials are sensitive — masked here; secure vault in production.</div></div>
+              <div class="seczone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div><b>Security notice:</b> credentials are sensitive — masked here. Demo: do not enter real credentials.</div></div>
               <div class="dt-grid">
                 <div class="q"><div class="qen">Login ID <span class="req">*</span></div><input type="text" placeholder="Service login ID" style="font-family:'Courier New',monospace" /></div>
                 <div class="q"><div class="qen">Login Password <span class="req">*</span></div><div class="cred"><input type="password" placeholder="Service password" /><span class="eye" onclick="eye(this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span></div></div>
@@ -3712,7 +3713,7 @@ img{max-width:100%}
       <section class="screen active" id="a-home">
         <div class="page-h" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
           <div><div class="eyebrow">Phase 4 · MIS</div><h1>Program Dashboard</h1><p>Real-time view across all Fellows, scholarships and geographies.</p></div>
-          <button class="btn btn-ghost" onclick="alert('Export — downloads the current MIS view (respecting active filters) as Excel/CSV. Wireframe stub; audit-logged in production.')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg> Export Excel / CSV</button>
+          <button class="btn btn-ghost" onclick="alert('Export — downloads the current MIS view (respecting active filters) as Excel/CSV. Demo: no file is downloaded.')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg> Export Excel / CSV</button>
         </div>
 
         <div class="misfilters">
@@ -3873,7 +3874,7 @@ img{max-width:100%}
       <!-- ===== SCHOLARSHIP CATALOGUE ===== -->
       <section class="screen" id="a-catalogue">
         <div class="page-h" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
-          <div><div class="eyebrow">Configuration</div><h1>Scholarship Catalogue</h1><p>Add and edit scholarship schemes, eligibility criteria and required documents — no developer needed (SCH-04).</p></div>
+          <div><div class="eyebrow">Configuration</div><h1>Scholarship Catalogue</h1><p>Add and edit scholarship schemes, eligibility criteria and required documents — no developer needed.</p></div>
           <button class="btn btn-primary" onclick="toggleCatForm()">+ Add Scholarship</button>
         </div>
 
@@ -4398,7 +4399,7 @@ function showApp(role){
 }
 // ===== SSO login handlers =====
 function doGoogleSSO(){
-  // Wireframe: show fake Google account picker. Production: redirect to Frappe Social Login Key (Google).
+  // Demo: show a sample Google account picker.
   document.getElementById('googleOAuthOverlay').classList.add('on');
 }
 function closeOAuthOverlay(){ document.getElementById('googleOAuthOverlay').classList.remove('on'); }
@@ -4408,7 +4409,7 @@ function gPick(role){
   loginAs(role);
 }
 function doMagicLink(){
-  // Wireframe: skip the email send, show the confirmation screen. Production: POST to /api/method/frappe.www.login.send_login_link.
+  // Demo: no email is sent; show the confirmation screen.
   const email=(document.getElementById('loginEmail').value||'').trim();
   if(!email){ document.getElementById('loginEmail').focus(); return; }
   document.getElementById('checkEmailAddr').textContent=email;
@@ -4416,7 +4417,7 @@ function doMagicLink(){
   document.getElementById('checkEmailScreen').classList.add('on');
 }
 function checkEmailResend(){
-  // Wireframe: flash a "Link resent" toast for 2s. Production: re-call the magic-link endpoint.
+  // Demo: flash a "Link resent" toast for 2s.
   const t=document.getElementById('checkEmailToast');
   t.classList.add('on');
   setTimeout(function(){ t.classList.remove('on'); }, 2000);
@@ -4427,7 +4428,7 @@ function checkEmailUseDifferent(){
   setTimeout(function(){ const e=document.getElementById('loginEmail'); if(e) e.focus(); }, 50);
 }
 function simulateLinkClick(){
-  // Wireframe-only: pretend the user clicked the magic link in their email. Routes via the email's role.
+  // Demo: pretend the user clicked the magic link in their email. Routes via the email's role.
   const email=document.getElementById('checkEmailAddr').textContent;
   loginAs(roleForEmail(email));
 }
@@ -4925,7 +4926,7 @@ function initFellowSubdocs(){
 }
 
 // Fellow downloads any document the student has on record (Accepted / Under Review / Uploaded) — available at all times to fill the government portal.
-function downloadDoc(name){ alert('Downloading: '+name+' (demo)\n\nThe student\'s uploaded PDF is pulled from secure storage. Fellows can download any document on record here at any time — used to fill the government scholarship portal.'); }
+function downloadDoc(name){ alert('Downloading: '+name+' (demo)\n\nFellows can download any document on record here at any time — used to fill the government scholarship portal.'); }
 // Fellow reviews a student-uploaded doc: Accept, or Request re-upload with a reason.
 function openDocPreview(title, meta){ document.getElementById('dpTitle').textContent=title||'Document'; document.getElementById('dpMeta').textContent=meta||''; document.getElementById('docPreviewModal').classList.add('on'); }
 function closeDocPreview(){ document.getElementById('docPreviewModal').classList.remove('on'); }
@@ -5366,8 +5367,7 @@ var MIS = {
   figures: { colleges:62, schemesTapped:18, renewal:27, avgApproval:34, avgDisburse:21 }
 };
 // Filter strip state. Changing any filter narrows the population, so 'count' figures scale down by a
-// deterministic factor. STATED SIMPLIFICATION: this is not real filtering — in the Frappe build each
-// widget re-queries with the filter values.
+// deterministic factor. STATED SIMPLIFICATION: this is not real filtering.
 var MIS_FILTER = {};
 function misScale(){
   var n = Object.keys(MIS_FILTER).filter(function(k){ return MIS_FILTER[k]; }).length;
@@ -5428,7 +5428,7 @@ function renderMisAll(){
 }
 // ---- Fellow dashboard cards (12-card workload grid) ----
 // 8 cards are computed live from CASES (scoped to CASE_FELLOW) and from FIN; the document-support
-// figures and the day-ages/monthly history are mock, since the wireframe holds no document-case
+// figures and the day-ages/monthly history are mock, since the demo holds no document-case
 // array and records no status-change timestamps. Mock values are chosen to agree with figures
 // already on screen (24 students, the "2 documents Pending" alert, the ">15 days" alert).
 var FDASH = {
@@ -5539,7 +5539,7 @@ function qrBox(link){
   }
   return '<div class="qr-box"><svg width="78" height="78" viewBox="0 0 78 78" role="img" aria-label="Sample QR code">'+
     '<rect width="78" height="78" fill="#fff" stroke="var(--line)"/><g fill="var(--ink)">'+cells+'</g></svg>'+
-    '<span class="qrl">Sample QR — generated server-side from the camp link in production.</span></div>';
+    '<span class="qrl">Sample QR for this demo; it is not scannable.</span></div>';
 }
 // ---- Camps: program overview ----
 function renderCampList(){
@@ -5634,7 +5634,7 @@ function setCampStatus(sel, id){
   renderCampDash(id); renderCampList(); renderMyCamps();
 }
 function campCopy(link){ alert('Copied to clipboard (demo):\n\n'+link); }
-function campQr(id){ alert('Download QR — saves the camp\'s QR code as a PNG.\n\nIn the wireframe the QR is a drawn sample; production generates it server-side from the camp link.'); }
+function campQr(id){ alert('Download QR — saves the camp\'s QR code as a PNG.\n\nDemo: the QR is a drawn sample.'); }
 function campShare(id){ var c=campById(id); alert('Share camp link (demo)\n\n'+c.name+'\n'+campLink(c)+'\n\nShared with the assigned Fellow(s): '+campFellows(c).join(', ')); }
 // ---- Camps: creation form ----
 function fellowWorkload(f){
@@ -5787,7 +5787,7 @@ function renderMyCamps(){
   }).join('');
 }
 // ---- Camps: fellow reassignment with assignment status + audit trail ----
-// Replaces the alert-only "Reassign" stub that used to sit on the Admin student-detail.
+// Fellow reassignment: the student's current assignment and its history.
 function asStudentName(){
   var el = document.getElementById('asName');
   return el ? el.textContent.trim() : 'Aarti Ramesh Pawar';
@@ -6550,7 +6550,7 @@ function showNotifications(){
   panel.innerHTML='<div class="notif-head">Notifications</div>'+(items.length?items.map(function(n){return '<div class="notif-item"><div class="ni-dot"></div><div><div class="ni-t">'+n.t+'</div><div class="ni-s">'+n.s+'</div></div></div>';}).join(''):'<div class="notif-empty">No new notifications.</div>');
   panel.style.display='block';
 }
-// MIS dashboard filter strip — reflects the active selection (wireframe stub; production re-queries funnel/cards/tables).
+// MIS dashboard filter strip: reflects the active selection.
 function misFilter(sel, label){
   const active=[];
   document.querySelectorAll('#a-home .misfilters select').forEach(function(s){ if(s.selectedIndex>0) active.push(s.value); });
@@ -6682,7 +6682,7 @@ function joinSession(btn){
   alert('Your video link will appear here 1 hour before the session starts (Friday 3:00 PM). You\'ll also get it on SMS + email.');
 }
 
-// "Save draft" — DocType-form draft save. In production this would persist to the Frappe Draft state.
+// "Save draft" on the data-entry forms.
 function saveDraft(btn){
   const orig = btn.textContent;
   btn.textContent = '✓ Draft saved';
@@ -6693,7 +6693,7 @@ function saveDraft(btn){
   }, 1800);
 }
 
-// Admin: Edit scholarship from the catalogue. In production this opens the same form used by "+ Add Scholarship".
+// Admin: Edit scholarship from the catalogue.
 // Masters: 23 schemes and 53 colleges.
 // Every catalogue card, scheme dropdown and college dropdown renders from these.
 var SCHEMES = [{"dept": "Tribal Development Department", "name": "Post Matric Scholarship Scheme (Government Of India)", "grades": "11th – PG", "cat": "ST", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "Tribal Development Department", "name": "Tuition Fee & Exam Fee for Tribal Students (Freeship)", "grades": "11th – PG", "cat": "ST", "income": "≤ ₹8L", "marks": ""}, {"dept": "Social Justice and Special Assistance", "name": "Government of India Post-Matric Scholarship", "grades": "11th – PG", "cat": "SC", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "Social Justice and Special Assistance", "name": "Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship", "grades": "11th & 12th only", "cat": "SC", "income": "≤ ₹2.5L", "marks": "75%+"}, {"dept": "Social Justice and Special Assistance", "name": "Post-Matric Tuition Fee and Examination Fee (Freeship)", "grades": "11th – PG", "cat": "SC", "income": "₹2.5L – ₹8L", "marks": ""}, {"dept": "Social Justice and Special Assistance", "name": "Post-Matric Scholarship for persons with disability", "grades": "11th – PG", "cat": "SC", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "Social Justice and Special Assistance", "name": "Bharatratna Dr. Babasaheb Ambedkar Swadhar Yojana", "grades": "11th – PG", "cat": "SC", "income": "≤ ₹2.5L", "marks": "50%+"}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Post Matric Scholarship to OBC Students", "grades": "11th – PG", "cat": "OBC", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Tuition Fees and Examination Fees to OBC Students", "grades": "11th – PG", "cat": "OBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Post Matric Scholarship to the Girls Belonging to Other Backward Classes taking admission in Professional Courses", "grades": "11th – PG", "cat": "OBC (girls)", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Payment of Tuition Fees and Examination Fees to OBC Girls Pursuing Professional Courses", "grades": "11th – PG", "cat": "OBC (girls)", "income": "≤ ₹8L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Post Matric Scholarship to VJNT Students", "grades": "11th – PG", "cat": "VJNT", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Rajarshi Chhatrapati Shahu Maharaj Merit Scholarship for students studying in 11th & 12th standard of VJNT & SBC category", "grades": "11th & 12th only", "cat": "VJNT", "income": "≤ ₹2.5L", "marks": "75%+"}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Tuition Fees and Examination Fees to VJNT Students", "grades": "11th – PG", "cat": "VJNT", "income": "≤ ₹8L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Post Matric Scholarship to SBC Students", "grades": "11th – PG", "cat": "SBC", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Tuition Fees and Examination Fees to SBC Students", "grades": "11th – PG", "cat": "SBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Directorate of Higher Education", "name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Scheme", "grades": "Graduation – PG", "cat": "General, SEBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Directorate of Higher Education", "name": "Dr. Punjabrao Deshmukh Vasatigruh Nirvah Bhatta Yojna (DHE)", "grades": "Graduation – PG", "cat": "General, SEBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Directorate of Technical Education", "name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC)", "grades": "Graduation – PG", "cat": "General, SEBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Directorate of Technical Education", "name": "Dr Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojna (DTE)", "grades": "Graduation – PG", "cat": "General, SEBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Pimpri Chinchwad Municipal Corporation", "name": "Prize money for 10th standard students (SSC / CBSE / ICSE) scoring 80%–90%", "grades": "10th", "cat": "", "income": "", "marks": "80–90%"}, {"dept": "Pimpri Chinchwad Municipal Corporation", "name": "Prize money for 12th standard students (SSC / CBSE / ICSE) scoring 80%–90%", "grades": "12th", "cat": "", "income": "", "marks": "80–90%"}, {"dept": "Child Welfare Committee (CWC)", "name": "Krantijyoti Savitribai Phule Balsangopan Yojana", "grades": "", "cat": "", "income": "", "marks": ""}];
@@ -6732,14 +6732,14 @@ function editScholarship(i){
 }
 
 // Generic lb-tools helpers (the Filter / Sort / refresh icon-buttons that appear in list-view toolbars).
-function listFilter(){ alert('Filter — advanced multi-column filter (Frappe-style). For the wireframe demo, use the chip strip below to filter by status.'); }
-function listSort(){ alert('Sort — choose a column and direction. For the wireframe demo, the table sorts by Created date descending.'); }
+function listFilter(){ alert('Filter — advanced multi-column filter (Frappe-style). In this demo, use the chip strip below to filter by status.'); }
+function listSort(){ alert('Sort — choose a column and direction. In this demo, the table sorts by Created date descending.'); }
 function listRefresh(btn){
   const ic = btn.querySelector('svg');
   if(ic){ ic.style.transition = 'transform .6s ease'; ic.style.transform = 'rotate(360deg)'; setTimeout(function(){ ic.style.transition='none'; ic.style.transform='none'; }, 650); }
 }
 function listAssign(){ alert('Assign — bulk-assign the currently-selected students to a chosen Fellow. Select rows first, then click Assign. Audit-logged.'); }
-function listSearch(){ alert('Search — full-text search across the visible list. For the wireframe demo, use the status chips and date filter above to narrow the list.'); }
+function listSearch(){ alert('Search — full-text search across the visible list. In this demo, use the status chips and date filter above to narrow the list.'); }
 
 // Onboarding form duplicate-check search.
 function dupSearch(){
@@ -6837,7 +6837,7 @@ function formGo(formId,dir){
 function formSubmit(formId){
   if(formId==='onbForm'){
     const c=document.getElementById('onbConsent');
-    if(c&&!c.value.trim()){alert('Consent is required — please type the student/guardian name to give consent (BR-02).');return;}
+    if(c&&!c.value.trim()){alert('Consent is required — please type the student/guardian name to give consent.');return;}
     alert('Onboarding submitted. A unique Student ID is generated and the eligibility engine has matched scholarships automatically.');
     go('f-student');return;
   }
@@ -6873,7 +6873,7 @@ function pickBranch(el,which){
 
 // ===== Scholarship Data Entry form (Frappe DocType pattern) =====
 // Student lookup : the Fellow enters the student's email and the profile fields fill from
-// the onboarding record. ponytail: only the canonical demo student has a full record in this wireframe.
+// the onboarding record. Only the demo student Aarti has a full record.
 function schStudentRecords(){ var r={}; r[MY_ONBOARDING.fields.onbEmail]=MY_ONBOARDING.fields; return r; }
 function schLookup(email){
   var f=schStudentRecords()[(email||'').trim().toLowerCase()], help=document.getElementById('schLookupHelp');
@@ -6887,7 +6887,7 @@ function schInit(){
   if(typeof initMasters==='function') initMasters();
   var dl=document.getElementById('schStudents');
   if(dl && !dl.dataset.filled){ dl.innerHTML=Object.keys(schStudentRecords()).map(function(e){ return '<option value="'+e+'">'; }).join(''); dl.dataset.filled='1'; }
-  // Reuse the gender master populated for onboarding (same DocType in production).
+  // Reuse the gender master populated for onboarding (same list).
   const sel=document.getElementById('schGender');
   if(sel && !sel.dataset.populated && typeof GENDER_MASTER!=='undefined'){
     sel.innerHTML='<option value="">Select</option>' +
@@ -7043,7 +7043,7 @@ function onState(sel){
 }
 
 // ===== Onboarding form (Frappe DocType pattern) =====
-// Gender master — mock of the production Gender DocType. Other forms will Link to the same codes.
+// Gender list shared by the forms.
 const GENDER_MASTER = [
   {code:'M',   en:'Male'},
   {code:'F',   en:'Female'},
@@ -7055,7 +7055,7 @@ function onbInit(){
   // Fill the required "Assign Fellow" list on every visit (full org list, or the camp's Fellows on a camp link).
   // Before this, the list was only filled via a camp link, so a regular onboarding could never be submitted.
   if(typeof applyCampContext==='function') applyCampContext();
-  // Populate gender dropdown from master (matches future Frappe Link → Gender DocType).
+  // Populate the gender dropdown from the shared list.
   const sel=document.getElementById('onbGender');
   if(sel && !sel.dataset.populated){
     sel.innerHTML='<option value="">Select</option>' +
@@ -7134,7 +7134,7 @@ function onbSubmit(){
   // Validation: consent + (if mobile entered) mobile valid.
   const c=document.getElementById('onbConsent');
   if(c && !c.value.trim()){
-    alert('Consent is required — please type the student/guardian name to give consent (BR-02).');
+    alert('Consent is required — please type the student/guardian name to give consent.');
     const sec=document.getElementById('sec-consent'); if(sec) sec.scrollIntoView({behavior:'smooth'});
     return;
   }
@@ -7270,7 +7270,7 @@ function filterAStu(){
       <div class="dmp-seal">SEAL</div>
       <div class="dmp-sign">Authorised Signatory</div>
     </div>
-    <div class="doc-modal-note">Sample preview (wireframe) — production renders the actual uploaded PDF (1&ndash;2 MB) from secure storage.</div>
+    <div class="doc-modal-note">Demo preview: a sample page, not the uploaded PDF.</div>
   </div>
 </div>
 </body>
