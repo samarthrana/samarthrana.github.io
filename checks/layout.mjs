@@ -185,7 +185,7 @@ export async function layoutProblems(page) {
   // Copied: the button shows its success state for 1.8 s.
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.click('#copy-email');
-  await page.waitForSelector('#copy-email[aria-label="Copied"]');
+  await page.waitForSelector('#copy-email[data-state="copied"]');
   await check('email copied');
   // The clipboard refused: the address replaces the button and must fit the bar too.
   await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); });

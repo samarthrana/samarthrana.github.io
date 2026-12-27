@@ -9,7 +9,7 @@ const stillness = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const viewer = document.querySelector('#projects');
 initRecording(viewer, viewer.querySelector('#portal video'));
 initViewer(viewer);
-initCopyEmail(document.querySelector('#copy-email'));
+initCopyEmail(document.querySelector('#copy-email'), document.querySelector('#copy-status'));
 
 if (!stillness) {
   const canvas = document.createElement('canvas');

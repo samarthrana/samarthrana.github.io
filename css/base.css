@@ -18,6 +18,16 @@ body {
   display: none !important;
 }
 
+/* Read by screen readers, not drawn (live regions such as the hub's copy status) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 html {
   text-size-adjust: 100%;
 }

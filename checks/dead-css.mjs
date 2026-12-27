@@ -2,7 +2,7 @@
 // Checked sheets: /css/*.css and inline <style> on hub and reading pages. Artifact pages are loaded too,
 // because they use shared rules such as .guide-bar, but their own inline styles are not checked.
 // States: initial load, every project tab, the build layer open, every <details> open, the copy-email
-// address fallback (clipboard refused); at 1366 and 390 px.
+// success state and its address fallback (clipboard refused); at 1366 and 390 px.
 // Interaction states (:hover, :focus…), pseudo-elements and [aria-…] conditions are stripped before matching;
 // rules inside @media (prefers-reduced-motion), @media (scripting) and @keyframes / @font-face are skipped.
 // The scripting block styles the page before the hub's module runs, a state no snapshot here can see;
@@ -82,8 +82,13 @@ async function statesOf(page, checkInline) {
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
     await snap();
   }
-  // Last, because it replaces the button: the clipboard refused, so the address shows in its place.
   if (await page.locator('button#copy-email:visible').count()) {
+    // Copied: the button's success state.
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.click('#copy-email');
+    await page.waitForSelector('#copy-email[data-state="copied"]');
+    await snap();
+    // Last, because it replaces the button: the clipboard refused, so the address shows in its place.
     await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); });
     await page.click('#copy-email');
     await page.waitForSelector('a#copy-email');

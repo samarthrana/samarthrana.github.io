@@ -224,7 +224,11 @@ await test('changing project adds no history entries', async (page, expect) => {
   expect('history.length', await page.evaluate(() => history.length), before);
 });
 
-const label = (page) => page.locator('#copy-email').evaluate((el) => [el.textContent.trim(), el.getAttribute('aria-label')]);
+// [visible text, accessible name, styling hook, what the status region says]
+const label = (page) => page.locator('#copy-email').evaluate((el) => [
+  el.textContent.trim(), el.getAttribute('aria-label'), el.dataset.state ?? null, document.querySelector('#copy-status').textContent,
+]);
+const COPIED = ['Copied', 'Copy email address', 'copied', 'Copied'];
 
 await test('copy email writes the address, says Copied for 1.8 s, then restores', async (page, expect) => {
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -232,13 +236,14 @@ await test('copy email writes the address, says Copied for 1.8 s, then restores'
   await page.click('#copy-email');
   await page.waitForFunction(() => document.querySelector('#copy-email').textContent.trim() === 'Copied');
   expect('clipboard', await page.evaluate(() => navigator.clipboard.readText()), EMAIL);
-  expect('copied', await label(page), ['Copied', 'Copied']);
+  expect('copied', await label(page), COPIED);
+  expect('status region', await page.locator('#copy-status').evaluate((el) => [el.getAttribute('role'), el.checkVisibility(), el.getBoundingClientRect().width]), ['status', true, 1]);
   await page.clock.runFor(1000);
   await page.click('#copy-email');
   await page.clock.runFor(1000);
-  expect('a second click restarts the timer', await label(page), ['Copied', 'Copied']);
+  expect('a second click restarts the timer', await label(page), COPIED);
   await page.clock.runFor(900);
-  expect('restored', await label(page), ['Copy email', 'Copy email address']);
+  expect('restored', await label(page), ['Copy email', 'Copy email address', null, '']);
 });
 
 async function expectAddress(page, expect) {
@@ -249,6 +254,7 @@ async function expectAddress(page, expect) {
   expect('selected', await page.evaluate(() => String(getSelection())), EMAIL);
   expect('focused', (await state(page)).focus, 'copy-email');
   expect('no stale aria-label', await shown.getAttribute('aria-label'), null);
+  expect('status region', await page.locator('#copy-status').textContent(), 'Could not copy. The address is shown and selected, ready to copy.');
 }
 
 await test('a refused clipboard shows the address, selected', async (page, expect) => {
@@ -489,8 +495,9 @@ await test('a script that cannot load leaves every project and build layer reada
 });
 
 // The bar is sticky, so using its controls must leave the page where the reader scrolled it. The mouse and keyboard
-// are driven directly: page.click() would do its own scrolling first.
-for (const [width, height, y] of [[1280, 600, 250], [768, 800, 600], [390, 844, 600]]) {
+// are driven directly: page.click() would do its own scrolling first. Each y is inside the page's scroll range
+// (at 1280×600 the page scrolls 224 px).
+for (const [width, height, y] of [[1280, 600, 200], [768, 800, 600], [390, 844, 600]]) {
   for (const clipboard of ['granted', 'refused']) {
     await test(`at ${width}×${height}, the bar's controls never scroll the page (clipboard ${clipboard})`, async (page, expect) => {
       if (clipboard === 'granted') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -508,7 +515,7 @@ for (const [width, height, y] of [[1280, 600, 250], [768, 800, 600], [390, 844, 
       }
       const box = await page.locator('#copy-email').boundingBox();
       await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-      await page.locator(clipboard === 'granted' ? '#copy-email[aria-label="Copied"]' : 'a#copy-email').waitFor();
+      await page.locator(clipboard === 'granted' ? '#copy-email[data-state="copied"]' : 'a#copy-email').waitFor();
       // The address row makes the bar taller; the browser scrolls by that much so the content stays still.
       const grown = await page.locator('.bar').evaluate((el) => el.offsetHeight) - barHeight;
       expect('scrollY after Copy email, less the bar growth', await scrolled() - grown, y);

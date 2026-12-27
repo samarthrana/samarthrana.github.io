@@ -630,15 +630,15 @@ body {
 }
 
 /* Copied: the envelope turns into a tick, so the success shows even where the button is icon-only */
-#copy-email[aria-label="Copied"] {
+#copy-email[data-state="copied"] {
   border-color: var(--mint);
 }
 
-#copy-email[aria-label="Copied"] svg {
+#copy-email[data-state="copied"] svg {
   display: none;
 }
 
-#copy-email[aria-label="Copied"]::before {
+#copy-email[data-state="copied"]::before {
   content: "";
   width: 12px;
   height: 7px;

@@ -1,11 +1,13 @@
 // The "Copy email" button.
 
-/** Copy `data-email` on click and say "Copied"; if that is impossible, show the address to copy by hand. */
-export function initCopyEmail(button) {
+/**
+ * Copy `data-email` on click and say "Copied" (on the button, and in the `status` live region for screen readers);
+ * if that is impossible, show the address to copy by hand.
+ */
+export function initCopyEmail(button, status) {
   const { email } = button.dataset;
   const label = button.querySelector('.label-long');
   const text = label.textContent;
-  const name = button.getAttribute('aria-label');
   let timer;
 
   button.addEventListener('click', async () => {
@@ -14,14 +16,17 @@ export function initCopyEmail(button) {
       await navigator.clipboard.writeText(email);
     } catch {
       showAddress(button, email);
+      status.textContent = 'Could not copy. The address is shown and selected, ready to copy.';
       return;
     }
     label.textContent = 'Copied';
-    button.setAttribute('aria-label', 'Copied');
+    button.dataset.state = 'copied';
+    status.textContent = 'Copied';
     clearTimeout(timer);
     timer = setTimeout(() => {
       label.textContent = text;
-      button.setAttribute('aria-label', name);
+      delete button.dataset.state;
+      status.textContent = ''; // so the next copy is announced again
     }, 1800);
   });
   button.hidden = false; // shipped hidden: it does nothing without this module
