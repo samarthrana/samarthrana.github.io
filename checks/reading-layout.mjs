@@ -1,5 +1,5 @@
 // Layout gate for reading pages (case studies, PRD, how-i-check), at every width the hub is held to.
-// Fails on: sideways page scroll, an element whose content spills its box, the contents rail overlapping
+// Fails on: sideways page scroll, anything drawn past the viewport edges, an element whose content spills its box, the contents rail overlapping
 // the article, a heading wider than its column. Every <details> is opened first so appendices are measured.
 import { withPage } from './lib/browser.mjs';
 import { BASE, selected } from './pages.mjs';
@@ -16,6 +16,20 @@ export function readingProblems() {
   const problems = new Set();
   const label = (el) => el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '') + (el.classList.length ? `.${[...el.classList].join('.')}` : '');
   if (document.documentElement.scrollWidth > innerWidth + 1) problems.add('page scrolls sideways');
+  // html and body clip overflow-x (base.css), so also catch anything drawn past the viewport edges.
+  // Children of their own horizontal scroller (e.g. .table-scroll) are measured by that scroller instead.
+  const inScroller = (el) => {
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      if (getComputedStyle(a).overflowX !== 'visible') return true;
+    }
+    return false;
+  };
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.closest('svg') || inScroller(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    if (r.right > innerWidth + 1 || r.left < -1) problems.add(`outside the viewport: ${label(el)}`);
+  }
   for (const el of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.overflowX !== 'visible' || el.closest('svg')) continue;
