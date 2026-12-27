@@ -395,5 +395,33 @@ await test('facts count up once; ranges are left alone and screen readers get th
   await page.clock.pauseAt(1000);
 } });
 
+// The bar is sticky, so using its controls must leave the page where the reader scrolled it. The mouse and keyboard
+// are driven directly: page.click() would do its own scrolling first.
+for (const [width, height, y] of [[1280, 600, 250], [768, 800, 600], [390, 844, 600]]) {
+  for (const clipboard of ['granted', 'refused']) {
+    await test(`at ${width}×${height}, the bar's controls never scroll the page (clipboard ${clipboard})`, async (page, expect) => {
+      if (clipboard === 'granted') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      else await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); });
+      const scrolled = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(scrollY)))));
+      await page.evaluate((top) => {
+        document.querySelector('.bar a[download]').focus({ preventScroll: true });
+        scrollTo(0, top);
+      }, y);
+      expect('scrolled to', await scrolled(), y);
+      const barHeight = await page.locator('.bar').evaluate((el) => el.offsetHeight);
+      for (const key of ['Tab', 'Tab', 'Shift+Tab', 'Shift+Tab']) {
+        await page.keyboard.press(key);
+        expect(`scrollY after ${key} to ${await page.evaluate(() => document.activeElement.textContent.trim().split(/\s+/)[0])}`, await scrolled(), y);
+      }
+      const box = await page.locator('#copy-email').boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await page.locator(clipboard === 'granted' ? '#copy-email[aria-label="Copied"]' : 'a#copy-email').waitFor();
+      // The address row makes the bar taller; the browser scrolls by that much so the content stays still.
+      const grown = await page.locator('.bar').evaluate((el) => el.offsetHeight) - barHeight;
+      expect('scrollY after Copy email, less the bar growth', await scrolled() - grown, y);
+    }, { width, height, reducedMotion: true });
+  }
+}
+
 console.log(problems.length ? `behaviour: ${problems.length} of ${count} failed` : `behaviour: all ${count} pass`);
 process.exitCode = problems.length ? 1 : 0;

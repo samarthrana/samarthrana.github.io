@@ -5,8 +5,8 @@
 // Fails on: sideways page scroll, an element whose content spills its box, tab text past its padding or
 // wrapping, a tab outside the card (desktop, where the strip does not scroll), a headline line wrapping or
 // wider than its column, a project control or tag wrapping or outside the card, the header name or role
-// truncated or wrapped, header items outside the bar, overlapping or on two rows, in-page jumps landing under the
-// sticky bar (scroll-padding-top below bar height + 16 px), a console error.
+// truncated or wrapped, header items outside the bar, overlapping or on two rows, a jump (#projects, #<project>)
+// landing under the sticky bar, a console error.
 // Height test (the one-screen rule): at 1280×800, 1440×900 and 1920×1080, for every project with the build
 // layer closed, the bottom of .project__actions is inside the first screen.
 // `node layout.mjs [--block-fonts] [width ...]`: --block-fonts loads the page without its web fonts.
@@ -136,10 +136,6 @@ export function hubProblems() {
   // The address that replaces Copy email (clipboard refused) shows in full, on one line.
   const address = bar.querySelector('a#copy-email');
   if (address && (clipped(address, bar) || lines(address) > 1)) problems.add('header email address truncated or wrapped');
-  // A jump to #<project> or the skip link must land below the sticky bar. Those jumps happen on load and on hash
-  // changes, with the bar in its first state, so the taller bar after a refused copy is not held to this.
-  const clearance = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-  if (!address && clearance < barBox.height + 16) problems.add(`jump targets land under the bar: scroll-padding-top ${clearance} px, bar ${Math.round(barBox.height)} px`);
   const actions = [...bar.querySelector('.bar__actions').children].filter((el) => el.checkVisibility());
   const items = [name, role, ...actions].filter((el) => el.checkVisibility());
   const boxes = items.map((el) => (el.matches('.bar__name, .bar__role, a#copy-email') ? textBox(el) : el.getBoundingClientRect()));
@@ -199,6 +195,23 @@ export async function layoutProblems(page) {
   return [...found].map(([problem, state]) => `${problem}  [${state}]`);
 }
 
+/** Loads each jump link afresh (the skip link's target and every project): the target must land below the sticky bar. */
+export async function jumpProblems(page) {
+  const problems = [];
+  const ids = await page.locator('article.project').evaluateAll((els) => els.map((el) => el.id));
+  for (const id of ['projects', ...ids]) {
+    await page.goto('about:blank'); // otherwise the next URL is only a hash change, not a load
+    await page.goto(`${BASE}/#${id}`, { waitUntil: 'load' });
+    await settle(page);
+    const { top, bar } = await page.evaluate((target) => ({
+      top: document.getElementById(target).getBoundingClientRect().top,
+      bar: document.querySelector('.bar').getBoundingClientRect().bottom,
+    }), id);
+    if (top < bar - 1) problems.push(`jump to #${id} lands under the bar: target top ${Math.round(top)} px, bar bottom ${Math.round(bar)} px`);
+  }
+  return problems;
+}
+
 /** The one-screen rule: per project (build closed), where .project__actions ends against the viewport height. */
 export async function heightMeasures(page, { tags = false } = {}) {
   await page.evaluate((show) => document.querySelectorAll('.project__tags').forEach((list) => { list.hidden = !show; }), tags);
@@ -251,7 +264,9 @@ async function main() {
       await open(page);
       page.setDefaultTimeout(5000);
       // A control the reader cannot reach (pushed off screen, covered) is a layout failure too.
-      return layoutProblems(page).catch((error) => [`could not drive the page: ${error.message.split('\n')[0]}`]);
+      return layoutProblems(page)
+        .then(async (problems) => [...problems, ...await jumpProblems(page)])
+        .catch((error) => [`could not drive the page: ${error.message.split('\n')[0]}`]);
     }, { width, height, reducedMotion: true, blockFonts });
     report(`/ @ ${width}×${height}`, [...result, ...consoleProblems(errors)]);
   }
