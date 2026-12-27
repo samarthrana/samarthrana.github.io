@@ -30,6 +30,9 @@ Against the live site: `BASE_URL=https://samarthrana.github.io npm run check`
 | `contrast` | a text pair from the design spec (§6) under 4.5:1 in `css/tokens.css`, or `--sage` used as a text colour anywhere in `css/` |
 | `dead-css` | a selector in `/css/*.css` or in a hub or reading page's inline `<style>` that matches nothing in any state (each project tab, build layer open, every `<details>` open; 1366 and 390 px). Hover, focus, pseudo-elements and `[aria-…]` conditions are stripped first; reduced-motion blocks are skipped |
 | `behaviour` | with JavaScript on: tabs and their ARIA wiring, `#<id>` / `#<id>-build` links, keys 1-5 and arrows, Next, the build layer, copy email (and its address fallback), the dot field, the facts count-up, the portal recording, reduced motion, or any console error |
+| `reading-layout` | on reading pages, at every width from 1920 to 320 px plus tablet portrait and landscape: sideways scroll, content spilling its box, the contents rail overlapping the article, a heading wider than its column, console errors |
+| `js-off` | with JavaScript off at 1366 px: a project missing, out of order or not visible, a build layer not visible, an expected link missing, or a control that needs JavaScript (tabs, position, build toggles, Next) visible |
+| `head` | a page without the doctype, `lang="en"`, `noindex, nofollow`, description, `og:title`, `og:description`, `og:image:alt` or favicon, or whose `og:image` is not an absolute `samarthrana.github.io` URL, does not load, or is not a 1200×627 PNG |
 
 `run.mjs` also picks up later gates (`contrast`, `dead-css`, `layout`, `reading-layout`,
 `behaviour`, `js-off`, `prototype`, `head`) as soon as their `.mjs` file exists.
@@ -64,3 +67,7 @@ First run, against the pages as they were before the rework. Failures here are e
 | `/samavesh-prototype/` | 21: `color-contrast` (sign-in card, pills, demo shortcuts) | 19: `color-contrast` |
 | `/parivartan-dashboard-/` | 13 `color-contrast`, 1 `scrollable-region-focusable` (`.scroll`) | 4 `color-contrast`, 1 `scrollable-region-focusable` |
 | `/health-app-flows/` | pass | pass |
+
+## Link-preview images
+
+`npm run og` renders each page's 1200×627 card from the page itself (its kicker and headline) and writes it to the file its `og:image` names. Re-run it after changing a page's headline, then `npm run check:head`.
