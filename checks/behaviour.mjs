@@ -8,9 +8,12 @@ const EMAIL = 'samarthrana1608@gmail.com';
 
 const problems = [];
 let count = 0;
+// `node behaviour.mjs CLS`: only the cases whose name contains the given text.
+const only = process.argv[2];
 
 /** Run one case on a fresh hub page; any failed expectation or console error fails it. */
-async function test(name, fn, { hash = '', init, before, ...options } = {}) {
+async function test(name, fn, { hash = '', init, before, waitUntil = 'load', expectedError, ...options } = {}) {
+  if (only && !name.includes(only)) return;
   count += 1;
   const found = [];
   const expect = (label, actual, wanted) => {
@@ -22,10 +25,10 @@ async function test(name, fn, { hash = '', init, before, ...options } = {}) {
       page.setDefaultTimeout(4000);
       if (init) await page.addInitScript(init);
       if (before) await before(page);
-      await page.goto(`${BASE}/${hash}`, { waitUntil: 'load' });
+      await page.goto(`${BASE}/${hash}`, { waitUntil });
       await fn(page, expect);
     }, options);
-    found.push(...errors);
+    found.push(...errors.filter((error) => !expectedError?.test(error)));
   } catch (error) {
     found.push(error.message.split('\n').slice(0, 3).join(' '));
   }
@@ -394,6 +397,94 @@ await test('facts count up once; ranges are left alone and screen readers get th
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1000);
 } });
+
+// A slow module must not move the page: the first paint (before viewer.js runs) already has the JS layout.
+// Locally the module arrives before the first paint, so it is held back 400 ms, as on a slow first visit.
+const slowModule = (page) => page.route('**/js/main.js', async (route) => {
+  await new Promise((done) => { setTimeout(done, 400); });
+  await route.continue();
+});
+
+for (const [width, height, hash] of [[1350, 940, ''], [1440, 900, ''], [412, 823, ''], [1440, 900, '#farmer'], [412, 823, '#farmer']]) {
+  await test(`at ${width}×${height}, /${hash} with a slow script shifts the layout by at most 0.05 (CLS)`, async (page, expect) => {
+    await page.locator('#tab-portal').waitFor();
+    await page.waitForTimeout(1000);
+    const { cls, sources } = await page.evaluate(() => window.shifts);
+    expect(`CLS (${sources.join('; ')})`, cls <= 0.05 ? 'at most 0.05' : Number(cls.toFixed(3)), 'at most 0.05');
+  }, {
+    width,
+    height,
+    hash,
+    before: slowModule,
+    init: () => {
+      window.shifts = { cls: 0, sources: [] };
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (entry.hadRecentInput) continue;
+          window.shifts.cls += entry.value;
+          const moved = entry.sources.map(({ node, previousRect, currentRect }) => `${node?.id || node?.className || node?.nodeName} ${Math.round(previousRect.y)}→${Math.round(currentRect.y)}`);
+          window.shifts.sources.push(`${entry.value.toFixed(3)} ${moved.join(', ')}`);
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    },
+  });
+}
+
+// Before the module runs, the tab strip and Copy email are held as invisible boxes of their real size, and only
+// the project the page will open shows; a module that cannot load leaves the whole JS-off page instead.
+for (const width of [1440, 390]) {
+  await test(`at ${width} px, before the script runs the page reserves the strip and shows one project`, async (page, expect) => {
+    // `load` waits for the held module, so the page is read as soon as its HTML, CSS and fonts are in.
+    await page.waitForFunction(() => document.querySelector('.site-foot') && [...document.querySelectorAll('link[rel="stylesheet"]')].every((link) => link.sheet));
+    await page.evaluate(() => document.fonts.ready);
+    const read = () => page.evaluate(() => {
+      const shown = (selector) => [...document.querySelectorAll(selector)].filter((el) => el.checkVisibility({ visibilityProperty: true }));
+      return {
+        shown: shown('article.project').map((el) => el.id).join(),
+        builds: shown('.project__build').length,
+        controls: shown('.viewer__tabs, #copy-email').length,
+        strip: document.querySelector('.viewer__tabs').getBoundingClientRect().height,
+        email: document.querySelector('#copy-email').getBoundingClientRect().width,
+      };
+    });
+    const early = await read();
+    expect('before the script: shown, build layers, visible placeholders', [early.shown, early.builds, early.controls], ['portal', 0, 0]);
+    // Chromium matches :target only once the script has run; other browsers may match it while parsing.
+    await page.evaluate(() => { location.hash = 'health'; });
+    expect('a #health target before the script', (await read()).shown, 'health');
+    await page.evaluate(() => window.release());
+    await page.locator('#tab-portal').waitFor();
+    const late = await page.evaluate(() => ({
+      strip: document.querySelector('.viewer__tabs').getBoundingClientRect().height,
+      email: document.querySelector('#copy-email').getBoundingClientRect().width,
+    }));
+    const near = (a, b) => (Math.abs(a - b) <= 1 ? 'within 1 px' : `${a.toFixed(1)} then ${b.toFixed(1)}`);
+    expect('tab strip height, placeholder then real', near(early.strip, late.strip), 'within 1 px');
+    expect('Copy email width, placeholder then real', near(early.email, late.email), 'within 1 px');
+  }, {
+    width,
+    height: 900,
+    waitUntil: 'commit',
+    // Hold the module until the test has measured the page without it.
+    before: async (page) => {
+      let release;
+      const held = new Promise((done) => { release = done; });
+      await page.exposeFunction('release', () => release());
+      await page.route('**/js/main.js', async (route) => {
+        await held;
+        await route.continue();
+      });
+    },
+  });
+}
+
+await test('a script that cannot load leaves every project and build layer readable', async (page, expect) => {
+  expect('visible', await page.locator('article.project, .project__build').evaluateAll((els) => els.filter((el) => el.checkVisibility()).length), 10);
+  expect('placeholders gone', await page.locator('.viewer__tabs, #copy-email').count(), 0);
+}, {
+  before: (page) => page.route('**/js/main.js', (route) => route.abort()),
+  expectedError: /^Failed to load resource: net::ERR_FAILED \S+\/js\/main\.js$/,
+});
 
 // The bar is sticky, so using its controls must leave the page where the reader scrolled it. The mouse and keyboard
 // are driven directly: page.click() would do its own scrolling first.

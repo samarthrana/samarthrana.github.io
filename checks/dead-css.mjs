@@ -4,7 +4,9 @@
 // States: initial load, every project tab, the build layer open, every <details> open, the copy-email
 // address fallback (clipboard refused); at 1366 and 390 px.
 // Interaction states (:hover, :focus…), pseudo-elements and [aria-…] conditions are stripped before matching;
-// rules inside @media (prefers-reduced-motion) and @keyframes / @font-face are skipped.
+// rules inside @media (prefers-reduced-motion), @media (scripting) and @keyframes / @font-face are skipped.
+// The scripting block styles the page before the hub's module runs, a state no snapshot here can see;
+// behaviour.mjs covers it (the slow-script and placeholder cases).
 import { withPage } from './lib/browser.mjs';
 import { BASE, selected } from './pages.mjs';
 
@@ -32,7 +34,7 @@ function matchedNow(checkInline) {
   const results = { all: [], matched: [] };
   const walk = (rules, sheet) => {
     for (const rule of rules) {
-      if (rule instanceof CSSMediaRule && /prefers-reduced-motion/.test(rule.conditionText)) continue;
+      if (rule instanceof CSSMediaRule && /prefers-reduced-motion|scripting/.test(rule.conditionText)) continue;
       if (rule instanceof CSSStyleRule) {
         for (const selector of splitTop(rule.selectorText)) {
           const key = `${sheet} | ${selector}`;

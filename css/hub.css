@@ -813,6 +813,30 @@ body {
   }
 }
 
+/* Until viewer.js runs (its tab strip still hidden), draw the page the way the script will, so nothing jumps when it
+   arrives: one project (the #target, else the first), build layers closed, and the tab strip and Copy email held as
+   invisible boxes of their real size. The strip's height is its padding and border plus one tab:
+   7px padding and 1px border twice, the label line (.9rem × 1.25), 2px, the metric line (.78rem × 1.3).
+   With scripting off none of this applies; if the script fails to load, index.html removes the placeholders. */
+@media (scripting: enabled) {
+  .viewer:has(> .viewer__tabs[hidden]) .project:not(:first-of-type, :target),
+  .viewer:has(> .viewer__tabs[hidden]):has(> .project:target) .project:first-of-type:not(:target),
+  .viewer:has(> .viewer__tabs[hidden]) .project__build {
+    display: none;
+  }
+
+  .viewer__tabs[hidden] {
+    display: flex !important;
+    block-size: calc(2 * 10px + 1px + 2 * (7px + 1px) + .9rem * 1.25 + 2px + .78rem * 1.3);
+    visibility: hidden;
+  }
+
+  .bar__actions > #copy-email[hidden] {
+    display: inline-flex !important;
+    visibility: hidden;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
