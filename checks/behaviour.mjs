@@ -25,8 +25,7 @@ async function test(name, fn, { hash = '', init, before, ...options } = {}) {
       await page.goto(`${BASE}/${hash}`, { waitUntil: 'load' });
       await fn(page, expect);
     }, options);
-    // css/hub.css does not exist until the layout task.
-    found.push(...errors.filter((error) => !/404.*\/css\/hub\.css$/.test(error)));
+    found.push(...errors);
   } catch (error) {
     found.push(error.message.split('\n').slice(0, 3).join(' '));
   }

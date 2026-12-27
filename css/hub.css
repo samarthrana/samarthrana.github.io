@@ -1,0 +1,771 @@
+/* Hub: the one-screen portfolio page. Sticky bar, intro and "How I work" on the left, the project card
+   (sage ivory, one project at a time) on the right; the card moves under the intro below 1181 px.
+   Linked after /css/tokens.css and /css/base.css. Tokens only, no literal colours.
+   The one-screen rule: at 1280×800 and up, a project's actions sit inside the first screen with the build
+   layer closed. --visual-h sizes every product visual from the screen height to make that hold. */
+
+body {
+  --gutter: var(--s-8);
+  --inline: max(var(--gutter), (100% - 1440px) / 2 + var(--gutter));
+  --visual-h: 420px;
+}
+
+/* The dot field (made by main.js): fixed behind everything, never wider than the screen */
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Sticky bar */
+.bar {
+  padding: 10px var(--inline);
+}
+
+.bar__id {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--s-4);
+}
+
+.bar__name {
+  font: 700 1.25rem/1.2 var(--font-head);
+  white-space: nowrap;
+}
+
+.bar__role {
+  color: var(--on-night-3);
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+
+.bar__actions {
+  display: flex;
+  flex: none;
+  gap: var(--s-2);
+}
+
+.label-short {
+  display: none;
+}
+
+/* Clipboard refused: the address replaces the button; it may shorten with an ellipsis, nothing else does */
+.bar:has(a#copy-email) .bar__role {
+  display: none;
+}
+
+.bar:has(a#copy-email) .bar__actions {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.bar a#copy-email {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  font-size: .875rem;
+  line-height: 22px;
+  text-overflow: ellipsis;
+}
+
+/* Page grid */
+.hub {
+  display: grid;
+  grid-template: "intro viewer" auto "how viewer" 1fr / minmax(0, 1fr) minmax(0, 820px);
+  gap: 0 var(--s-9);
+  align-items: start;
+  padding: var(--s-4) var(--inline) var(--s-9);
+}
+
+/* Intro */
+.intro {
+  grid-area: intro;
+  container-type: inline-size;
+}
+
+.headline {
+  margin: var(--s-2) 0 var(--s-5);
+  font: 400 min(86px, 16cqi)/.92 var(--font-display);
+  text-transform: uppercase;
+}
+
+.headline__line {
+  display: block;
+  white-space: nowrap;
+  animation: rise .9s var(--ease) backwards;
+}
+
+.headline__line + .headline__line {
+  color: var(--mint);
+  animation-delay: .12s;
+}
+
+.lede {
+  max-width: 34em;
+  margin-bottom: var(--s-6);
+  color: var(--on-night-2);
+  font-size: 1.125rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin: 0 0 var(--s-6);
+  padding-block: var(--s-4);
+  border-block: 1px solid var(--night-rule);
+}
+
+.facts dt {
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.facts__num {
+  display: block;
+  margin-bottom: var(--s-1);
+  font: 600 clamp(1.125rem, 6.5cqi, 1.875rem)/1.1 var(--font-head);
+  font-variant-numeric: tabular-nums;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  color: var(--on-night-3);
+  font-size: .8125rem;
+  line-height: 1.35;
+}
+
+/* How I work */
+.how {
+  grid-area: how;
+}
+
+.how h2 {
+  margin-bottom: var(--s-3);
+  color: var(--on-night-3);
+  font: 500 .8125rem/1.3 var(--font-body);
+}
+
+.how ol {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: how;
+}
+
+.how li {
+  position: relative;
+  padding-left: 28px;
+  color: var(--on-night-2);
+  font-size: .9rem;
+  line-height: 1.45;
+  counter-increment: how;
+}
+
+.how li::before {
+  content: counter(how, decimal-leading-zero);
+  position: absolute;
+  top: 1px;
+  left: 0;
+  color: var(--mint);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+
+.how strong {
+  color: var(--on-night);
+  font-weight: 500;
+}
+
+/* Project card */
+.viewer {
+  grid-area: viewer;
+  border-radius: var(--r-panel);
+  background: var(--ivory);
+  color: var(--ink);
+
+  --focus: var(--forest);
+  --link: var(--forest);
+  --btn-primary-bg: var(--forest);
+  --btn-primary-ink: var(--on-forest);
+  --btn-line: var(--sage);
+}
+
+.viewer__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-5);
+  border-bottom: 1px solid var(--ivory-rule);
+}
+
+.viewer__title {
+  font: 500 .8125rem/1.3 var(--font-body);
+}
+
+.viewer__pos {
+  color: var(--ink-3);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewer__tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px var(--s-3);
+  border-bottom: 1px solid var(--ivory-rule);
+}
+
+.viewer__tabs [role="tab"] {
+  flex: 1 0 auto;
+  padding: 7px var(--s-3);
+  border: 1px solid var(--ivory-rule);
+  border-radius: var(--r-control);
+  background: var(--ivory-2);
+  color: var(--ink-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s var(--ease), border-color .2s var(--ease);
+}
+
+.viewer__tabs [role="tab"]:hover {
+  border-color: var(--sage);
+  transform: translateY(-1px);
+}
+
+.viewer__tabs [role="tab"][aria-selected="true"] {
+  border-color: var(--sage);
+  background: var(--ivory-3);
+  box-shadow: inset 0 -3px 0 var(--sage);
+  color: var(--ink);
+}
+
+.tab__label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink);
+  font: 600 .9rem/1.25 var(--font-head);
+  white-space: nowrap;
+}
+
+/* The arrow after the name */
+.tab__label::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid currentcolor;
+  border-right: 1.5px solid currentcolor;
+  margin-right: 2px; /* room for the rotated corners */
+  opacity: .5;
+  transform: rotate(45deg);
+}
+
+[aria-selected="true"] .tab__label::after {
+  opacity: 1;
+}
+
+.tab__metric {
+  display: block;
+  margin-top: 2px;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* One project */
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--s-4) var(--s-5) var(--s-5);
+  scroll-margin-top: 88px;
+}
+
+.project + .project {
+  border-top: 1px solid var(--ivory-rule);
+}
+
+.project.is-entering {
+  animation: enter .32s var(--ease);
+}
+
+.project__kicker {
+  color: var(--ink-3);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+
+.project__title {
+  margin-top: -2px;
+  font-size: clamp(1.375rem, 1rem + 1vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project__tags li {
+  padding: 1px var(--s-2);
+  border: 1px solid var(--ivory-rule);
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-size: .75rem;
+  white-space: nowrap;
+}
+
+/* Product visual: sized from the screen height (--visual-h), on an ivory-2 backdrop */
+.project__visual {
+  margin: 0;
+  border: 1px solid var(--ivory-rule);
+  border-radius: var(--r-card);
+  background: var(--ivory-2);
+}
+
+.project__visual > img,
+.project__visual > video {
+  width: 100%;
+  max-height: var(--visual-h);
+  border-radius: calc(var(--r-card) - 1px) calc(var(--r-card) - 1px) 0 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Sized before its metadata loads, so nothing moves */
+.project__visual > video {
+  aspect-ratio: 960 / 600;
+}
+
+/* The tall phone screen rises from the bottom of its frame, cropped */
+#health .project__visual > img {
+  width: min(100%, 300px);
+  height: calc(var(--visual-h) - var(--s-4));
+  margin: var(--s-4) auto 0;
+  border-radius: var(--r-control) var(--r-control) 0 0;
+}
+
+.project__visual figcaption {
+  padding: 6px var(--s-3);
+  border-top: 1px solid var(--ivory-rule);
+  color: var(--ink-3);
+  font-size: .78rem;
+  line-height: 1.4;
+}
+
+/* AI workflow visual: the pipeline and the verifier's gates */
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) 10px;
+  margin: 0;
+  padding: var(--s-3) var(--s-3) 0;
+  list-style: none;
+  counter-reset: step;
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+.pipeline li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  counter-increment: step;
+}
+
+.pipeline li::before {
+  content: counter(step);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--sage);
+  border-radius: 50%;
+  font-size: .6875rem;
+}
+
+.pipeline li:not(:last-child)::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 1.5px;
+  background: var(--sage);
+}
+
+.pipeline strong {
+  font-weight: 600;
+}
+
+.gates {
+  width: calc(100% - var(--s-6));
+  margin: 10px var(--s-3) var(--s-1);
+  border-collapse: collapse;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.gates th,
+.gates td {
+  padding: var(--s-1) var(--s-3) var(--s-1) 0;
+  border-bottom: 1px solid var(--ivory-rule);
+  text-align: left;
+}
+
+.gates th {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.gates tfoot td {
+  padding-top: 6px;
+  border-bottom: 0;
+  color: var(--ink-2);
+}
+
+.gates tbody td:last-child {
+  color: var(--forest);
+  font-weight: 600;
+}
+
+/* Easy path vs what I chose */
+.fork {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  border: 1px solid var(--ivory-rule);
+  border-radius: var(--r-card);
+  background: var(--ivory-2);
+}
+
+.fork > div {
+  padding: 10px var(--s-4);
+}
+
+.fork__chosen {
+  border-left: 3px solid var(--sage);
+  border-radius: 0 calc(var(--r-card) - 1px) calc(var(--r-card) - 1px) 0;
+  background: var(--ivory-3);
+}
+
+.fork h4 {
+  margin-bottom: var(--s-1);
+  color: var(--ink-3);
+  font: 500 .78rem/1.3 var(--font-body);
+}
+
+.fork__chosen h4 {
+  color: var(--forest);
+}
+
+.fork p {
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.fork__easy p {
+  color: var(--ink-3);
+  text-decoration: line-through 2px var(--strike);
+}
+
+.project__result {
+  color: var(--ink-2);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.project__result strong,
+.project__ask strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.project__ask {
+  padding-top: var(--s-2);
+  border-top: 1px dashed var(--sage);
+  color: var(--ink-3);
+  font-size: .84rem;
+}
+
+/* Proof links, the build toggle and Next */
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.build-toggle,
+.project__next {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 40px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 .875rem/1.2 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.build-toggle {
+  margin-left: auto;
+  padding: var(--s-2) var(--s-4);
+  border: 1px dashed var(--sage);
+}
+
+.build-toggle::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentcolor;
+  border-bottom: 1.5px solid currentcolor;
+  transform: rotate(45deg);
+  transition: transform .2s var(--ease);
+}
+
+.build-toggle:hover,
+.build-toggle[aria-expanded="true"] {
+  border-style: solid;
+  color: var(--ink);
+}
+
+.build-toggle[aria-expanded="true"]::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.project__next {
+  padding: var(--s-2) var(--s-1);
+  border: 0;
+}
+
+.project__next:hover {
+  color: var(--ink);
+}
+
+.project__next svg {
+  transition: transform .2s var(--ease);
+}
+
+.project__next:hover svg {
+  transform: translateX(3px);
+}
+
+/* How it was built and checked */
+.project__build {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ivory-rule);
+}
+
+.project__build h4 {
+  margin-bottom: var(--s-3);
+  color: var(--ink-3);
+  font: 500 .8125rem/1.3 var(--font-body);
+}
+
+.project__build ul {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project__build li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  color: var(--ink-2);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.project__build li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: .55em;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+/* Footer */
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-6);
+  padding: var(--s-5) var(--inline) var(--s-6);
+  border-top: 1px solid var(--night-rule);
+  color: var(--on-night-3);
+  font-size: .8125rem;
+}
+
+.site-foot a {
+  color: var(--on-night);
+}
+
+/* Desktop: visuals take the height the first screen has left */
+@media (width >= 1181px) {
+  body {
+    --visual-h: clamp(150px, 100dvh - 610px, 440px);
+  }
+}
+
+/* The role line needs about 1260 px with the buttons: below that the name stands alone */
+@media (width <= 1279px) {
+  .bar__role {
+    display: none;
+  }
+}
+
+/* Card under the intro; the tabs become a scrolling strip */
+@media (width <= 1180px) {
+  body {
+    --gutter: var(--s-6);
+  }
+
+  .hub {
+    grid-template: "intro" "viewer" "how" / minmax(0, 1fr);
+    row-gap: var(--s-7);
+    padding-top: var(--s-5);
+  }
+
+  /* Full width is too wide a measure for the facts and the principles */
+  .facts,
+  .how ol {
+    max-width: 680px;
+  }
+
+  .viewer__tabs {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--s-3);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .viewer__tabs [role="tab"] {
+    scroll-snap-align: start;
+  }
+}
+
+/* Phones: short labels, icon-only email and LinkedIn, the fork stacked */
+@media (width <= 699px) {
+  body {
+    --gutter: var(--s-4);
+  }
+
+  .bar {
+    gap: var(--s-2);
+  }
+
+  .bar__name {
+    font-size: 1.125rem;
+  }
+
+  .bar__actions {
+    gap: 6px;
+  }
+
+  .bar .label-long {
+    display: none;
+  }
+
+  .label-short {
+    display: inline;
+  }
+
+  .bar .btn {
+    padding-inline: 10px;
+  }
+
+  /* With the address in the bar, Resume keeps its icon and its name for screen readers only */
+  .bar:has(a#copy-email) .label-short {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bar a#copy-email {
+    font-size: .8125rem;
+  }
+
+  .project {
+    padding: var(--s-4);
+  }
+
+  .fork {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fork__chosen {
+    border-top: 3px solid var(--sage);
+    border-left: 0;
+    border-radius: 0 0 calc(var(--r-card) - 1px) calc(var(--r-card) - 1px);
+  }
+
+  .build-toggle {
+    margin-left: 0;
+  }
+
+  /* One step per line: a connector at the end of a line would point at nothing */
+  .pipeline li::after {
+    display: none;
+  }
+}
+
+/* Small phones: a narrower gutter, Resume without its icon */
+@media (width <= 380px) {
+  body {
+    --gutter: var(--s-3);
+  }
+
+  .bar__name {
+    font-size: 1rem;
+  }
+
+  .bar .btn--primary svg {
+    display: none;
+  }
+
+  .bar:has(a#copy-email) .btn--primary svg {
+    display: block;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(.3em);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

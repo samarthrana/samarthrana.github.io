@@ -1,12 +1,14 @@
 // Dead-CSS gate: every selector in the site's own CSS must match an element in at least one page state.
 // Checked sheets: /css/*.css and inline <style> on hub and reading pages. Artifact pages are loaded too,
 // because they use shared rules such as .guide-bar, but their own inline styles are not checked.
-// States: initial load, every project tab, the build layer open, every <details> open; at 1366 and 390 px.
+// States: initial load, every project tab, the build layer open, every <details> open, the copy-email
+// address fallback (clipboard refused); at 1366 and 390 px.
 // Interaction states (:hover, :focus…), pseudo-elements and [aria-…] conditions are stripped before matching;
 // rules inside @media (prefers-reduced-motion) and @keyframes / @font-face are skipped.
 import { withPage } from './lib/browser.mjs';
 import { BASE, selected } from './pages.mjs';
 
+// Desktop with motion allowed (the dot field exists only then), phone with reduced motion.
 const WIDTHS = [1366, 390];
 
 // Runs in the page: returns the keys of checked selectors that match something right now.
@@ -78,6 +80,13 @@ async function statesOf(page, checkInline) {
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
     await snap();
   }
+  // Last, because it replaces the button: the clipboard refused, so the address shows in its place.
+  if (await page.locator('button#copy-email:visible').count()) {
+    await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); });
+    await page.click('#copy-email');
+    await page.waitForSelector('a#copy-email');
+    await snap();
+  }
   return snapshots;
 }
 
@@ -89,7 +98,7 @@ for (const { path, kind } of selected()) {
       const response = await page.goto(BASE + path, { waitUntil: 'load' });
       if (!response.ok()) return null;
       return statesOf(page, kind !== 'artifact');
-    }, { width, reducedMotion: true });
+    }, { width, reducedMotion: width === 390 });
     if (!result) {
       console.log(`skip ${path}: page missing (the links gate reports it)`);
       break;
