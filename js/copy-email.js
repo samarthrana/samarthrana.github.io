@@ -24,6 +24,7 @@ export function initCopyEmail(button) {
       button.setAttribute('aria-label', name);
     }, 1800);
   });
+  button.hidden = false; // shipped hidden: it does nothing without this module
 }
 
 // Swap the button for the address itself, already selected so Ctrl+C works.

@@ -44,19 +44,19 @@ const state = (page) => page.evaluate(() => ({
   focus: document.activeElement === document.body ? '' : document.activeElement.id || document.activeElement.className,
 }));
 
-async function expectProject(page, expect, label, id, built = false) {
+async function expectProject(page, expect, label, id, built = false, wanted = `#${id}${built ? '-build' : ''}`) {
   const { shown, built: isBuilt, hash, pos, selected } = await state(page);
   expect(label, { shown, built: isBuilt, hash, pos, selected }, {
     shown: id,
     built,
-    hash: `#${id}${built ? '-build' : ''}`,
+    hash: wanted,
     pos: `${ORDER.indexOf(id) + 1} of 5`,
     selected: `tab-${id}`,
   });
 }
 
 await test('tabs are built with the full ARIA wiring and the JS-only controls appear', async (page, expect) => {
-  await expectProject(page, expect, 'initial', 'portal');
+  await expectProject(page, expect, 'initial', 'portal', false, '');
   const tabs = await page.locator('[role=tablist] > button[role=tab]').evaluateAll((els) => els.map((el) => [
     el.id, el.type, el.getAttribute('aria-controls'), el.tabIndex,
     el.querySelector('.tab__label')?.textContent, el.querySelector('.tab__metric')?.textContent,
@@ -67,7 +67,7 @@ await test('tabs are built with the full ARIA wiring and the JS-only controls ap
   expect('panels', await page.locator('article.project').evaluateAll((els) => els.map(
     (el) => `${el.getAttribute('role')} ${el.getAttribute('aria-labelledby')}`,
   )), ORDER.map((id) => `tabpanel tab-${id}`));
-  expect('still hidden', await page.locator('.viewer__tabs[hidden], .viewer__pos[hidden], .build-toggle[hidden], .project__next[hidden]').count(), 0);
+  expect('still hidden', await page.locator('.viewer__tabs[hidden], .viewer__pos[hidden], .build-toggle[hidden], .project__next[hidden], #copy-email[hidden]').count(), 0);
   expect('entering on load', await page.locator('.is-entering').count(), 0);
 });
 
@@ -80,10 +80,12 @@ await test('clicking a tab shows that project and focuses the tab', async (page,
   expect('tabindex', await page.locator('[role=tab][tabindex="0"]').getAttribute('id'), 'tab-farmer');
 });
 
-await test('number and arrow keys change project without moving focus', async (page, expect) => {
+await test('number and arrow keys work from inside the viewer and leave a surviving focus alone', async (page, expect) => {
+  await page.evaluate(() => document.querySelector('.viewer__head').insertAdjacentHTML('beforeend', '<button id="stay" type="button">x</button>'));
+  await page.focus('#stay');
   await page.keyboard.press('3');
   await expectProject(page, expect, 'key 3', 'health');
-  expect('focus', (await state(page)).focus, '');
+  expect('focus', (await state(page)).focus, 'stay');
   await page.keyboard.press('5');
   await page.keyboard.press('ArrowRight');
   await expectProject(page, expect, 'ArrowRight from csr', 'portal');
@@ -91,6 +93,26 @@ await test('number and arrow keys change project without moving focus', async (p
   await expectProject(page, expect, 'ArrowLeft from portal', 'csr');
   for (const key of ['6', '0', 'Control+1', 'Alt+1', 'Meta+1', 'Shift+ArrowRight', 'Control+ArrowRight']) await page.keyboard.press(key);
   await expectProject(page, expect, 'ignored keys', 'csr');
+});
+
+await test('a key that hides the focused control hands focus to its twin', async (page, expect) => {
+  await page.focus('#portal .build-toggle');
+  await page.keyboard.press('3');
+  await expectProject(page, expect, 'key 3', 'health');
+  expect('focus', await page.evaluate(() => [document.activeElement.closest('article')?.id, document.activeElement.className]), ['health', 'build-toggle']);
+});
+
+await test('shortcuts do nothing, and block nothing, with focus outside the viewer', async (page, expect) => {
+  await page.evaluate(() => {
+    window.blocked = [];
+    addEventListener('keydown', (event) => { if (event.defaultPrevented) window.blocked.push(event.key); });
+  });
+  for (const target of [null, '.bar a[download]']) {
+    if (target) await page.focus(target);
+    for (const key of ['3', 'ArrowRight', 'ArrowLeft']) await page.keyboard.press(key);
+  }
+  await expectProject(page, expect, 'unchanged', 'portal', false, '');
+  expect('default prevented', await page.evaluate(() => window.blocked), []);
 });
 
 await test('arrows, Home and End inside the tablist move focus with the selection', async (page, expect) => {
@@ -106,13 +128,13 @@ await test('arrows, Home and End inside the tablist move focus with the selectio
 });
 
 await test('keys typed into form fields are left alone', async (page, expect) => {
-  await page.evaluate(() => document.body.insertAdjacentHTML('afterbegin', '<input id="i"><textarea id="t"></textarea><select id="s"><option>a</option></select><div id="c" contenteditable><b>x</b></div>'));
+  await page.evaluate(() => document.querySelector('#projects').insertAdjacentHTML('afterbegin', '<input id="i"><textarea id="t"></textarea><select id="s"><option>a</option></select><div id="c" contenteditable><b>x</b></div>'));
   for (const field of ['#i', '#t', '#s', '#c b']) {
     await page.focus(field === '#c b' ? '#c' : field);
     await page.keyboard.press('3');
     await page.keyboard.press('ArrowRight');
   }
-  await expectProject(page, expect, 'unchanged', 'portal');
+  await expectProject(page, expect, 'unchanged', 'portal', false, '');
   expect('typed', await page.inputValue('#i'), '3');
 });
 
@@ -148,10 +170,19 @@ await test('a #<id> link opens that project', async (page, expect) => {
   await expectProject(page, expect, 'load', 'csr');
 }, { hash: '#csr' });
 
-for (const hash of ['#foo', '#ai-bogus', '#ai-build-x', '#build-ai', '#%', '#projects']) {
+for (const hash of ['#foo', '#ai-bogus', '#ai-build-x', '#build-ai', '#-build', '#%', '#projects']) {
   await test(`unknown hash ${hash} falls back to the first project`, async (page, expect) => {
     await expectProject(page, expect, 'load', 'portal');
   }, { hash });
+}
+
+for (const [hash, wanted] of [['', ''], ['#foo', '#portal']]) {
+  for (const size of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
+    await test(`/${hash} at ${size.width} px opens at the top with hash "${wanted}"`, async (page, expect) => {
+      await page.waitForTimeout(300);
+      expect('scrollY, hash', await page.evaluate(() => [scrollY, location.hash]), [0, wanted]);
+    }, { hash, ...size });
+  }
 }
 
 await test('a hash changed after load is followed; the skip link keeps the current project', async (page, expect) => {
@@ -217,12 +248,32 @@ const playing = (page) => page.waitForFunction(() => !document.querySelector('#p
 
 await test('the recording plays, pauses while its panel is hidden and resumes', async (page, expect) => {
   await playing(page);
-  expect('playing', await video(page), { autoplay: true, controls: false, paused: false });
+  expect('playing', await video(page), { autoplay: true, controls: true, paused: false });
   await page.click('#tab-farmer');
   expect('hidden', (await video(page)).paused, true);
   await page.click('#tab-portal');
   await playing(page);
 });
+
+await test('a recording the reader paused stays paused', async (page, expect) => {
+  await playing(page);
+  await page.locator('#portal video').evaluate((el) => el.pause());
+  await page.click('#tab-portal');
+  await page.click('#tab-farmer');
+  await page.click('#tab-health');
+  await page.click('#tab-portal');
+  await page.waitForTimeout(300);
+  expect('paused', (await video(page)).paused, true);
+});
+
+await test('reduced motion: a recording the reader started pauses when hidden and is not restarted', async (page, expect) => {
+  await page.locator('#portal video').evaluate((el) => el.play());
+  await page.click('#tab-farmer');
+  expect('hidden', (await video(page)).paused, true);
+  await page.click('#tab-portal');
+  await page.waitForTimeout(300);
+  expect('back', (await video(page)).paused, true);
+}, { reducedMotion: true });
 
 await test('the recording does not play behind a deep link to another project', async (page, expect) => {
   await page.waitForTimeout(500);
@@ -293,6 +344,23 @@ await test('the dot field pauses while the document is hidden', async (page, exp
   await page.waitForTimeout(400);
   expect('resumed', (await pixels(page)) !== still, true);
 });
+
+await test('the dot field comes to rest within 5 s and stays there', async (page, expect) => {
+  const still = async (ms) => {
+    const before = await pixels(page);
+    await page.clock.runFor(ms);
+    return (await pixels(page)) === before;
+  };
+  await page.clock.runFor(1000);
+  expect('moving at 1 s', await still(200), false);
+  await page.clock.runFor(4000);
+  expect('still after 5.2 s', await still(1000), true);
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect('no restart', await still(1000), true);
+}, { before: async (page) => {
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
+} });
 
 const facts = (page) => page.locator('.facts dt').evaluateAll((els) => els.map((el) => {
   const heard = [...el.querySelectorAll('.facts__num:not([aria-hidden])')].map((n) => n.textContent);

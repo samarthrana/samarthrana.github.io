@@ -30,7 +30,6 @@ export function initViewer(root) {
     return tab;
   });
 
-  // Draw the current state and mirror it in the address bar (no new history entry, no scroll).
   function render() {
     projects.forEach((project, i) => {
       const selected = project.id === current;
@@ -41,12 +40,13 @@ export function initViewer(root) {
       project.querySelector('.build-toggle').setAttribute('aria-expanded', String(buildOpen));
     });
     position.textContent = `${ids.indexOf(current) + 1} of ${ids.length}`;
-    history.replaceState(history.state, '', `#${current}${buildOpen ? '-build' : ''}`);
   }
 
-  function show(id, { focus = false } = {}) {
+  // Mirror the state in the address bar: no new history entry, no scroll.
+  const writeHash = () => history.replaceState(history.state, '', `#${current}${buildOpen ? '-build' : ''}`);
+
+  function select(id, focus) {
     const index = ids.indexOf(id);
-    if (index < 0) return;
     const previous = projects[ids.indexOf(current)];
     const held = previous?.contains(document.activeElement) ? document.activeElement : null;
     current = id;
@@ -66,19 +66,31 @@ export function initViewer(root) {
     root.dispatchEvent(new CustomEvent('project:show', { detail: id }));
   }
 
+  // What the reader (or the caller) asks for; unlike a page load, it is written to the address bar.
+  function show(id, { focus = false } = {}) {
+    if (!ids.includes(id)) return;
+    select(id, focus);
+    writeHash();
+  }
+
   function setBuild(open) {
     buildOpen = open;
     render();
+    writeHash();
   }
 
   const step = (by) => ids[(ids.indexOf(current) + by + ids.length) % ids.length];
 
-  // #<id> or #<id>-build; anything else is the first project.
+  // #<id> or #<id>-build; anything else is the first project. A bare URL stays bare.
   function fromHash() {
     const [, id, build] = /^#([a-z]+)(-build)?$/.exec(location.hash) ?? [];
     const known = ids.includes(id);
     buildOpen = known && Boolean(build);
-    show(known ? id : ids[0]);
+    select(known ? id : ids[0]);
+    if (known || !location.hash) return;
+    // Rewriting a bad hash before the browser has looked for its target would scroll the page to it.
+    if (document.readyState === 'complete') writeHash();
+    else addEventListener('load', writeHash, { once: true });
   }
 
   for (const project of projects) {
@@ -86,7 +98,8 @@ export function initViewer(root) {
     project.querySelector('.project__next').addEventListener('click', () => show(step(1)));
   }
 
-  document.addEventListener('keydown', (event) => {
+  // Only inside the viewer (WCAG 2.1.4): elsewhere the keys keep their usual meaning.
+  root.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (event.target.closest(FIELDS)) return;
     const inTabs = tablist.contains(event.target);
@@ -103,7 +116,7 @@ export function initViewer(root) {
 
   addEventListener('hashchange', () => {
     // The skip link points at the viewer itself: keep the project the reader is on.
-    if (location.hash === `#${root.id}`) render();
+    if (location.hash === `#${root.id}`) writeHash();
     else fromHash();
   });
 

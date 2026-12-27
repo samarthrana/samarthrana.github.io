@@ -1,7 +1,7 @@
 // With JavaScript off the hub must still be the whole portfolio: all five projects visible
 // in order, each build layer open, every proof and contact link present. Content with the
 // `hidden` attribute (the skill tags until they are signed off) is exempt, and the controls
-// that only work with JS (tabs, position, build toggles, Next) must stay hidden.
+// that only work with JS (tabs, position, build toggles, Next, Copy email) must stay hidden.
 import { withPage } from './lib/browser.mjs';
 import { BASE } from './pages.mjs';
 
@@ -19,7 +19,7 @@ const LINKS = [
   '/parivartan-dashboard-/',
   'https://github.com/samarthrana/samarthrana.github.io',
 ];
-const JS_ONLY = '.viewer__tabs, .viewer__pos, .build-toggle, .project__next';
+const JS_ONLY = '.viewer__tabs, .viewer__pos, .build-toggle, .project__next, #copy-email';
 
 const { result: problems } = await withPage(async (page) => {
   const response = await page.goto(`${BASE}/`, { waitUntil: 'load' });

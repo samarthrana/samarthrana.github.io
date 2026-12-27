@@ -20,24 +20,25 @@ if (!stillness) {
   for (const number of document.querySelectorAll('.facts__num')) countUp(number);
 }
 
-/** Play the portal recording only while its panel shows; under reduced motion leave it to the reader. */
+/** Controls always; autoplay only when motion is allowed; never playing behind a hidden panel. */
 function initRecording(root, video) {
-  if (stillness) {
-    video.controls = true;
-    return;
-  }
-  video.autoplay = true;
+  video.controls = true;
+  video.autoplay = !stillness;
+  let shown = false;
+  let resume = !stillness;
   root.addEventListener('project:show', ({ detail }) => {
-    if (detail !== 'portal') {
+    const showing = detail === 'portal';
+    if (!showing) {
+      // A recording the reader paused stays paused when they come back.
+      if (shown) resume = !stillness && !video.paused;
       video.pause();
-      return;
+    } else if (!shown && resume) {
+      video.play().catch((error) => {
+        // Blocked autoplay leaves the poster; AbortError only means the reader moved on first.
+        if (error.name === 'NotAllowedError') video.autoplay = false;
+      });
     }
-    video.play().catch((error) => {
-      // AbortError only means the reader moved on first.
-      if (error.name !== 'NotAllowedError') return;
-      video.autoplay = false;
-      video.controls = true;
-    });
+    shown = showing;
   });
 }
 

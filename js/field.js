@@ -1,8 +1,11 @@
 // The ambient dot field behind the hub. Decoration only.
 
 const DOTS = 140;
+// Motion that starts by itself must end within 5 s unless it can be paused (WCAG 2.2.2).
+const DRIFT_MS = 5000;
+const EASE_MS = 1500;
 
-/** Drift ~140 dots in --dot on `canvas`; does nothing under reduced motion, rests while the tab is hidden. */
+/** Drift ~140 dots in --dot on `canvas`, then ease to rest; still under reduced motion and hidden tabs. */
 export function initField(canvas) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const context = canvas.getContext('2d');
@@ -19,6 +22,8 @@ export function initField(canvas) {
   let height;
   let frame;
   let last;
+  let start;
+  let resting = false;
 
   function draw() {
     context.clearRect(0, 0, width, height);
@@ -44,18 +49,22 @@ export function initField(canvas) {
   function tick(time) {
     const seconds = Math.min(time - (last ?? time), 100) / 1000;
     last = time;
+    start ??= time;
+    const left = DRIFT_MS - (time - start);
+    const speed = Math.max(0, Math.min(1, left / EASE_MS));
     for (const dot of dots) {
-      dot.x = (dot.x + (dot.dx * seconds) / width + 1) % 1;
-      dot.y = (dot.y + (dot.dy * seconds) / height + 1) % 1;
+      dot.x = (dot.x + (dot.dx * speed * seconds) / width + 1) % 1;
+      dot.y = (dot.y + (dot.dy * speed * seconds) / height + 1) % 1;
     }
     draw();
-    frame = requestAnimationFrame(tick);
+    if (left > 0) frame = requestAnimationFrame(tick);
+    else resting = true;
   }
 
   function run() {
     cancelAnimationFrame(frame);
     last = undefined;
-    if (!document.hidden) frame = requestAnimationFrame(tick);
+    if (!document.hidden && !resting) frame = requestAnimationFrame(tick);
   }
 
   addEventListener('resize', resize);
