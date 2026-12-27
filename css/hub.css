@@ -788,8 +788,19 @@ body {
     border-radius: 0 0 calc(var(--r-card) - 1px) calc(var(--r-card) - 1px);
   }
 
+  /* Proof links and the toggle share the row in equal halves (or take it whole); Next sits at the right */
+  .project__actions > a.btn,
+  .build-toggle {
+    flex: 1 1 40%;
+    justify-content: center;
+  }
+
   .build-toggle {
     margin-left: 0;
+  }
+
+  .project__next {
+    margin-left: auto;
   }
 
   /* One step per line: a connector at the end of a line would point at nothing */
