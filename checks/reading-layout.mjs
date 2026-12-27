@@ -1,6 +1,6 @@
 // Layout gate for reading pages (case studies, PRD, how-i-check), at every width the hub is held to.
 // Fails on: sideways page scroll, anything drawn past the viewport edges, an element whose content spills its box, the contents rail overlapping
-// the article, a heading wider than its column. Every <details> is opened first so appendices are measured.
+// the article, a heading wider than its column, a two-column decision table that has to scroll. Every <details> is opened first so appendices are measured.
 import { withPage } from './lib/browser.mjs';
 import { BASE, selected } from './pages.mjs';
 
@@ -34,6 +34,10 @@ export function readingProblems() {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.overflowX !== 'visible' || el.closest('svg')) continue;
     if (el.clientWidth > 0 && el.scrollWidth - el.clientWidth > 1) problems.add(`spills: ${label(el)}`);
+  }
+  // A two-column decision table (easy path, what I chose) must fit the screen; only wider tables may scroll.
+  for (const table of document.querySelectorAll('.decisions')) {
+    if (table.rows[0]?.cells.length <= 2 && table.scrollWidth > table.parentElement.clientWidth + 1) problems.add(`two-column table scrolls sideways: ${label(table.parentElement)}`);
   }
   const toc = document.querySelector('.toc');
   const article = document.querySelector('.reading article');

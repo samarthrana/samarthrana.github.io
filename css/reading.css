@@ -2,8 +2,9 @@
    A forest-night head band with the decision and a few facts, then a sage-ivory body with a contents rail.
    Linked after /css/tokens.css and /css/base.css. */
 
+/* 1018 px: the rail, the gap and the 680 px article fill it exactly, so head, body and footer share both edges */
 .wrap {
-  width: min(100%, 1200px);
+  width: min(100%, 1018px);
   margin-inline: auto;
   padding-inline: var(--s-8);
 }
@@ -191,6 +192,11 @@
   min-width: 30rem;
   border-collapse: collapse;
   font-size: .9375rem;
+}
+
+/* Two-column tables (easy path, what I chose) wrap to the screen; only wider ones scroll */
+.decisions:not(:has(th:nth-child(3))) {
+  min-width: 0;
 }
 
 .decisions th {
