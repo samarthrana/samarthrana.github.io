@@ -5,13 +5,18 @@
 // Fails on: sideways page scroll, an element whose content spills its box, tab text past its padding or
 // wrapping, a tab outside the card (desktop, where the strip does not scroll), a headline line wrapping or
 // wider than its column, a project control or tag wrapping or outside the card, the header name or role
-// truncated or wrapped, header items outside the bar, overlapping or on two rows, a console error.
+// truncated or wrapped, header items outside the bar, overlapping or on two rows, in-page jumps landing under the
+// sticky bar (scroll-padding-top below bar height + 16 px), a console error.
 // Height test (the one-screen rule): at 1280×800, 1440×900 and 1920×1080, for every project with the build
 // layer closed, the bottom of .project__actions is inside the first screen.
 // `node layout.mjs [--block-fonts] [width ...]`: --block-fonts loads the page without its web fonts.
 import { withPage } from './lib/browser.mjs';
 import { BASE } from './pages.mjs';
 import { SIZES } from './reading-layout.mjs';
+
+// The reading sizes plus two inside the desktop grid's narrowest range (1181–1215 px), where the intro column is
+// at its thinnest (233–268 px).
+const HUB_SIZES = [...SIZES, { width: 1181, height: 900 }, { width: 1200, height: 900 }];
 
 export const SCREENS = [
   { width: 1280, height: 800 },
@@ -131,6 +136,10 @@ export function hubProblems() {
   // The address that replaces Copy email (clipboard refused) shows in full, on one line.
   const address = bar.querySelector('a#copy-email');
   if (address && (clipped(address, bar) || lines(address) > 1)) problems.add('header email address truncated or wrapped');
+  // A jump to #<project> or the skip link must land below the sticky bar. Those jumps happen on load and on hash
+  // changes, with the bar in its first state, so the taller bar after a refused copy is not held to this.
+  const clearance = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  if (!address && clearance < barBox.height + 16) problems.add(`jump targets land under the bar: scroll-padding-top ${clearance} px, bar ${Math.round(barBox.height)} px`);
   const actions = [...bar.querySelector('.bar__actions').children].filter((el) => el.checkVisibility());
   const items = [name, role, ...actions].filter((el) => el.checkVisibility());
   const boxes = items.map((el) => (el.matches('.bar__name, .bar__role, a#copy-email') ? textBox(el) : el.getBoundingClientRect()));
@@ -237,7 +246,7 @@ async function main() {
     await settle(page);
   };
 
-  for (const { width, height } of pick(SIZES)) {
+  for (const { width, height } of pick(HUB_SIZES)) {
     const { result, errors } = await withPage(async (page) => {
       await open(page);
       page.setDefaultTimeout(5000);

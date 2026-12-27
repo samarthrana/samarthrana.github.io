@@ -20,6 +20,11 @@ body {
   pointer-events: none;
 }
 
+/* Jumps (#<project>, the skip link) and focus scrolling stop below the sticky bar (61 px here, up to 97 px at ≤819 px) */
+html {
+  scroll-padding-top: 88px;
+}
+
 /* Sticky bar */
 .bar {
   padding: 10px var(--inline);
@@ -146,6 +151,13 @@ body {
   color: var(--on-night-3);
   font-size: .8125rem;
   line-height: 1.35;
+}
+
+/* Below about 270 px (the desktop grid at 1181–1215 px) three columns cannot hold "27,800+" or "requirements" */
+@container (inline-size < 280px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* How I work */
@@ -298,7 +310,6 @@ body {
   flex-direction: column;
   gap: 10px;
   padding: var(--s-4) var(--s-5) var(--s-5);
-  scroll-margin-top: 88px;
 }
 
 .project + .project {
@@ -693,6 +704,10 @@ body {
 
 /* Narrow: the role takes a row of its own under the name and the buttons, wrapping if it must */
 @media (width <= 819px) {
+  html {
+    scroll-padding-top: 124px;
+  }
+
   .bar {
     flex-wrap: wrap;
     gap: 0 6px;
