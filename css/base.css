@@ -114,10 +114,6 @@ a {
   color: var(--btn-primary-ink);
 }
 
-.btn--ghost {
-  border-color: transparent;
-}
-
 /* Sticky top bar (hub) */
 .bar {
   position: sticky;
