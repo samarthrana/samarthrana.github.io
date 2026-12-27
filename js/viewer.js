@@ -4,7 +4,7 @@ const FIELDS = 'input, textarea, select, video, [contenteditable]:not([contented
 
 /** Turn the stack of projects under `root` into tabs; returns { show(id, { focus }), setBuild(open) }. */
 export function initViewer(root) {
-  const projects = [...root.querySelectorAll('article.project')];
+  const projects = [...root.querySelectorAll('section.project')];
   const ids = projects.map((project) => project.id);
   const tablist = root.querySelector('[role="tablist"]');
   const position = root.querySelector('.viewer__pos');

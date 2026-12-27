@@ -38,7 +38,7 @@ async function test(name, fn, { hash = '', init, before, waitUntil = 'load', exp
 }
 
 const state = (page) => page.evaluate(() => ({
-  shown: [...document.querySelectorAll('article.project')].filter((el) => !el.hidden).map((el) => el.id).join(),
+  shown: [...document.querySelectorAll('section.project')].filter((el) => !el.hidden).map((el) => el.id).join(),
   built: [...document.querySelectorAll('.project:not([hidden]) .project__build')].some((el) => !el.hidden),
   hash: location.hash,
   pos: document.querySelector('.viewer__pos').textContent,
@@ -66,7 +66,7 @@ await test('tabs are built with the full ARIA wiring and the JS-only controls ap
   expect('tab ids', tabs.map((t) => t[0]), ORDER.map((id) => `tab-${id}`));
   expect('first tab', tabs[0], ['tab-portal', 'button', 'portal', 0, 'Scholarship portal', '38 screens']);
   expect('roving tabindex', tabs.map((t) => t[3]), [0, -1, -1, -1, -1]);
-  expect('panels', await page.locator('article.project').evaluateAll((els) => els.map(
+  expect('panels', await page.locator('section.project').evaluateAll((els) => els.map(
     (el) => `${el.getAttribute('role')} ${el.getAttribute('aria-labelledby')}`,
   )), ORDER.map((id) => `tabpanel tab-${id}`));
   expect('still hidden', await page.locator('.viewer__tabs[hidden], .viewer__pos[hidden], .build-toggle[hidden], .project__next[hidden], #copy-email[hidden]').count(), 0);
@@ -79,7 +79,7 @@ await test('clicking a tab shows that project and focuses the tab', async (page,
   await page.click('#tab-farmer');
   await expectProject(page, expect, 'farmer', 'farmer');
   expect('focus', (await state(page)).focus, 'tab-farmer');
-  expect('visible', await page.locator('article.project').evaluateAll((els) => els.filter((el) => el.checkVisibility()).map((el) => el.id)), ['farmer']);
+  expect('visible', await page.locator('section.project').evaluateAll((els) => els.filter((el) => el.checkVisibility()).map((el) => el.id)), ['farmer']);
   expect('fade class', await page.locator('#farmer.is-entering').count(), 1);
   expect('tabindex', await page.locator('[role=tab][tabindex="0"]').getAttribute('id'), 'tab-farmer');
 });
@@ -103,7 +103,7 @@ await test('a key that hides the focused control hands focus to its twin', async
   await page.focus('#portal .build-toggle');
   await page.keyboard.press('3');
   await expectProject(page, expect, 'key 3', 'health');
-  expect('focus', await page.evaluate(() => [document.activeElement.closest('article')?.id, document.activeElement.className]), ['health', 'build-toggle']);
+  expect('focus', await page.evaluate(() => [document.activeElement.closest('.project')?.id, document.activeElement.className]), ['health', 'build-toggle']);
 });
 
 await test('shortcuts do nothing, and block nothing, with focus outside the viewer', async (page, expect) => {
@@ -150,7 +150,7 @@ await test('Next advances, wraps and keeps keyboard focus on a Next button', asy
   await page.keyboard.press('5');
   await page.click('#csr .project__next');
   await expectProject(page, expect, 'wrap', 'portal');
-  expect('focus', await page.evaluate(() => document.activeElement.closest('article')?.id), 'portal');
+  expect('focus', await page.evaluate(() => document.activeElement.closest('.project')?.id), 'portal');
 });
 
 await test('on a phone, Next brings the selected tab into the strip without moving the page', async (page, expect) => {
@@ -448,7 +448,7 @@ for (const width of [1440, 390]) {
     const read = () => page.evaluate(() => {
       const shown = (selector) => [...document.querySelectorAll(selector)].filter((el) => el.checkVisibility({ visibilityProperty: true }));
       return {
-        shown: shown('article.project').map((el) => el.id).join(),
+        shown: shown('section.project').map((el) => el.id).join(),
         builds: shown('.project__build').length,
         controls: shown('.viewer__tabs, #copy-email').length,
         strip: document.querySelector('.viewer__tabs').getBoundingClientRect().height,
@@ -487,7 +487,7 @@ for (const width of [1440, 390]) {
 }
 
 await test('a script that cannot load leaves every project and build layer readable', async (page, expect) => {
-  expect('visible', await page.locator('article.project, .project__build').evaluateAll((els) => els.filter((el) => el.checkVisibility()).length), 10);
+  expect('visible', await page.locator('section.project, .project__build').evaluateAll((els) => els.filter((el) => el.checkVisibility()).length), 10);
   expect('placeholders gone', await page.locator('.viewer__tabs, #copy-email').count(), 0);
 }, {
   before: (page) => page.route('**/js/main.js', (route) => route.abort()),

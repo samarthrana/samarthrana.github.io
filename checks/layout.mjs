@@ -198,7 +198,7 @@ export async function layoutProblems(page) {
 /** Loads each jump link afresh (the skip link's target and every project): the target must land below the sticky bar. */
 export async function jumpProblems(page) {
   const problems = [];
-  const ids = await page.locator('article.project').evaluateAll((els) => els.map((el) => el.id));
+  const ids = await page.locator('section.project').evaluateAll((els) => els.map((el) => el.id));
   for (const id of ['projects', ...ids]) {
     await page.goto('about:blank'); // otherwise the next URL is only a hash change, not a load
     await page.goto(`${BASE}/#${id}`, { waitUntil: 'load' });
