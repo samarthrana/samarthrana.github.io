@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Samavesh — Role Workflows</title>
+<meta name="robots" content="noindex, nofollow" />
+<title>Scholarship portal role workflows · Samarth Rana</title>
+<meta name="description" content="How each role moves through the archived Samavesh scholarship portal prototype, with links that open each screen." />
+<meta property="og:title" content="Scholarship portal role workflows · Samarth Rana" />
+<meta property="og:description" content="How each role moves through the archived Samavesh scholarship portal prototype, with links that open each screen." />
+<meta property="og:image" content="https://samarthrana.github.io/samavesh-prototype/og.png" />
+<meta property="og:image:alt" content="The Samavesh scholarship portal prototype" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/css/tokens.css" />
+<link rel="stylesheet" href="/css/base.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Mukta:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,7 +23,7 @@
   --marigold:#e8821e; --marigold-soft:#f6b24a; --marigold-50:#fdf2e2;
   --cream:#faf6ef; --cream-2:#f3ece0; --paper:#ffffff;
   --ink:#1b2b29; --ink-soft:#4d605d; --ink-faint:#869693;
-  --muted:#7c8c89;
+  --muted:#566663;
   --line:#e7ddcf;
   --green:#2f9e63; --green-50:#e7f4ec;
   --blue:#2f6fd6; --blue-50:#e7eefb;
@@ -50,7 +59,7 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
 .wf-node.wf-action{background:var(--green-50);border-color:var(--green);color:#1f6b43;border-radius:30px}
 .wf-node.wf-screen{background:var(--marigold-50);border-color:var(--marigold);color:#8a4b07;cursor:pointer;transition:.15s}
 .wf-node.wf-screen:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(232,130,30,.22)}
-.wf-node.wf-screen::after{content:" \2197";font-size:11px;opacity:.55}
+.wf-node.wf-screen::after{content:" \2192";font-size:11px;opacity:.55}
 .wf-node.wf-decision{background:var(--blue-50);border-color:var(--blue);color:#1f4c95;border-radius:8px}
 .wf-node.wf-decision::before{content:"\25C6  ";color:var(--blue);font-size:11px}
 .wf-note{background:#fdeaf0;border:1.4px dashed #dd6c97;color:#9a3a5e;border-radius:10px;padding:9px 13px;font-size:11.5px;max-width:300px;text-align:center;margin:8px auto 0;line-height:1.35}
@@ -65,17 +74,25 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
 .wf-foot{margin-top:34px;text-align:center}
 .wf-foot a{display:inline-flex;align-items:center;gap:8px;background:var(--teal-700);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:30px}
 .wf-foot a:hover{background:var(--teal-900)}
+html,body{overflow-x:visible}
+.guide-bar{margin:-34px -22px 24px}
+.wf-rolebar{flex-wrap:wrap;max-width:100%}
 @media(max-width:760px){.wf-phases{flex-direction:column}.wf-split{flex-direction:column;align-items:center;gap:8px}}
 @media print{body{background:#fff;background-image:none;padding:0}.wf-section{break-inside:avoid;border:none;background:none}.wf-node.wf-screen::after{content:""}}
 </style>
 </head>
 <body>
+<div class="guide-bar" id="guide">
+  <a href="https://samarthrana.github.io/">Samarth Rana</a>
+  <p>An archived prototype with demo data: this page maps each role's steps, and every amber box opens that screen.</p>
+  <a href="https://samarthrana.github.io/#portal">Back to portfolio</a>
+</div>
 <div class="wf-wrap">
   <div class="wf-head">
     <div class="mark">स</div>
     <div>
       <h1>Samavesh — Role Workflows</h1>
-      <p>How each role moves through the platform. Click any <b>amber screen</b> to open it live in the wireframe.</p>
+      <p>How each role moves through the platform. Click any <b>amber screen</b> to open it live in the prototype.</p>
     </div>
   </div>
 
@@ -86,14 +103,12 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
     <div class="lg"><span class="sw d"></span>Decision (a branch)</div>
     <div class="lg"><span class="sw n"></span>Note</div>
   </div>
-  <p class="wf-tip">Modelled on the Samavesh program workflow. Screen links open the prototype already signed-in as that role.</p>
+  <p class="wf-tip">Screen links open the prototype already signed-in as that role.</p>
 
   <section class="wf-section" id="wf-overview"><h2>Program Overview — the 4 phases</h2><div class="wf-phases">
     <div class="wf-phase"><div class="ph-h">Phase 1 · Onboarding</div>
       <div class="wf-lane">
         <div class="wf-split"><div class="wf-col"><span class="wf-blabel">Fellow</span><a class="wf-node wf-screen" href="index.html?role=fellow&amp;screen=f-onboard" target="_blank">Digital Onboarding Form</a></div><div class="wf-col"><span class="wf-blabel">Student link</span><a class="wf-node wf-screen" href="index.html?role=student&amp;screen=s-onboard" target="_blank">Student self-onboards</a><div class="wf-link"></div><a class="wf-node wf-screen" href="index.html?role=fellow&amp;screen=f-approvals" target="_blank">Fellow approves</a></div><div class="wf-col"><span class="wf-blabel">Camp link / QR</span><a class="wf-node wf-screen" href="index.html?role=fellow&amp;screen=f-camps" target="_blank">Camp onboarding</a></div></div>
-        <div class="wf-link"></div>
-        <div class="wf-note">For this we require an mForm</div>
         <div class="wf-link"></div>
         <div class="wf-node wf-action">Fills form + DPDP consent</div>
         <div class="wf-link"></div>
@@ -117,7 +132,6 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
             <a class="wf-node wf-screen" href="index.html?role=fellow&amp;screen=f-docapp" target="_blank">Procure &amp; upload</a>
             <div class="wf-link"></div>
             <a class="wf-node wf-screen" href="index.html?role=admin&amp;screen=a-verify" target="_blank">Admin verifies</a>
-            <div class="wf-note">Added: verification gate (implicit in the original)</div>
           </div>
           <div class="wf-col"><span class="wf-blabel">Yes</span>
             <div class="wf-node wf-action">Submit on govt portal</div>
@@ -150,7 +164,6 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
         </div>
         <div class="wf-link"></div>
         <div class="wf-node wf-action">MIS dashboard auto-updates</div>
-        <div class="wf-note">Vocabulary reconciled to the build: Under Review → Under Scrutiny; Redirected for Correction → Re-apply</div>
       </div>
     </div>
   </div>
@@ -170,7 +183,7 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
       <div class="wf-col"><a class="wf-node wf-screen" href="index.html?role=student&amp;screen=learning" target="_blank">Learning</a><div class="wf-note">Planned — Frappe LMS</div></div>
       <div class="wf-col"><a class="wf-node wf-screen" href="index.html?role=student&amp;screen=profile" target="_blank">Profile</a><div class="wf-note">Read-only · managed by Fellow</div></div><div class="wf-col"><a class="wf-node wf-screen" href="index.html?role=student&amp;screen=s-my-onboarding" target="_blank">My Onboarding</a><div class="wf-note">Read-only copy · request a change</div></div>
     </div>
-    <div class="wf-note" style="max-width:none">The student self-onboards, uploads their own documents and requests changes; the Fellow runs the applications (RBAC-04).</div>
+    <div class="wf-note" style="max-width:none">The student self-onboards, uploads their own documents and requests changes; the Fellow runs the applications.</div>
   </div></section>
   <section class="wf-section" id="wf-fellow"><h2>2 &middot; Fellow journey</h2><div class="wf-rolebar"><b>Frappe Desk</b> · demo login <b>rahul.more@samavesh.org</b> · the Fellow <b>runs the engine</b> (all 4 phases)</div>
   <div class="wf-lane">
@@ -185,7 +198,7 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
     <div class="wf-node wf-decision">Duplicate exists?</div>
     <div class="wf-split">
       <div class="wf-col"><span class="wf-blabel">Yes</span><div class="wf-node wf-action">Open existing profile</div></div>
-      <div class="wf-col"><span class="wf-blabel">No</span><a class="wf-node wf-screen" href="index.html?role=fellow&amp;screen=f-onboard" target="_blank">Onboarding Form (mForm)</a><div class="wf-link"></div><div class="wf-node wf-action">Capture DPDP consent → profile created</div></div>
+      <div class="wf-col"><span class="wf-blabel">No</span><a class="wf-node wf-screen" href="index.html?role=fellow&amp;screen=f-onboard" target="_blank">Onboarding Form</a><div class="wf-link"></div><div class="wf-node wf-action">Capture DPDP consent → profile created</div></div>
     </div>
     <div class="wf-link"></div>
     <a class="wf-node wf-screen" href="index.html?role=fellow&amp;screen=f-student" target="_blank">Student Detail</a>
@@ -222,7 +235,7 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
       <div class="wf-col"><a class="wf-node wf-screen" href="index.html?role=admin&amp;screen=a-tasks" target="_blank">Applications</a><div class="wf-link"></div><div class="wf-node wf-action">Oversee all · Reassign</div></div><div class="wf-col"><a class="wf-node wf-screen" href="index.html?role=admin&amp;screen=a-camps" target="_blank">Camps</a><div class="wf-link"></div><div class="wf-node wf-action">Create &amp; monitor camps</div></div><div class="wf-col"><a class="wf-node wf-screen" href="index.html?role=admin&amp;screen=a-attendance" target="_blank">Attendance &amp; leave</a><div class="wf-note">Standard Frappe HR app</div></div>
 <div class="wf-col"><a class="wf-node wf-screen" href="index.html?role=admin&amp;screen=a-profile" target="_blank">My Profile</a><div class="wf-link"></div><div class="wf-node wf-action">Account settings</div></div>
     </div>
-    <div class="wf-note" style="max-width:none">Admin gates verification &amp; approval and oversees all Fellows (RBAC-05).</div>
+    <div class="wf-note" style="max-width:none">Admin gates verification &amp; approval and oversees all Fellows.</div>
   </div></section>
   <section class="wf-section" id="wf-mentor"><h2>4 &middot; Mentor journey</h2><div class="wf-rolebar"><b>Web Portal</b> · demo login <b>dr.meera.joshi@gmail.com</b> · a <b>parallel</b> lane (Dr. Meera Joshi)</div>
   <div class="wf-lane">
@@ -235,10 +248,10 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
       <div class="wf-col"><a class="wf-node wf-screen" href="index.html?role=mentor&amp;screen=m-sessions" target="_blank">Sessions</a><div class="wf-link"></div><div class="wf-node wf-action">Join · Mark complete · + Mentor note</div><div class="wf-link"></div><div class="wf-node wf-decision">Cancel &gt; T-4h?</div><div class="wf-split"><div class="wf-col"><span class="wf-blabel">Yes</span><div class="wf-node wf-action">Penalty-free</div></div><div class="wf-col"><span class="wf-blabel">No</span><div class="wf-node wf-action">Recorded no-show</div></div></div></div>
       <div class="wf-col"><a class="wf-node wf-screen" href="index.html?role=mentor&amp;screen=m-profile" target="_blank">Profile</a><div class="wf-link"></div><div class="wf-node wf-action">Bio · tags · mode · hour cap</div></div>
     </div>
-    <div class="wf-note" style="max-width:none">Mentor sees mentee first name + topic only — no PII, no student feedback (RBAC-03). Whether mentors publish their own availability or a Program Admin does is pending client confirmation (BRD OI-11).</div>
+    <div class="wf-note" style="max-width:none">Mentor sees mentee first name + topic only — no PII, no student feedback.</div>
   </div></section>
 
-  <div class="wf-foot"><a href="index.html">&larr; Open the Samavesh wireframe</a></div>
+  <div class="wf-foot"><a href="index.html">&larr; Open the Samavesh prototype</a></div>
 </div>
 </body>
 </html>

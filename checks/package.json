@@ -15,6 +15,7 @@
     "check:js-off": "node js-off.mjs",
     "check:behaviour": "node behaviour.mjs",
     "check:head": "node head.mjs",
+    "check:prototype": "node prototype.mjs",
     "og": "node og.mjs",
     "check": "node run.mjs"
   },

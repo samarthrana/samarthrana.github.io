@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Samavesh · Student Portal (Wireframe)</title>
+<meta name="robots" content="noindex, nofollow" />
+<title>Scholarship portal prototype · Samarth Rana</title>
+<meta name="description" content="An archived clickable prototype of the Samavesh scholarship portal with demo data: student, Fellow, admin and mentor views." />
+<meta property="og:title" content="Scholarship portal prototype · Samarth Rana" />
+<meta property="og:description" content="An archived clickable prototype of the Samavesh scholarship portal with demo data: student, Fellow, admin and mentor views." />
+<meta property="og:image" content="https://samarthrana.github.io/samavesh-prototype/og.png" />
+<meta property="og:image:alt" content="The Samavesh scholarship portal prototype" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/css/tokens.css" />
+<link rel="stylesheet" href="/css/base.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Mukta:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,12 +24,12 @@
   --marigold:#e8821e; --marigold-soft:#f6b24a; --marigold-50:#fdf2e2;
   --cream:#faf6ef; --cream-2:#f3ece0; --paper:#ffffff;
   --ink:#1b2b29; --ink-soft:#4d605d; --ink-faint:#8696930;
-  --muted:#7c8c89;
+  --muted:#566663;
   --line:#e7ddcf;
-  --green:#2f9e63; --green-50:#e7f4ec;
-  --blue:#2f6fd6; --blue-50:#e7eefb;
-  --red:#d2553f; --red-50:#fbeae6;
-  --amber:#d99413; --amber-50:#fbf1de;
+  --green:#1f7a49; --green-50:#e7f4ec;
+  --blue:#285fc0; --blue-50:#e7eefb;
+  --red:#b23f2b; --red-50:#fbeae6;
+  --amber:#8a6000; --amber-50:#fbf1de;
   --shadow-sm:0 1px 2px rgba(27,43,41,.06),0 2px 8px rgba(27,43,41,.05);
   --shadow-md:0 6px 22px rgba(27,43,41,.10);
   --shadow-lg:0 18px 48px rgba(14,110,102,.16);
@@ -28,6 +37,14 @@
   --rail:232px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+/* base.css is linked for the guide bar; undo its page and .btn defaults that would restyle the prototype */
+html,body{overflow-x:visible}
+.btn{min-height:0;border:none;white-space:normal;font-family:inherit;line-height:inherit}
+.btn:hover{opacity:1}
+select{max-width:100%}
+.card,.grid>*{min-width:0}
+/* base.css stops animations under reduced motion; these start hidden and rely on one to appear */
+@media (prefers-reduced-motion:reduce){.stagger>*{opacity:1!important}}
 html{scroll-behavior:smooth}
 body{
   font-family:'Mukta',system-ui,sans-serif;
@@ -328,7 +345,9 @@ img{max-width:100%}
 .modal textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:14px;resize:none;margin:8px 0 16px;background:var(--paper)}
 
 /* ---------- Login ---------- */
-.login-wrap{position:fixed;inset:0;z-index:100;display:flex;background:var(--cream)}
+.login-wrap{display:flex;min-height:calc(100vh - 44px);background:var(--cream)}
+.login-wrap:not([style*="none"]) ~ .app,
+.login-wrap:not([style*="none"]) ~ .botnav{display:none}
 .login-art{flex:1;background:linear-gradient(150deg,var(--teal-700),var(--teal-900));color:#eafaf7;padding:54px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .login-art::after{content:"";position:absolute;right:-90px;bottom:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(246,178,74,.42),transparent 65%)}
 .login-art::before{content:"";position:absolute;left:-60px;top:30%;width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(255,255,255,.12)}
@@ -372,7 +391,6 @@ img{max-width:100%}
 /* demo shortcuts — re-styled tertiary chips */
 .demo-shortcuts{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
 .demo-shortcuts .dsh-label{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin-bottom:9px;display:flex;align-items:center;gap:8px}
-.demo-shortcuts .dsh-label::before{content:"\26A1";font-size:13px}
 .demo-shortcuts .dsh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .demo-shortcuts button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:var(--cream);border-radius:8px;padding:8px 10px;text-align:left;cursor:pointer;transition:.15s;font-family:inherit}
 .demo-shortcuts button:hover{border-color:var(--teal-500);background:var(--teal-50);transform:translateY(-1px)}
@@ -380,7 +398,7 @@ img{max-width:100%}
 .demo-shortcuts button small{font-size:10.5px;color:var(--muted);line-height:1.2;word-break:break-all}
 .login-foot-link{display:block;text-align:center;margin-top:14px;font-size:13px;font-weight:600;color:var(--teal-700);text-decoration:none}
 
-/* Sign in / Sign up toggle + OTP (ID 1) */
+/* Sign in / Sign up toggle + OTP */
 .auth-tabs{display:flex;gap:6px;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:18px}
 .auth-tabs button{flex:1;padding:8px 10px;border:none;background:transparent;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft);border-radius:7px;cursor:pointer;transition:.15s}
 .auth-tabs button.on{background:#fff;color:var(--teal-700);box-shadow:var(--shadow-sm)}
@@ -390,13 +408,13 @@ img{max-width:100%}
 .otp-sent-note{font-size:12.5px;color:var(--ink-soft);margin:2px 0 4px}
 .auth-ok{display:none;align-items:center;gap:8px;background:var(--green-50);color:var(--green);font-weight:600;font-size:13.5px;padding:10px 14px;border-radius:10px;margin-top:10px}
 
-/* WhatsApp reach-out buttons (ID 3) */
+/* WhatsApp reach-out buttons */
 .wa-cta{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#062e16;border:none;border-radius:9px;padding:11px 16px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;transition:.15s}
 .wa-cta:hover{filter:brightness(.96)}
 .wa-cta.alt{background:#fff;color:#0b6b3a;border:1.5px solid #25D366}
 .wa-cta svg{width:17px;height:17px}
 
-/* Unified scholarship card — details left, status right (ID 4) */
+/* Unified scholarship card — details left, status right */
 .sch2{display:grid;grid-template-columns:1fr 232px;gap:0;align-items:stretch}
 .sch2-main{padding:16px 18px;min-width:0}
 .sch2-side{border-left:1px solid var(--line);background:var(--cream);padding:16px 16px;display:flex;flex-direction:column;gap:8px;justify-content:center}
@@ -405,7 +423,7 @@ img{max-width:100%}
 .sch2-side .s-next{font-size:12px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
 @media(max-width:640px){.sch2{grid-template-columns:1fr}.sch2-side{border-left:none;border-top:1px solid var(--line)}}
 
-/* Sub-documents behind a "Don't have" main doc (ID 5) */
+/* Sub-documents behind a "Don't have" main doc */
 .subdoc-host{margin-top:12px}
 .dont-have-btn{font-family:inherit;font-size:12px;font-weight:600;color:var(--ink-soft);background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:5px 12px;cursor:pointer;transition:.15s}
 .dont-have-btn:hover{border-color:var(--amber);color:var(--amber)}
@@ -418,7 +436,7 @@ img{max-width:100%}
 .have-seg .hc-opt+.hc-opt{border-left:1.5px solid var(--line)}
 .have-seg .hc-opt.on{background:var(--teal-700);color:#fff}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
-/* Document search + notifications + whose-turn (Task 8/9) */
+/* Document search + notifications + whose-turn */
 .doc-search-wrap{display:flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:16px}
 .doc-search-wrap svg{width:18px;height:18px;color:var(--muted);flex:0 0 auto}
 .doc-search{border:none;outline:none;background:none;font-family:inherit;font-size:14px;width:100%;color:var(--ink)}
@@ -453,12 +471,12 @@ img{max-width:100%}
 .subdoc-row .attach-btn svg{width:13px;height:13px}
 .subdoc-fellow summary{font-size:12.5px;font-weight:600;color:var(--teal-700);cursor:pointer;padding:6px 0}
 
-/* ID 7 attendance — Fellow Log In/Out card */
+/* Attendance — Fellow Log In/Out card */
 .att-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-left:4px solid var(--teal-500)}
 .att-state{font-size:13.5px;color:var(--ink-soft)}
 .att-state b{color:var(--ink)}
 
-/* ID 12 Fellow notes (student-visible) */
+/* Fellow notes (student-visible) */
 .note-form{background:var(--cream);border:1px solid var(--line);border-radius:11px;padding:14px;margin-bottom:14px}
 .note-form .nf-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .note-form select,.note-form input,.note-form textarea{font-family:inherit;font-size:13.5px;border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;outline:none}
@@ -968,10 +986,10 @@ img{max-width:100%}
 /* indicators (Frappe = colored dot + text, no chip bg) */
 .fd .pill{background:transparent!important;padding:3px 0;font-weight:500;font-size:12px;border-radius:0}
 .fd .pill .pdot{width:8px;height:8px}
-.fd .pill.green{color:#28a745!important}.fd .pill.green .pdot{background:#28a745}
-.fd .pill.blue{color:#2490ef!important}.fd .pill.blue .pdot{background:#2490ef}
-.fd .pill.amber{color:#cb7800!important}.fd .pill.amber .pdot{background:#ff9a00}
-.fd .pill.red{color:#e24c4c!important}.fd .pill.red .pdot{background:#e24c4c}
+.fd .pill.green{color:#1e7e34!important}.fd .pill.green .pdot{background:#28a745}
+.fd .pill.blue{color:#1569b8!important}.fd .pill.blue .pdot{background:#2490ef}
+.fd .pill.amber{color:#95570a!important}.fd .pill.amber .pdot{background:#ff9a00}
+.fd .pill.red{color:#b53535!important}.fd .pill.red .pdot{background:#e24c4c}
 .fd .pill.teal{color:#7575ff!important}.fd .pill.teal .pdot{background:#7575ff}
 .fd .pill.grey{color:#8d99a6!important}.fd .pill.grey .pdot{background:#c0c6cc}
 /* stat -> Frappe number card */
@@ -1250,8 +1268,7 @@ img{max-width:100%}
 .mis-fig .mfl{font-size:11.5px;color:var(--muted);margin-top:3px}
 .mis-chip{background:var(--teal-50);color:var(--teal-700);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600}
 .funnel .fdrop{flex:0 0 104px;width:104px;font-size:11.5px;color:var(--muted);font-weight:600}
-/* Standard Frappe HR desk, replicated so the client clicks the real screens (2026-09-01).
-   Styled from the reference screenshots in wireframe/img/ (redacted) — stock app, Dhwani bench. */
+/* Standard Frappe HR desk screens. */
 .fdesk{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:14px;box-shadow:var(--shadow-sm)}
 .fd-top{background:#7a1c22;color:#fff;display:flex;align-items:center;gap:10px;padding:9px 14px;font-size:12.5px}
 .fd-top .fd-logo{width:22px;height:22px;border-radius:50%;background:#fff;color:#7a1c22;display:grid;place-items:center;font-weight:800;font-size:10px;flex:0 0 22px}
@@ -1314,13 +1331,14 @@ img{max-width:100%}
 .fdesk.full .fd-main{overflow:auto}
 .fd-body{min-height:460px}
 .fd-full-note{font-size:11.5px;color:var(--muted);margin-top:8px}
-.fd-ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.fd-ref a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-.fd-ref a:hover{border-color:#7a1c22}
-.fd-ref img{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
+<div class="guide-bar" id="guide">
+  <a href="https://samarthrana.github.io/">Samarth Rana</a>
+  <p>An archived prototype with demo data: pick a role under Demo shortcuts, use the menu, and <a href="./">return to sign-in</a> to switch.</p>
+  <a href="https://samarthrana.github.io/#portal">Back to portfolio</a>
+</div>
 
 <!-- ============ LOGIN ============ -->
 <div class="login-wrap" id="loginWrap">
@@ -1368,14 +1386,14 @@ img{max-width:100%}
 
       <!-- Tertiary: demo shortcuts -->
       <div class="demo-shortcuts">
-        <div class="dsh-label">Demo shortcuts (this wireframe)</div>
+        <div class="dsh-label">Demo shortcuts</div>
         <div class="dsh-grid">
           <button onclick="loginAs('student')"><b>Student</b><small>aarti.pawar@gmail.com</small></button>
           <button onclick="loginAs('fellow')"><b>Fellow</b><small>rahul.more@samavesh.org</small></button>
           <button onclick="loginAs('admin')"><b>Admin</b><small>meera.nair@samavesh.org</small></button>
           <button onclick="loginAs('mentor')"><b>Mentor</b><small>dr.meera.joshi@gmail.com</small></button>
         </div>
-        <a href="workflow.html" target="_blank" class="login-foot-link">📊 View the role workflows →</a>
+        <a href="workflow.html" target="_blank" class="login-foot-link">View the role workflows →</a>
       </div>
       </div><!-- /signinPane -->
 
@@ -1499,22 +1517,22 @@ img{max-width:100%}
 
     <main class="content">
 
-      <!-- ========== GATED ONBOARDING STEP (ID 10 — shown to a signed-up, not-yet-approved student) ========== -->
+      <!-- ========== GATED ONBOARDING STEP (shown to a signed-up, not-yet-approved student) ========== -->
       <section class="screen" id="s-gate">
         <div style="max-width:640px;margin:32px auto 0">
           <div class="hero stagger" style="margin-bottom:22px">
             <div class="greet">Welcome to Samavesh</div>
-            <h2>Let's get you started 🌿</h2>
+            <h2>Let's get you started</h2>
             <p>You're signed up. Your first step is the <b style="color:#fff">onboarding form</b> — once you submit it, your Fellow reviews it and your full portal (scholarships, documents &amp; more) unlocks.</p>
           </div>
           <div class="card" id="sGateFill" style="text-align:center;padding:32px 24px">
-            <div style="font-size:38px;line-height:1;margin-bottom:10px">📝</div>
+            <div style="font-size:38px;line-height:1;margin-bottom:10px"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
             <h3 class="serif" style="font-size:20px;margin-bottom:8px">Fill your Onboarding Form</h3>
             <p style="color:var(--ink-soft);font-size:14px;margin:0 auto 20px;max-width:44ch">A one-time form so we can match you to the right scholarships. You can save a draft and resume anytime.</p>
             <button class="btn btn-primary btn-block" id="sGateBtn" data-go="s-onboard">Fill Onboarding Form</button>
           </div>
           <div class="card" id="sGatePending" style="display:none;text-align:center;padding:32px 24px;border-left:4px solid var(--marigold)">
-            <div style="font-size:38px;line-height:1;margin-bottom:10px">⏳</div>
+            <div style="font-size:38px;line-height:1;margin-bottom:10px"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
             <h3 class="serif" style="font-size:20px;margin-bottom:8px">Your form is with your Fellow for review</h3>
             <p style="color:var(--ink-soft);font-size:14px;margin:0 auto;max-width:48ch">Thanks! Your Fellow will review your details and approve your onboarding. Your full portal unlocks once approved — we'll notify you.</p>
             <button class="btn btn-ghost btn-sm" data-go="s-my-onboarding" style="margin-top:16px">Review what you submitted →</button>
@@ -1522,7 +1540,7 @@ img{max-width:100%}
         </div>
       </section>
 
-      <!-- ========== STUDENT SELF-FILL ONBOARDING FORM (ID 10 · Task 6) ========== -->
+      <!-- ========== STUDENT SELF-FILL ONBOARDING FORM ========== -->
             <section class="screen" id="s-onboard">
         <div class="page-h" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
           <div><div class="eyebrow">Onboarding</div><h1>Your Onboarding Form</h1><p>Fill this once so we can match you to the right scholarships. Save a draft and resume anytime — your Fellow reviews it after you submit.</p></div>
@@ -1549,12 +1567,12 @@ img{max-width:100%}
       <section class="screen active" id="home">
         <div class="hero stagger">
           <div class="greet">Good afternoon,</div>
-          <h2>Welcome back, Aarti 🌿</h2>
+          <h2>Welcome back, Aarti</h2>
           <p>You have <b style="color:#fff">4 scholarship applications</b> in progress and <b style="color:#fff">9 documents</b> on file. Tap any application below to see its full journey.</p>
           <div class="quote">“ From the margins to the mainstream. ”</div>
         </div>
 
-        <!-- Stats (moved above applications per ID 3) -->
+        <!-- Stats -->
         <div class="grid g-3 stagger">
           <div class="card stat hoverable">
             <div class="top"><div class="ic teal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg></div></div>
@@ -1570,20 +1588,19 @@ img{max-width:100%}
           </div>
         </div>
 
-        <!-- WhatsApp reach-out (ID 3) — two channels: assigned Fellow (IP) + central helpline -->
+        <!-- Help: the assigned Fellow and the central helpline -->
         <div class="card" style="margin:14px 0;border-left:4px solid #25D366">
           <h4 class="serif" style="font-size:17px;margin:0 0 4px">Have a question? Reach out on WhatsApp</h4>
           <p style="color:var(--ink-soft);font-size:13.5px;margin:0 0 12px">Message your Fellow for anything about your scholarships or documents, or the Samavesh helpline for general help.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <!-- Production: IP number resolves to the student's assigned Fellow (dynamic). -->
-            <a class="wa-cta" href="https://wa.me/919800000011?text=Hi%20Rahul%2C%20I%20have%20a%20question%20about%20my%20scholarship" target="_blank" rel="noopener">
+            <button type="button" class="wa-cta" onclick="alert('Demo: in a live build this opens a WhatsApp chat with your Fellow.')">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.3.6-.6.8-.8 1-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg>
-              Message my Fellow (IP)
-            </a>
-            <a class="wa-cta alt" href="https://wa.me/919800000000?text=Hi%20Samavesh%2C%20I%20need%20some%20help" target="_blank" rel="noopener">
+              Message my Fellow
+            </button>
+            <button type="button" class="wa-cta alt" onclick="alert('Demo: in a live build this opens a WhatsApp chat with the helpline.')">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.3.6-.6.8-.8 1-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg>
               Samavesh helpline
-            </a>
+            </button>
           </div>
         </div>
 
@@ -2057,19 +2074,19 @@ img{max-width:100%}
         <div class="grid g-3 stagger" id="mentorGrid">
           <div class="card hoverable mentor" data-tags="career,higher-studies">
             <div class="ph">M</div><h4>Dr. Meera Joshi</h4><div class="role">Career Counsellor · 12 yrs</div>
-            <div class="stars">★★★★★ <span style="color:var(--muted)">4.9</span></div>
+            <div class="stars">Rated <span style="color:var(--muted)">4.9 out of 5</span></div>
             <div class="tags"><span class="tagk">Career</span><span class="tagk">Higher Studies</span></div>
             <button class="btn btn-primary btn-sm" data-book="Dr. Meera Joshi">Book a session</button>
           </div>
           <div class="card hoverable mentor" data-tags="engineering,scholarships">
             <div class="ph" style="background:linear-gradient(140deg,#e8821e,#f6b24a);color:#3a2400">A</div><h4>Amit Deshmukh</h4><div class="role">Software Engineer</div>
-            <div class="stars">★★★★★ <span style="color:var(--muted)">4.8</span></div>
+            <div class="stars">Rated <span style="color:var(--muted)">4.8 out of 5</span></div>
             <div class="tags"><span class="tagk">Engineering</span><span class="tagk">Scholarships</span></div>
             <button class="btn btn-primary btn-sm" data-book="Amit Deshmukh">Book a session</button>
           </div>
           <div class="card hoverable mentor" data-tags="commerce,marathi">
             <div class="ph" style="background:linear-gradient(140deg,#2f6fd6,#1c4ea8)">S</div><h4>Sunita Kamble</h4><div class="role">College Professor</div>
-            <div class="stars">★★★★☆ <span style="color:var(--muted)">4.6</span></div>
+            <div class="stars">Rated <span style="color:var(--muted)">4.6 out of 5</span></div>
             <div class="tags"><span class="tagk">Commerce</span><span class="tagk">Marathi</span></div>
             <button class="btn btn-primary btn-sm" data-book="Sunita Kamble">Book a session</button>
           </div>
@@ -2083,7 +2100,7 @@ img{max-width:100%}
           <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6.5 12 3l9 3.5L12 10 3 6.5Z"/><path d="M21 6.5V13"/><path d="M6 8.6V14c0 1.4 2.7 3 6 3s6-1.6 6-3V8.6"/></svg></div>
           <h2>Your Learning Journey is coming soon</h2>
           <p>Structured courses on careers, life skills and exam prep — with badges and certificates — will live here. We're building it in the next phase.</p>
-          <div class="chip">🚧 Planned for Phase 3</div>
+          <div class="chip">Planned for Phase 3</div>
         </div>
       </section>
 
@@ -2117,7 +2134,7 @@ img{max-width:100%}
           </div>
         </div>
 
-        <!-- ID 12: notes from the Fellow (read-only for the student) -->
+        <!-- Notes from the Fellow (read-only for the student) -->
         <div class="card">
           <h3 style="font-size:18px;margin-bottom:4px">Notes from your Fellow</h3>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Points your Fellow noted after calls or meetings. Something missing? Message your Fellow on WhatsApp.</p>
@@ -2239,7 +2256,7 @@ img{max-width:100%}
         <div class="tabpane on" id="ms-upcoming">
           <div class="readonly-note" style="margin-bottom:14px">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            You see only the mentee's first name and discussion topic — no income, Aadhaar or documents (RBAC-03).
+            You see only the mentee's first name and discussion topic — no income, Aadhaar or documents.
           </div>
           <div class="card" style="margin-bottom:12px">
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h4 class="serif" style="font-size:17px">Aarti P.</h4><span class="pill blue"><span class="pdot"></span>Scheduled</span></div>
@@ -2375,13 +2392,12 @@ img{max-width:100%}
       <section class="screen active" id="f-home">
         <div class="hero stagger">
           <div class="greet">Phase 1–4 · Fellow workspace</div>
-          <h2>Namaste, Rahul 🙏</h2>
+          <h2>Namaste, Rahul</h2>
           <p>You're supporting <b style="color:#fff">24 students</b> through their scholarship journey. <b style="color:#fff">11 tasks</b> need your attention today.</p>
           <div class="quote">“ One student, one journey, end to end. ”</div>
         </div>
 
-        <!-- Attendance lives in the standard Frappe HR app (2026-09-01) — this card points there.
-             It no longer punches: there is no custom check-in in the Samavesh build. -->
+        <!-- Attendance lives in the standard Frappe HR app; this card points there. -->
         <div class="card att-card" id="fAttCard">
           <div>
             <div class="eyebrow">Attendance</div>
@@ -2390,11 +2406,11 @@ img{max-width:100%}
           </div>
         </div>
 
-        <!-- Workload cards (12, per docs/source/New Feedbacks/Point_08_Fellow_Interface_Cards.md). Eight figures are
+        <!-- Workload cards (12). Eight figures are
              computed live from CASES + FIN; document-support and history figures come from FDASH. -->
         <div class="fdash-grid stagger" id="fDashCards"></div>
 
-        <!-- My targets (Point 6): the same figures the Admin sets on Fellows & Users. -->
+        <!-- My targets: the same figures the Admin sets on Fellows & Users. -->
         <div id="myTargets"></div>
 
         <!-- Caseload triage summary (derived from the unified Applications caseload) -->
@@ -2452,7 +2468,7 @@ img{max-width:100%}
       <!-- ===== MY STUDENTS ===== -->
       <section class="screen" id="f-students">
         <div class="page-h" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
-          <div><div class="eyebrow">Caseload</div><h1>My Students</h1><p>Showing <span id="fStuShown">10</span> of 24 students assigned to you (rest paginated) · you only see your own students (RBAC).</p></div>
+          <div><div class="eyebrow">Caseload</div><h1>My Students</h1><p>Showing <span id="fStuShown">10</span> of 24 students assigned to you (rest paginated) · you only see your own students.</p></div>
           <button class="btn btn-primary" data-go="f-onboard">+ Onboard New Student</button>
         </div>
 
@@ -2551,7 +2567,7 @@ img{max-width:100%}
         </div>
       </section>
 
-      <!-- ===== ONBOARDING APPROVALS (ID 10 · Task 7) — self-registered students awaiting Fellow approval ===== -->
+      <!-- ===== ONBOARDING APPROVALS — self-registered students awaiting Fellow approval ===== -->
       <section class="screen" id="f-approvals">
         <div class="page-h"><div class="eyebrow">Workspace</div><h1>Onboarding Approvals</h1><p>Students who signed up and submitted their onboarding form. Review, correct any discrepancy (edit the fields), then approve — approval unlocks the student's full portal and adds them to your caseload.</p></div>
         <div id="approvalList"></div>
@@ -2572,7 +2588,7 @@ img{max-width:100%}
         <div class="dt-actions" id="faActionBar" style="position:sticky;bottom:0;z-index:5">
           <div class="dt-act-meta">Reviewing self-registered onboarding submission</div>
           <div class="dt-act-btns">
-            <a class="btn btn-ghost btn-sm" id="faWhatsapp" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2Z"/></svg>Message student</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="faWhatsapp" onclick="alert('Demo: in a live build this opens a WhatsApp chat with this student.')"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2Z"/></svg>Message student</button>
             <button class="btn btn-primary" onclick="approveOnboarding(document.getElementById('faActionBar').dataset.aid)">Approve onboarding</button>
           </div>
         </div>
@@ -2591,7 +2607,7 @@ img{max-width:100%}
 
         <div class="dt-form" id="onbForm">
 
-          <!-- Camp context (Point 5, Track 1) — shown only when reached via a camp link. -->
+          <!-- Camp context — shown only when reached via a camp link. -->
           <div class="camp-banner" id="onbCampBanner" style="display:none"></div>
 
           <!-- ===== Section anchor sidebar (sticky, scroll-spy) ===== -->
@@ -2686,13 +2702,12 @@ img{max-width:100%}
                 <div class="q"><div class="qen">How did you hear about SAMAVESH? <span class="req">*</span></div>
                   <select id="onbHeard">
                     <option value="">Select</option>
-                    <option>GSP Girls</option>
-                    <option>Mudita Alliance</option>
-                    <option>Chaitanya</option>
-                    <option>Forbes Marshall Kasarwadi</option>
+                    <option>Partner NGO A</option>
+                    <option>Partner NGO B</option>
+                    <option>Community centre</option>
+                    <option>Employer partner</option>
                     <option>College</option>
-                    <option>Eaton Employees</option>
-                    <option>Thermax Foundation</option>
+                    <option>CSR foundation</option>
                     <option>Other</option>
                   </select>
                 </div>
@@ -2864,7 +2879,7 @@ img{max-width:100%}
               </div>
             </section>
 
-            <!-- Fellow assignment (Point 5): full org list on the regular form; scoped to the camp's fellows
+            <!-- Fellow assignment: full org list on the regular form; scoped to the camp's fellows
                  when the form is reached through a camp link. -->
             <section class="dt-section" id="sec-assign">
               <h3 class="dt-sec-title"><span class="anum">9</span>Fellow assignment</h3>
@@ -2943,7 +2958,7 @@ img{max-width:100%}
             </div>
           </div>
 
-          <!-- ID 12: Fellow notes (shown read-only to the student on their profile) -->
+          <!-- Fellow notes (shown read-only to the student on their profile) -->
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px"><h3 style="font-size:18px">Notes</h3><button class="btn btn-primary btn-sm" id="addNoteBtn" onclick="showNoteForm(this)">+ Add note</button></div>
             <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Notes from calls or meetings. These are <b>visible to the student</b> (read-only) on their profile.</p>
@@ -3050,7 +3065,7 @@ img{max-width:100%}
             <p style="font-size:13px;color:var(--ink-soft);max-width:60ch">Procure, upload and re-upload documents here. A Program Admin reviews and Accepts/Rejects each one. Uploads: <b>PDF only · 1–2 MB</b>. Same Must Have / Good to Have categorisation as the Onboarding form.</p>
             <button class="btn btn-gold btn-sm" data-go="f-docapp">+ Documentation Application</button>
           </div>
-          <!-- To-and-fro: a doc the student just uploaded floats to the top for the Fellow to review (Task 9) -->
+          <!-- To-and-fro: a doc the student just uploaded floats to the top for the Fellow to review -->
           <div class="card" style="border-left:4px solid var(--marigold);margin-bottom:14px">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><h3 style="font-size:15px;margin:0">Recently uploaded by student</h3><span class="soon" style="background:var(--marigold-50);color:#9a5b00">New</span></div>
             <div class="review-row doc-row">
@@ -3137,7 +3152,7 @@ img{max-width:100%}
           </div>
         </div>
 
-        <!-- Applications tab — per-scholarship status accordion (FELLOW ACTIONS — §10.3). Click a row to open that application's details. -->
+        <!-- Applications tab — per-scholarship status accordion (FELLOW ACTIONS). Click a row to open that application's details. -->
         <div class="tabpane" id="fp-apps">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
             <p style="font-size:13px;color:var(--ink-soft);margin:0">Each scholarship application with its current status. Click a row for details and actions. Put a case On Hold or Discard it from the <b>Applications</b> list.</p>
@@ -3278,7 +3293,7 @@ img{max-width:100%}
           </div>
         </div>
 
-        <!-- Financial Tracking tab — installment-wise disbursement per application (Module 5). Fellow enters; Admin and student read. -->
+        <!-- Financial Tracking tab — installment-wise disbursement per application. Fellow enters; Admin and student read. -->
         <div class="tabpane" id="fp-fin">
           <p style="font-size:13px;color:var(--ink-soft);margin:0 0 14px">Installment-wise disbursement per application — amount, status, date and proof of benefit received, tracked separately for the student and the institute. A section opens once its application is Approved.</p>
           <div class="fin-host" data-app="pm" data-mode="edit"></div>
@@ -3316,12 +3331,11 @@ img{max-width:100%}
         <div class="empty" id="fCaseEmpty" style="display:none">No applications in this view.</div>
       </section>
 
-      <!-- ===== FELLOW MY ATTENDANCE (ID 7) ===== -->
+      <!-- ===== FELLOW MY ATTENDANCE ===== -->
       <section class="screen" id="f-attendance">
         <div class="page-h"><div class="eyebrow">Attendance</div><h1>My Attendance</h1><p>Check in, see your attendance, apply for leave.</p></div>
 
-        <!-- Point 9 / Module 13: the standard Frappe HR app's own screens, replicated so they can be
-             clicked (2026-09-01). No Samavesh customisation — see docs/superpowers/specs/2026-09-01-*. -->
+        <!-- Standard Frappe HR screens. -->
         <div id="hrDeskFellow"></div>
       </section>
 
@@ -3449,16 +3463,12 @@ img{max-width:100%}
                 <div class="q full"><div class="qen">Reference (if any)</div>
                   <select>
                     <option value="">Select</option>
-                    <option>Astitva</option>
-                    <option>Ajeevika</option>
-                    <option>Ashta No Kai</option>
-                    <option>Panaah</option>
-                    <option>WFC</option>
-                    <option>Mudita Alliance</option>
-                    <option>GSP Girls</option>
-                    <option>Nari Samata Manch</option>
-                    <option>Doorstep Foundation</option>
-                    <option>Swaroopwardhini</option>
+                    <option>Partner NGO A</option>
+                    <option>Partner NGO B</option>
+                    <option>Partner NGO C</option>
+                    <option>Partner NGO D</option>
+                    <option>Partner NGO E</option>
+                    <option>Partner NGO F</option>
                     <option>Other</option>
                   </select>
                 </div>
@@ -3526,7 +3536,7 @@ img{max-width:100%}
                 <div class="q full"><div class="qen">Scheme Name <span class="req">*</span></div>
                   <select onchange="var o=this.parentNode.querySelector('.sch-other'); o.style.display=this.value==='Other'?'':'none'; if(this.value==='Other') o.focus();" id="schScheme"></select>
                   <input class="sch-other" type="text" placeholder="Scheme name exactly as on the government portal" style="display:none;margin-top:8px" />
-                  <div class="qhelp">23 schemes from the client eligibility sheet, grouped by department, plus <b>Other</b>. Use Other only for a scheme not in the master; the Program Admin reviews it and adds it to the catalogue.</div>
+                  <div class="qhelp">23 schemes, grouped by department, plus <b>Other</b>. Use Other only for a scheme not in the master; the Program Admin reviews it and adds it to the catalogue.</div>
                 </div>
                 <div class="q"><div class="qen">Application ID <span class="req">*</span></div><input type="text" id="schAppId" placeholder="Application ID from portal" style="font-family:'Courier New',monospace" /></div>
                 <div class="q"><div class="qen">Application Status <span class="req">*</span></div>
@@ -3706,15 +3716,15 @@ img{max-width:100%}
         </div>
 
         <div class="misfilters">
-          <select onchange="misFilter(this,'Period')"><option>Date range: This FY (25-26)</option><option>Last 30 days</option><option>This quarter</option><option>Custom…</option></select>
-          <select onchange="misFilter(this,'State')"><option>All States</option><option>Maharashtra</option></select>
-          <select onchange="misFilter(this,'District')"><option>All Districts</option><option>Pune</option><option>Nashik</option><option>Satara</option></select>
-          <select onchange="misFilter(this,'Fellow')"><option>All Fellows</option><option>Rahul More</option><option>Sandip K</option><option>Dhanashree O</option></select>
-          <select onchange="misFilter(this,'Scholarship')"><option>All Scholarships</option><option>GoI Post-Matric</option><option>OBC Post-Matric</option></select>
-          <select onchange="misFilter(this,'Category')"><option>All Categories</option><option>SC</option><option>ST</option><option>OBC</option><option>VJNT</option><option>Minority</option></select>
-          <select onchange="misFilter(this,'Student')"><option>All Students</option><option>Aarti Ramesh Pawar</option><option>Kavya Deshmukh</option><option>Sneha Patil</option></select>
-          <select onchange="misFilter(this,'College')" id="misCollege"><option>All Colleges</option></select>
-          <select onchange="misFilter(this,'Migrant')"><option>Migrant status: All</option><option>Migrant</option><option>Non-migrant</option></select>
+          <select aria-label="Period filter" onchange="misFilter(this,'Period')"><option>Date range: This FY (25-26)</option><option>Last 30 days</option><option>This quarter</option><option>Custom…</option></select>
+          <select aria-label="State filter" onchange="misFilter(this,'State')"><option>All States</option><option>Maharashtra</option></select>
+          <select aria-label="District filter" onchange="misFilter(this,'District')"><option>All Districts</option><option>Pune</option><option>Nashik</option><option>Satara</option></select>
+          <select aria-label="Fellow filter" onchange="misFilter(this,'Fellow')"><option>All Fellows</option><option>Rahul More</option><option>Sandip K</option><option>Dhanashree O</option></select>
+          <select aria-label="Scholarship filter" onchange="misFilter(this,'Scholarship')"><option>All Scholarships</option><option>GoI Post-Matric</option><option>OBC Post-Matric</option></select>
+          <select aria-label="Category filter" onchange="misFilter(this,'Category')"><option>All Categories</option><option>SC</option><option>ST</option><option>OBC</option><option>VJNT</option><option>Minority</option></select>
+          <select aria-label="Student filter" onchange="misFilter(this,'Student')"><option>All Students</option><option>Aarti Ramesh Pawar</option><option>Kavya Deshmukh</option><option>Sneha Patil</option></select>
+          <select aria-label="College filter" onchange="misFilter(this,'College')" id="misCollege"><option>All Colleges</option></select>
+          <select aria-label="Migrant filter" onchange="misFilter(this,'Migrant')"><option>Migrant status: All</option><option>Migrant</option><option>Non-migrant</option></select>
           <span id="misFilterNote" style="font-size:12.5px;color:var(--teal-700);font-weight:600;align-self:center"></span>
           <span class="mis-chip" id="misChip" style="display:none"></span>
         </div>
@@ -3730,7 +3740,7 @@ img{max-width:100%}
 
         <div class="card" style="margin-bottom:20px">
           <h3 style="font-size:18px;margin-bottom:6px">Stage-wise Funnel</h3>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:18px">Student journey · 5 stages (MIS-06). Decision outcomes (Approved · Disbursed · Re-apply · Rejected) shown alongside.</p>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:18px">Student journey · 5 stages. Decision outcomes (Approved · Disbursed · Re-apply · Rejected) shown alongside.</p>
           <div class="funnel">
             <div class="frow"><div class="flbl">Onboarded</div><div class="fbarwrap"><div class="fbar" style="width:100%">480</div></div></div>
             <div class="frow"><div class="flbl">Eligibility Identified</div><div class="fbarwrap"><div class="fbar" style="width:92%">442</div></div></div>
@@ -3779,7 +3789,7 @@ img{max-width:100%}
         <div class="grid g-2" style="align-items:start">
           <div class="card">
             <div class="section-h" style="margin:0 0 12px"><h3 style="font-size:17px">Fellow-wise performance</h3></div>
-            <div class="dtable-wrap"><table class="dtable">
+            <div class="dtable-wrap" tabindex="0" role="region" aria-label="Performance table"><table class="dtable">
               <thead><tr><th>Fellow</th><th class="num">Students</th><th class="num">Submitted</th><th class="num">Approved</th></tr></thead>
               <tbody>
                 <tr onclick="go('a-fellows')"><td><div class="who"><span class="sa" style="background:linear-gradient(140deg,#0f857a,#0a3f3a)">R</span>Rahul More</div></td><td class="num">24</td><td class="num">12</td><td class="num">5</td></tr>
@@ -3791,7 +3801,7 @@ img{max-width:100%}
           </div>
           <div class="card">
             <div class="section-h" style="margin:0 0 12px"><h3 style="font-size:17px">Scholarship-wise</h3></div>
-            <div class="dtable-wrap"><table class="dtable">
+            <div class="dtable-wrap" tabindex="0" role="region" aria-label="Performance table"><table class="dtable">
               <thead><tr><th>Scheme</th><th class="num">Applicants</th><th class="num">Approved</th><th class="num">₹ Disbursed</th></tr></thead>
               <tbody>
                 <tr onclick="go('a-catalogue')"><td>GoI Post-Matric</td><td class="num">142</td><td class="num">98</td><td class="num">₹28.4L</td></tr>
@@ -3820,7 +3830,7 @@ img{max-width:100%}
             <div class="mis-card"><h4>Document friction — longest in follow-up</h4><div id="mis-docFriction"></div><div class="mis-note">Needs status-change history (Frappe track_changes) to be real; mock here.</div></div>
             <div class="mis-card"><h4>Headline efficiency</h4>
               <div class="mis-figs"><div class="mis-fig"><div class="mfv" id="misFigApproval">34 days</div><div class="mfl">Avg time to approval</div></div><div class="mis-fig"><div class="mfv" id="misFigDisburse">21 days</div><div class="mfl">Avg time to disbursement</div></div><div class="mis-fig"><div class="mfv" id="misFigRenewal">27%</div><div class="mfl">Repeat / renewal rate</div></div></div>
-              <div class="mis-note">Renewal rate needs a stable cross-year student identifier (Module 9 migration); mock here.</div>
+              <div class="mis-note">Renewal rate needs a stable cross-year student identifier; mock here.</div>
             </div>
           </div>
         </div>
@@ -3965,7 +3975,7 @@ img{max-width:100%}
         <!-- Scholarships tab (read-only eligibility view) -->
         <!-- Eligible Schemes tab (Admin oversight — read-only, no Apply CTA) -->
         <div class="tabpane" id="ap-sch">
-          <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px">Schemes the student is <b>eligible for</b>, auto-computed from profile. Admin oversight view — submission and document handling are the assigned Fellow's actions (RBAC-05). Per-application status lives in the Applications tab.</p>
+          <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px">Schemes the student is <b>eligible for</b>, auto-computed from profile. Admin oversight view — submission and document handling are the assigned Fellow's actions. Per-application status lives in the Applications tab.</p>
 
           <div class="elig-group-h">Already Applied <span class="elig-count">4</span></div>
 
@@ -4106,7 +4116,7 @@ img{max-width:100%}
 
         <!-- Applications tab — per-scholarship status accordion (Admin read-only oversight). Click a row to open its details. -->
         <div class="tabpane" id="ap-apps">
-          <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px">Read-only oversight of each application's status. Click a row for details. Submission, status updates, disbursement, and any On Hold / Discard are performed by the assigned Fellow (RBAC-05).</p>
+          <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px">Read-only oversight of each application's status. Click a row for details. Submission, status updates, disbursement, and any On Hold / Discard are performed by the assigned Fellow.</p>
 
           <div class="app-accordion">
 
@@ -4209,14 +4219,14 @@ img{max-width:100%}
                 <div class="meta" style="display:flex;gap:16px;flex-wrap:wrap;color:var(--ink-soft);font-size:13px;margin:0 0 12px"><span>Application ID: MH-SM-2026-08812</span><span>Originally submitted 20 May</span><span style="color:var(--red);font-weight:600">Rejected 4 Jun</span></div>
                 <div style="background:#FFF1F2;border:1px solid #FFE4E6;border-left:3px solid var(--red);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--ink-soft);margin-bottom:12px"><b style="color:#B91C1C">Portal rejection reason:</b> "Caste Validity Certificate not clearly legible — re-upload required." Awaiting Fellow Rahul to re-procure the document and re-submit on the portal.</div>
                 <div class="app-pdf-host" data-app="smm"></div>
-                <p style="font-size:12.5px;color:var(--muted);margin:0">Admin oversight only — Fellow is responsible for correcting the document and re-submitting (RBAC-05).</p>
+                <p style="font-size:12.5px;color:var(--muted);margin:0">Admin oversight only — Fellow is responsible for correcting the document and re-submitting.</p>
               </div>
             </div>
 
           </div>
         </div>
 
-        <!-- Financial Tracking tab — Admin oversight, read-only (RBAC-05: Fellow records, Admin reviews). -->
+        <!-- Financial Tracking tab — Admin oversight, read-only (Fellow records, Admin reviews). -->
         <div class="tabpane" id="ap-fin">
           <p style="font-size:13px;color:var(--ink-soft);margin:0 0 14px">Installment-wise disbursement recorded by the assigned Fellow — student and institute levels, with proof of benefit received. Oversight only; disbursement is recorded by the Fellow.</p>
           <div class="fin-host" data-app="pm" data-mode="view"></div>
@@ -4240,7 +4250,7 @@ img{max-width:100%}
       <section class="screen" id="a-fellows">
         <div class="page-h" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
           <div><div class="eyebrow">Manage</div><h1>Fellows &amp; Users</h1><p>Manage platform users and review Fellow performance.</p></div>
-          <button class="btn btn-primary" onclick="alert('Add User: create a Student, Fellow, Mentor, Program Admin or Super Admin account with the matching role profile (RBAC).')">+ Add User</button>
+          <button class="btn btn-primary" onclick="alert('Add User: create a Student, Fellow, Mentor, Program Admin or Super Admin account with the matching role profile.')">+ Add User</button>
         </div>
         <div class="dtable-wrap"><table class="dtable">
           <thead><tr><th>Fellow</th><th>Region</th><th class="num">Students</th><th class="num">Approved</th><th class="num">₹ Unlocked</th><th>Targets</th></tr></thead>
@@ -4283,17 +4293,15 @@ img{max-width:100%}
           <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v14M6 9l6-6 6 6"/><path d="M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg></div>
           <h2>Bulk Upload — Coming Soon</h2>
           <p>Import historical student records (and later applications + documents) from CSV / Excel. The flow: upload file → map columns to onboarding fields → validate against duplicates → preview → commit in batch with full audit log. Builds on Frappe's Data Import tool.</p>
-          <div class="chip">🚧 Configuration · Phase 4</div>
+          <div class="chip">Configuration · Phase 4</div>
         </div>
       </section>
 
-      <!-- ===== ADMIN ATTENDANCE (ID 7) ===== -->
+      <!-- ===== ADMIN ATTENDANCE ===== -->
       <section class="screen" id="a-attendance">
         <div class="page-h"><div class="eyebrow">Workspace</div><h1>Attendance</h1><p>Attendance, leave approval, allocations and holiday calendars.</p></div>
 
-        <!-- Point 9 / Module 13: the standard Frappe HR app's own screens, replicated so they can be
-             clicked (2026-09-01). The custom attendance table and "Working now" panel that stood here
-             were removed with that decision — see docs/superpowers/specs/2026-09-01-*. -->
+        <!-- Standard Frappe HR screens. -->
         <div id="hrDeskAdmin"></div>
       </section>
 
@@ -4313,7 +4321,7 @@ img{max-width:100%}
       </section>
 
 
-      <!-- ===== CAMPS: program-level overview (Point 5 / Module 11) ===== -->
+      <!-- ===== CAMPS: program-level overview ===== -->
       <section class="screen" id="a-camps">
         <div class="page-h" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
           <div><div class="eyebrow">Operations</div><h1>Camps</h1><p>All onboarding drives across programs. Open a camp for its live dashboard.</p></div>
@@ -4423,7 +4431,7 @@ function simulateLinkClick(){
   const email=document.getElementById('checkEmailAddr').textContent;
   loginAs(roleForEmail(email));
 }
-// ===== Sign in / Sign up toggle + email OTP at account creation (ID 1) =====
+// ===== Sign in / Sign up toggle + email OTP at account creation =====
 function showAuthMode(mode){
   var si = mode==='signin';
   document.getElementById('tabSignin').classList.toggle('on', si);
@@ -4446,7 +4454,7 @@ function verifySignupOtp(){
   document.getElementById('authOk').style.display='flex';
   setTimeout(function(){ loginAs('student','new'); }, 900);  // fresh sign-up lands on the gated onboarding step
 }
-// ===== ID 10: gated student journey (new → submitted → approved) =====
+// ===== Gated student journey (new → submitted → approved) =====
 var STUDENT_STAGE = 'approved'; // demo student (Aarti) is already approved; fresh sign-ups start 'new'
 function applyStudentGate(){
   var gated = (STUDENT_STAGE !== 'approved');
@@ -4549,7 +4557,7 @@ function buildMyOnboarding(){
   if(stamp){
     stamp.innerHTML = approved
       ? '<div style="display:flex;align-items:center;gap:10px;color:var(--green);font-weight:600"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Approved by '+MY_ONBOARDING.approvedBy+' on '+MY_ONBOARDING.approvedDate+'</div><div style="font-size:12.5px;color:var(--muted);margin-top:4px">Submitted '+MY_ONBOARDING.submitted+'</div>'
-      : '<div style="display:flex;align-items:center;gap:10px;color:#9a5b00;font-weight:600">⏳ Submitted '+MY_ONBOARDING.submitted+' · under review by your Fellow</div><div style="font-size:12.5px;color:var(--muted);margin-top:4px">Your full portal unlocks once approved — we\'ll notify you.</div>';
+      : '<div style="display:flex;align-items:center;gap:10px;color:#9a5b00;font-weight:600">Submitted '+MY_ONBOARDING.submitted+' · under review by your Fellow</div><div style="font-size:12.5px;color:var(--muted);margin-top:4px">Your full portal unlocks once approved — we\'ll notify you.</div>';
   }
   var back=document.getElementById('myOnbBack'); if(back) back.setAttribute('data-go', approved ? 'home' : 's-gate');
   renderOnbChangeStart();
@@ -4607,7 +4615,7 @@ var PENDING_ONBOARDINGS = {
              onbMobile:'9898989898', onbFormDate:'2026-07-02', onbState:'Maharashtra',
              onbPermAddr:'44 Gangapur Road, Nashik 422013', onbDistrict:'Nashik',
              onbCurrAddr:'Hostel Block C, Nashik 422005', onbCurrDistrict:'Nashik',
-             onbCollege:'Other', onbHeard:'Mudita Alliance',
+             onbCollege:'Other', onbHeard:'Partner NGO A',
              onbGrade:'Graduation - 2nd Year', onbStream:'Science', onbMarks:'CGPA 8.1',
              onbPrevGrade:'Graduation - 1st Year', onbPrevMarks:'CGPA 7.9',
              onbSocial:'SC', onbIncome:'₹50,000 – ₹1 lakh', onbMigrant:'Non-migrant', onbParentDis:'No', onbOccupation:'Farming', onbDrug:'No',
@@ -4642,7 +4650,6 @@ function openApproval(id){
   document.getElementById('faName').textContent=s.name;
   document.getElementById('faMeta').textContent='Submitted '+s.submitted+' · self-registered · '+s.email;
   var av=document.getElementById('faAvatar'); av.textContent=s.avatarChar; av.style.cssText=s.avatarStyle;
-  var wa=document.getElementById('faWhatsapp'); if(wa) wa.href='https://wa.me/91'+(s.mobile||'').replace(/\D/g,'')+'?text='+encodeURIComponent('Hi '+s.name+', this is your Samavesh Fellow about your onboarding form — ');
   document.getElementById('faActionBar').dataset.aid=id;
   go('f-approval-detail');
 }
@@ -4726,7 +4733,7 @@ function setCrumb(id){
 }
 
 // ---- Admin: open a student's record from an All-Students row (dynamic header) ----
-// Canonical 5-stage student journey (user decision 2026-06-09).
+// Canonical 5-stage student journey.
 // Disbursed and Re-apply / Rejected are sub-statuses of the Decision stage, not separate stages.
 const A_JOURNEY=['Onboarded','Eligibility Identified','Documents Complete','Submitted','Decision'];
 const STAGE_TO_STEP={onboarded:0,eligibility:1,documents:2,submitted:3,approved:4,disbursed:4,reapply:4,rejected:4,decision:4};
@@ -4822,7 +4829,7 @@ function mNoteSave(btn){
     note.style.cssText = 'margin-top:10px;padding:10px 12px;background:var(--cream);border-left:3px solid var(--teal-500);border-radius:6px;font-size:12.5px;color:var(--ink-soft)';
     card.appendChild(note);
   }
-  note.innerHTML = '<b style="display:block;font-size:10.5px;color:var(--teal-700);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">🔒 Private note · just saved</b>' + text.replace(/[<>]/g,'');
+  note.innerHTML = '<b style="display:block;font-size:10.5px;color:var(--teal-700);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Private note · just saved</b>' + text.replace(/[<>]/g,'');
 }
 
 // ---- booking modal ----
@@ -4838,7 +4845,7 @@ bm.addEventListener('click',e=>{if(e.target===bm)closeBook()});
 // ---- document detail expand (status only — no student actions) ----
 function toggleArr(id){document.getElementById(id).classList.toggle('open')}
 
-// ===== Sub-documents behind a "Don't have" main doc (ID 5) =====
+// ===== Sub-documents behind a "Don't have" main doc =====
 var SUBDOCS = {
   ration: ["Aadhaar Card (Student and Father)","Electricity Bill","Income Certificate","Salary Slip / Employer Certificate","Passport-size Photographs of all family members","Aadhaar Card of all Family Members"],
   caste: ["1950 Identity Proof SC (Grandfather/mother) — Birth or School Leaving Cert.","1960 Identity Proof ST (Grandfather/mother) — Birth or School Leaving Cert.","1970 Identity Proof OBC (Grandfather/mother) — Birth or School Leaving Cert.","Aadhaar Card (Student and Father)","Ration Card","Electricity / Water Bill","Birth Certificate (Student and Father)","School Leaving Certificate (Student and Father)","Passport-size Photograph (Student and Father)"],
@@ -4919,7 +4926,7 @@ function initFellowSubdocs(){
 
 // Fellow downloads any document the student has on record (Accepted / Under Review / Uploaded) — available at all times to fill the government portal.
 function downloadDoc(name){ alert('Downloading: '+name+' (demo)\n\nThe student\'s uploaded PDF is pulled from secure storage. Fellows can download any document on record here at any time — used to fill the government scholarship portal.'); }
-// Fellow reviews a student-uploaded doc: Accept, or Request re-upload with a reason (Task 9 to-and-fro).
+// Fellow reviews a student-uploaded doc: Accept, or Request re-upload with a reason.
 function openDocPreview(title, meta){ document.getElementById('dpTitle').textContent=title||'Document'; document.getElementById('dpMeta').textContent=meta||''; document.getElementById('docPreviewModal').classList.add('on'); }
 function closeDocPreview(){ document.getElementById('docPreviewModal').classList.remove('on'); }
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDocPreview(); });
@@ -5062,7 +5069,7 @@ function uploadMainDoc(btn, name){
   btn.outerHTML='<span class="subdoc-done" style="margin-left:2px"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><b>'+(name||'document')+'.pdf</b><button class="subdoc-mini" onclick="alert(\'Replace file (demo)\')">Replace</button></span>';
 }
 
-// ===== ID 12 Fellow notes =====
+// ===== Fellow notes =====
 function showNoteForm(btn){ document.getElementById('noteForm').style.display='block'; btn.style.display='none'; }
 function hideNoteForm(){ document.getElementById('noteForm').style.display='none'; var b=document.getElementById('addNoteBtn'); if(b) b.style.display=''; }
 function saveNote(){
@@ -5086,7 +5093,7 @@ function ftab(btn,id){
   (btn.closest('.screen')||document).querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('on',p.id===id));
   window.scrollTo({top:0,behavior:'smooth'});
 }
-// Document search — filter the student's document cards by name (Task 8).
+// Document search — filter the student's document cards by name.
 function docSearch(q){
   q=(q||'').toLowerCase().trim();
   document.querySelectorAll('#documents .card, #documents .arr-card').forEach(function(c){
@@ -5094,7 +5101,7 @@ function docSearch(q){
     c.style.display = (!q || b.textContent.toLowerCase().indexOf(q)>-1) ? '' : 'none';
   });
 }
-// Whose-turn chips on each student doc, derived from its status (Task 9).
+// Whose-turn chips on each student doc, derived from its status.
 function initTurnPills(){
   document.querySelectorAll('#documents .card, #documents .arr-card').forEach(function(c){
     var pill=c.querySelector('.doc-row .pill, .arr-head .pill'); if(!pill) return;
@@ -5108,7 +5115,7 @@ function initTurnPills(){
     pill.insertAdjacentElement('afterend', tp);
   });
 }
-// Notifications — real dropdown, per-role items (Task 9 loop-closer).
+// Notifications — real dropdown, per-role items.
 // Fellow-to-Student document notes. Keyed by exact document display name. Fellow writes, Student + Admin read.
 var DOC_NOTES = {
   'Non-Creamy Layer Certificate': [
@@ -5155,11 +5162,11 @@ var APP_PDF = {
 function renderAppPdf(key, canReplace){
   var f = APP_PDF[key];
   if(!f){
-    return '<div class="app-pdf-row"><span class="apn">📄 Application PDF: Not yet uploaded</span>'+
+    return '<div class="app-pdf-row"><span class="apn">Application PDF: Not yet uploaded</span>'+
       (canReplace ? '<a href="#" onclick="event.preventDefault();go(\'f-scholarship\')">Attach it via the Scholarship Data Entry form</a>' : '')+
       '</div>';
   }
-  return '<div class="app-pdf-row"><span>📄 Application PDF: <b>'+f.name+'</b></span><span class="apn">Uploaded '+f.on+'</span>'+
+  return '<div class="app-pdf-row"><span>Application PDF: <b>'+f.name+'</b></span><span class="apn">Uploaded '+f.on+'</span>'+
     '<a href="#" onclick="event.preventDefault();downloadDoc(\''+f.name+'\')">Download</a>'+
     (canReplace ? ' <a href="#" onclick="event.preventDefault();go(\'f-scholarship\')">Replace</a>' : '')+
     '</div>';
@@ -5183,8 +5190,7 @@ function saveSchFormPdf(input){
 }
 // ---- Financial Tracking — installment-wise disbursement per application ----
 // 4 applications x 4 entries. s/i = Student/Institute level, 1/2 = First/Second Installment.
-// Vocabulary is the client-locked set (Installment, Institute, and the three form statuses) —
-// the feedback doc's "Tranche / Institution / Pending" wording is deliberately not used.
+// Status vocabulary: Installment, Institute, and the three form statuses.
 var FIN_APPS = [
   {key:'pm',  name:'Post-Matric Scholarship for SC Students'},
   {key:'ms',  name:'Maharashtra State Minority Scholarship'},
@@ -5278,7 +5284,7 @@ function renderFinBlock(key, mode){
           '<span class="flh">'+finStatusText(d)+(d.date?' · '+finDate(d.date):'')+'</span>'+
           (d.proof ? '<a href="#" onclick="event.preventDefault();downloadDoc(\''+d.proof+'\')">View proof</a>' : '')+'</div>';
       }).join('');
-    return '<div class="fin-line"><span class="flh">💰 Disbursement</span>'+rows+'</div>';
+    return '<div class="fin-line"><span class="flh">Disbursement</span>'+rows+'</div>';
   }
   if(mode==='edit'){
     return '<div class="fin-block">'+head+finGrid(key,'edit')+
@@ -5361,7 +5367,7 @@ var MIS = {
 };
 // Filter strip state. Changing any filter narrows the population, so 'count' figures scale down by a
 // deterministic factor. STATED SIMPLIFICATION: this is not real filtering — in the Frappe build each
-// widget re-queries with the filter values. See the design doc.
+// widget re-queries with the filter values.
 var MIS_FILTER = {};
 function misScale(){
   var n = Object.keys(MIS_FILTER).filter(function(k){ return MIS_FILTER[k]; }).length;
@@ -5385,8 +5391,7 @@ function renderMisBars(hostId, key){
   }).join('')+'</div>';
 }
 // Drop-off rate per funnel stage, computed from the stage counts already in the markup so the
-// percentages can never contradict the bars. (This is the client's requested conversion funnel,
-// folded into the existing 5-stage funnel rather than added as a second one.)
+// percentages can never contradict the bars.
 function initFunnelDropoff(){
   var rows = document.querySelectorAll('#a-home .funnel .frow');
   var prev = null;
@@ -5436,8 +5441,8 @@ var FDASH = {
   },
   months: [{m:'Mar',v:1},{m:'Apr',v:0},{m:'May',v:2},{m:'Jun',v:1},{m:'Jul',v:3},{m:'Aug',v:2}]
 };
-// ---- Camps / Campaign management (Point 5 / Module 11) ----
-// "Campaign" and "Camp" are the same entity per the client documents — modelled once as Camp.
+// ---- Camps / Campaign management ----
+// "Campaign" and "Camp" are the same entity, modelled once as Camp.
 // Duration, camp ID and the timeline are all DERIVED, never stored or hand-entered.
 var CAMP_PROGRAMS = ['Scholarship','Documentation','Mentoring'];
 var CAMP_STATUSES = ['Draft','Scheduled','Active','Completed','Closed'];
@@ -5448,7 +5453,7 @@ var CAMPS = [
    description:'Post-Matric and OBC drive across UG streams.',
    venueType:'College', institution:'Brihan Maharashtra College of Commerce (BMCC)', address:'FC Road, Shivajinagar',
    city:'Pune', district:'Pune', state:'Maharashtra', venueContact:'Prof. S. Kulkarni', venuePhone:'98220 11234',
-   hasPartner:true, partnerName:'Vidya Poshak Trust', partnerContact:'Anil Deshmukh', partnerPhone:'98230 55671',
+   hasPartner:true, partnerName:'Community Education Partner', partnerContact:'Anil Deshmukh', partnerPhone:'98230 55671',
    partnershipType:'Outreach partner', partnerNotes:'Provides volunteers and refreshments.',
    primaryFellow:'Rahul More', supportingFellows:['Dhanashree O'],
    registered:86, completed:71, draft:9, docSupport:4, today:12},
@@ -5471,7 +5476,7 @@ var CAMPS = [
 ];
 var CAMP_SEQ = 3;
 // Student -> fellow/camp assignment. One student is deliberately left Not Assigned so that state is
-// visible on first load (the source document requires unassigned students to be identifiable).
+// visible on first load.
 var STUDENT_ASSIGN = {
   'Aarti Ramesh Pawar': {fellow:'Rahul More',   camp:'BRI-12/08/26-001', status:'Assigned'},
   'Kavya Deshmukh':     {fellow:'Rahul More',   camp:'BRI-12/08/26-001', status:'Assigned'},
@@ -5483,7 +5488,7 @@ var ASSIGN_LOG = {
 };
 function campById(id){ for(var i=0;i<CAMPS.length;i++){ if(CAMPS[i].id===id) return CAMPS[i]; } return null; }
 function campFellows(c){ return [c.primaryFellow].concat(c.supportingFellows||[]).filter(Boolean); }
-// Calendar days between two dates, EXCLUDING Sundays — confirmed in the client document. Never entered.
+// Calendar days between two dates, EXCLUDING Sundays. Never entered.
 function campDuration(start, end){
   if(!start || !end) return 0;
   var a = new Date(start), b = new Date(end), n = 0;
@@ -5595,7 +5600,7 @@ function renderCampDash(id){
       card("Today's registrations",'<div class="cv">'+c.today+'</div><div class="cs">'+(c.status==='Active'?'Camp is live':'Camp not live')+'</div>')+
       card('Fellow','<div class="cv" style="font-size:17px">'+(c.primaryFellow||'Not assigned')+'</div>'+
         '<div class="cs">'+(FDASH.students||24)+' students onboarded · '+(fdashCounts?fdashCounts().appsAssigned:0)+' applications · '+FDASH.docAssigned+' document cases</div>'+
-        '<div class="cs" style="font-style:italic;font-size:11.5px">Applications and document counts read from the Fellow\'s caseload; camp-scoped figures need Point 7 eligibility matching.</div>'+
+        '<div class="cs" style="font-style:italic;font-size:11.5px">Applications and document counts read from the Fellow\'s caseload; camp-scoped figures need eligibility matching.</div>'+
         '<div class="cacts"><button class="btn btn-ghost btn-sm" type="button" data-go="a-fellows">View Fellow</button>'+
         '<button class="btn btn-ghost btn-sm" type="button" data-go="a-students">View Students</button></div>')+
       card('Camp link','<span class="camp-link">'+link+'</span><div class="cs">'+c.registered+' registrations through this link</div>'+
@@ -5727,7 +5732,7 @@ function campSummary(){
     ['Venue', f.institution ? (f.institution+(f.city?', '+f.city:'')) : '—'],
     ['Partner', f.hasPartner ? (f.partnerName||'Yes — name not entered') : 'None'],
     ['Student target', f.target || '—'],
-    ['Primary Fellow', f.primaryFellow || '⚠ not assigned — required to publish'],
+    ['Primary Fellow', f.primaryFellow || 'not assigned — required to publish'],
     ['Supporting Fellows', f.supportingFellows.length ? f.supportingFellows.join(', ') : 'None'],
     ['Link &amp; QR', f.primaryFellow ? 'Will be generated on save' : 'Blocked until a Primary Fellow is assigned']
   ];
@@ -5923,15 +5928,8 @@ function campAssignmentConfirmation(a){
   }
   return '\n\nAssigned Fellow: '+(a.fellow || 'Not assigned — this student will show as unassigned.');
 }
-// ---- HRMS: the standard Frappe HR app, replicated so it can be clicked (Point 9 / Module 13) ----
-// 2026-09-01 (Shweta): no custom HRMS is built for Samavesh — attendance and leave come from the
-// standard Frappe HR app. The client asked to see the app itself rather than a description of it, so
-// these are the stock screens: Employee Checkin, Attendance, Leave Application, Leave Allocation and
-// Holiday List, with Frappe's own field names and values. Styled from the reference screenshots in
-// wireframe/img/ (redacted; stock Frappe HR on a Dhwani bench). Nothing here is a Samavesh customisation.
-//
-// Employees are the Fellows & Users roster. This also retires Priya Kulkarni / Sunil Kadam, who existed
-// only in the old custom attendance table and in no other roster — the 2026-08-21 watch-item.
+// ---- Standard Frappe HR screens: Employee Checkin, Attendance, Leave and Holiday List ----
+// Employees are the Fellows & Users roster.
 var FR_EMP = ['Rahul More','Sandip K','Dhanashree O','Vaibhav D'];
 var FR_EMPID = {'Rahul More':'HR-EMP-00014','Sandip K':'HR-EMP-00021','Dhanashree O':'HR-EMP-00027','Vaibhav D':'HR-EMP-00033'};
 // Frappe's own values — not Samavesh labels.
@@ -6026,11 +6024,11 @@ function renderHrDesk(role){
   var msg = v.msg ? '<div class="fd-msg'+(v.err?' err':'')+'">'+v.msg+'</div>' : '';
   host.innerHTML =
     '<div class="fdesk'+(v.full?' full':'')+'">'+
-      '<div class="fd-top"><span class="fd-logo">D</span><span class="fd-crumb">'+crumb+'</span>'+
+      '<div class="fd-top"><span class="fd-logo">HR</span><span class="fd-crumb">'+crumb+'</span>'+
         '<span class="fd-search">Search or type a command (Ctrl + G)</span>'+
         fullBtn+'<span class="fd-av">'+who.charAt(0)+'</span></div>'+
       '<div class="fd-tabs">'+tabs+'</div>'+ body + msg +
-    '</div>'+ (v.full ? '' : frFooter(role));
+    '</div>';
 }
 function frFull(role){
   var v=frV(role); v.full=!v.full;
@@ -6092,7 +6090,7 @@ function frList(role){
     rows = at.map(function(r){
       return '<tr><td><b>'+r.emp+'</b></td><td>'+frAttPill(r.status)+'</td><td>'+hrDate(r.date)+'</td>'+
         '<td class="fd-in">'+(r.inT||'--')+'</td><td class="fd-out">'+(r.outT||'--')+'</td><td>'+r.hrs+'</td>'+
-        '<td>'+(r.early?'✔':'')+'</td></tr>'; });
+        '<td>'+(r.early?'Yes':'')+'</td></tr>'; });
     count = at.length+' of '+FR_ATT.length;
 
   } else if(v.tab==='Leave Application'){
@@ -6275,25 +6273,7 @@ function frSaveHoliday(role){
   renderHrDesk('admin'); renderHrDesk('fellow');
 }
 
-// ---- reference: the same screens on a live Frappe HR bench ----
-// No explanatory copy on these screens (Shweta, 2026-09-01): this is a prototype the client clicks, not
-// a document they read. Where standard Frappe HR differs from Point 9 — Work From Home is raised via an
-// Attendance Request rather than chosen at check-in, and the old "working now" panel is not a screen the
-// app ships — that is recorded in BUILD_STATUS.md and the design doc for the team, not shown to the client.
-var HR_SHOTS = [
-  {src:'img/frappe-hr-checkin-form.png', t:'Employee Checkin'},
-  {src:'img/frappe-hr-checkin-list.png', t:'Employee Checkin list'},
-  {src:'img/frappe-hr-attendance-list.png', t:'Attendance'}
-];
-function frFooter(role){
-  return '<div class="fd-ref">'+ HR_SHOTS.map(function(s){
-    return '<a href="'+s.src+'" target="_blank" rel="noopener" title="'+s.t+' — open full size">'+
-      '<img src="'+s.src+'" alt="'+s.t+' — HR screen" loading="lazy" /></a>';
-  }).join('') +'</div>';
-}
-
-// ---- Shared helpers, kept because Camps uses them (the HRMS module that introduced them was
-//      removed on 2026-09-01 — attendance and leave are delivered by the standard Frappe HR app). ----
+// ---- Shared helpers, used by Camps ----
 function hrFellow(){ return (typeof CASE_FELLOW!=='undefined') ? CASE_FELLOW : 'Rahul More'; }
 function hrDate(iso){
   if(!iso) return '—';
@@ -6301,9 +6281,9 @@ function hrDate(iso){
   var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return Number(p[2])+' '+m[Number(p[1])-1]+' '+p[0];
 }
-// ---- Fellow targets (Point 6 / Module 12) ----
-// One target per fellow x period x metric, exactly as the client doc specifies. A metric missing from
-// the object means "no target set", which renders differently from a target of 0 — the doc's edge case.
+// ---- Fellow targets ----
+// One target per fellow x period x metric. A metric missing from
+// the object means "no target set", which renders differently from a target of 0.
 var TARGET_METRICS = [
   {k:'apps',     label:'Applications Submitted'},
   {k:'docs',     label:'Documents Collected'},
@@ -6497,7 +6477,7 @@ function renderFellowCards(){
     fdashCard('file','teal',    c.docsSupported, 'Total documents supported') +
     fdashCard('cross','red',    c.rejected,      'Rejected applications') +
     fdashCard('clock','red',    c.aging,         'Pending beyond threshold',
-      '<select class="fdash-thr" onchange="setFdashThreshold(this)">'+thrOpts+'</select>') +
+      '<select class="fdash-thr" aria-label="Pending threshold" onchange="setFdashThreshold(this)">'+thrOpts+'</select>') +
     fdashCard('trend','gold',   FDASH.months[FDASH.months.length-1].v, 'Completions this month', trend);
 }
 function setFdashThreshold(sel){
@@ -6576,8 +6556,7 @@ function misFilter(sel, label){
   document.querySelectorAll('#a-home .misfilters select').forEach(function(s){ if(s.selectedIndex>0) active.push(s.value); });
   const note=document.getElementById('misFilterNote');
   if(note) note.textContent = active.length ? ('Filtered by: '+active.join(' · ')) : '';
-  // Every filter narrows the population, so re-render the indicator charts (see design doc's
-  // stated simplification — 'count' figures scale, they are not really re-queried).
+  // Every filter narrows the population, so re-render the indicator charts ('count' figures scale, they are not really re-queried).
   if(sel && label){
     if(sel.selectedIndex>0) MIS_FILTER[label] = sel.value; else delete MIS_FILTER[label];
   }
@@ -6715,8 +6694,8 @@ function saveDraft(btn){
 }
 
 // Admin: Edit scholarship from the catalogue. In production this opens the same form used by "+ Add Scholarship".
-// Client masters (docs/source): the 23 schemes of the eligibility-criteria xlsx and the 53 colleges of the
-// onboarding Google Form (Q13). Every catalogue card, scheme dropdown and college dropdown renders from these.
+// Masters: 23 schemes and 53 colleges.
+// Every catalogue card, scheme dropdown and college dropdown renders from these.
 var SCHEMES = [{"dept": "Tribal Development Department", "name": "Post Matric Scholarship Scheme (Government Of India)", "grades": "11th – PG", "cat": "ST", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "Tribal Development Department", "name": "Tuition Fee & Exam Fee for Tribal Students (Freeship)", "grades": "11th – PG", "cat": "ST", "income": "≤ ₹8L", "marks": ""}, {"dept": "Social Justice and Special Assistance", "name": "Government of India Post-Matric Scholarship", "grades": "11th – PG", "cat": "SC", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "Social Justice and Special Assistance", "name": "Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship", "grades": "11th & 12th only", "cat": "SC", "income": "≤ ₹2.5L", "marks": "75%+"}, {"dept": "Social Justice and Special Assistance", "name": "Post-Matric Tuition Fee and Examination Fee (Freeship)", "grades": "11th – PG", "cat": "SC", "income": "₹2.5L – ₹8L", "marks": ""}, {"dept": "Social Justice and Special Assistance", "name": "Post-Matric Scholarship for persons with disability", "grades": "11th – PG", "cat": "SC", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "Social Justice and Special Assistance", "name": "Bharatratna Dr. Babasaheb Ambedkar Swadhar Yojana", "grades": "11th – PG", "cat": "SC", "income": "≤ ₹2.5L", "marks": "50%+"}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Post Matric Scholarship to OBC Students", "grades": "11th – PG", "cat": "OBC", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Tuition Fees and Examination Fees to OBC Students", "grades": "11th – PG", "cat": "OBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Post Matric Scholarship to the Girls Belonging to Other Backward Classes taking admission in Professional Courses", "grades": "11th – PG", "cat": "OBC (girls)", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Payment of Tuition Fees and Examination Fees to OBC Girls Pursuing Professional Courses", "grades": "11th – PG", "cat": "OBC (girls)", "income": "≤ ₹8L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Post Matric Scholarship to VJNT Students", "grades": "11th – PG", "cat": "VJNT", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Rajarshi Chhatrapati Shahu Maharaj Merit Scholarship for students studying in 11th & 12th standard of VJNT & SBC category", "grades": "11th & 12th only", "cat": "VJNT", "income": "≤ ₹2.5L", "marks": "75%+"}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Tuition Fees and Examination Fees to VJNT Students", "grades": "11th – PG", "cat": "VJNT", "income": "≤ ₹8L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Post Matric Scholarship to SBC Students", "grades": "11th – PG", "cat": "SBC", "income": "≤ ₹2.5L", "marks": ""}, {"dept": "OBC, SEBC, VJNT & SBC Welfare Department", "name": "Tuition Fees and Examination Fees to SBC Students", "grades": "11th – PG", "cat": "SBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Directorate of Higher Education", "name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Scheme", "grades": "Graduation – PG", "cat": "General, SEBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Directorate of Higher Education", "name": "Dr. Punjabrao Deshmukh Vasatigruh Nirvah Bhatta Yojna (DHE)", "grades": "Graduation – PG", "cat": "General, SEBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Directorate of Technical Education", "name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC)", "grades": "Graduation – PG", "cat": "General, SEBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Directorate of Technical Education", "name": "Dr Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojna (DTE)", "grades": "Graduation – PG", "cat": "General, SEBC", "income": "≤ ₹8L", "marks": ""}, {"dept": "Pimpri Chinchwad Municipal Corporation", "name": "Prize money for 10th standard students (SSC / CBSE / ICSE) scoring 80%–90%", "grades": "10th", "cat": "", "income": "", "marks": "80–90%"}, {"dept": "Pimpri Chinchwad Municipal Corporation", "name": "Prize money for 12th standard students (SSC / CBSE / ICSE) scoring 80%–90%", "grades": "12th", "cat": "", "income": "", "marks": "80–90%"}, {"dept": "Child Welfare Committee (CWC)", "name": "Krantijyoti Savitribai Phule Balsangopan Yojana", "grades": "", "cat": "", "income": "", "marks": ""}];
 var COLLEGES = ["Dr D.Y. Patil Arts, Commerce and Science College, Pimpri", "Dr. D. Y. Patil Arts, Commerce & Science Women's College, Pimpri", "JSPM Rajarshi Shahu College Of Engineering, Tathawade", "PDEA's Annasaheb Magar Mahavidyalaya, Hadapsar", "Sir Parashurambhau College, Tilak Road", "Bhimashankar Ayurved College, Hospital & Research Center, Ghodegaon", "Nowrosjee Wadia College, Pune", "Indrayani Vidya Mandir's Indrayani Mahavidyalaya, Talegaon", "Dnyandeep Sec. & Sou. Anusaya Wadhokar Higher Secondary School, Rupeenagar", "Dr. B.N. Purandare Arts, Smt. S.G. Gupta Commerce and Smt. Shardaben Amrutlal Mithaiwala Science College", "Prof. Ramkrishna More College of Arts, Commerce & Science, Akurdi", "Shri Bhairavnath Secondary & Higher Secondary School, Bhosari, Pune", "Bhimashankar Vidyamandir & Shri T.S. Borhade Jr College, Shinoli", "AISSMS College of Engineering", "B.D. Kale College, Ghodegaon", "Baburaoji Gholap College, Sangvi, Pune", "Annasaheb Awate Arts, Commerce & Hutatma Babu Genu Science College, Manchar", "Government College of Engineering & Research, Avasari Khurd", "Dr. D. Y. Patil Institute of Technology, Pimpri", "Bhamchandra Madhymik Vidyhalay, Arts and commerce College, Bhamboli", "Chanakya Classes, Nigdi", "Rajmata Jijau College, Landewadi, Bhosari", "Mamasaheb Mohol Mahavidyalaya, Paud Road", "Sau HG Gaikwad High, Kasari", "Vidyadham Prashala, Shirur", "Rajiv Gandhi Academy of e-learning, Sahakarnagar, Pune", "RJSPM'S Arts Comm & Sci Jr College, Landewadi, Bhosari", "Shri Fattechand Jain Vidyalaya Junior College, Chinchwadgaon", "Modern College of Arts Science & Commerce", "ASM College Pimpri", "Saraswati Bhuvan English Medium School", "NESS Wadia College of Commerce", "Shri Mhalsakant Secondary and Higher Secondary School, Akurdi", "Jai Hind Junior College", "Rajarambappu Institute of Technology (Polytechnic), Lohegaon, Pune", "Sree Swami Samarth English Medium School", "SPG International Public School, Bhosari", "Government Polytechnic Avasari", "Shardabai Pawar Mahila Mahavidyalaya, Shardanagar Tal - Baramati, Dist - Pune 413 115", "Hutatma Rajguru Mahavidyalaya, Rajgurunagar", "M.E.S. Abasaheb Garware College", "Pune Institute of Computer Technology, Dhankavdi, Pune", "Brihan Maharashtra College of Commerce (BMCC)", "Janata Shikshan Sansthas Smt Chandrakala Kishorilal Goyal, Arts and Commerce College, Dapodi", "Vitthalrao Shiverkar Bhairoba Nala Pune 01", "Zeal College of Engineering, Narhe", "Indian Institute of Public Health Gandhinagar", "Janki Devi Arts, commerce & Science Junior College Bhosari", "Marathwada Mitramandal Junior College of Commerce & Science, Thergaon Pune", "SNBP International School & College, Chikhali", "Modern College of Arts, Science & Commerce College Shivajinagar Pune", "Marathwada Mitra Mandal's College of Engineering, Karvenagar", "Gramonnati Mandal's Arts, Commerce and Science College, Narayangaon"];
 function escH(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
@@ -6859,11 +6838,11 @@ function formSubmit(formId){
   if(formId==='onbForm'){
     const c=document.getElementById('onbConsent');
     if(c&&!c.value.trim()){alert('Consent is required — please type the student/guardian name to give consent (BR-02).');return;}
-    alert('✅ Onboarding submitted. A unique Student ID is generated and the eligibility engine has matched scholarships automatically.');
+    alert('Onboarding submitted. A unique Student ID is generated and the eligibility engine has matched scholarships automatically.');
     go('f-student');return;
   }
-  if(formId==='schForm'){ alert('✅ Scholarship data entry saved. The application now appears under Applications → Under Scrutiny.'); go('f-applications');return; }
-  if(formId==='docForm'){ alert('✅ Documentation application recorded. It will appear under the student\'s Documents with follow-up tracking.'); go('f-student');return; }
+  if(formId==='schForm'){ alert('Scholarship data entry saved. The application now appears under Applications → Under Scrutiny.'); go('f-applications');return; }
+  if(formId==='docForm'){ alert('Documentation application recorded. It will appear under the student\'s Documents with follow-up tracking.'); go('f-student');return; }
 }
 // password show/hide
 function eye(btn){
@@ -6893,7 +6872,7 @@ function pickBranch(el,which){
 }
 
 // ===== Scholarship Data Entry form (Frappe DocType pattern) =====
-// Student lookup (MoM 12-Jun #8): the Fellow enters the student's email and the profile fields fill from
+// Student lookup : the Fellow enters the student's email and the profile fields fill from
 // the onboarding record. ponytail: only the canonical demo student has a full record in this wireframe.
 function schStudentRecords(){ var r={}; r[MY_ONBOARDING.fields.onbEmail]=MY_ONBOARDING.fields; return r; }
 function schLookup(email){
@@ -7045,11 +7024,11 @@ function schSubmit(){
       var b=item.querySelector('.app-acc-body > button'); if(b) b.textContent='Edit on the Scholarship Data Entry form';
     }
     SCH_TARGET=null; var n=document.getElementById('schTargetNote'); if(n) n.style.display='none';
-    alert('✅ Saved. '+a.label+' is now '+st+' in the Applications tab.');
+    alert('Saved. '+a.label+' is now '+st+' in the Applications tab.');
     go('f-student'); setTimeout(function(){ appSelectInTab(key); },60);
     return;
   }
-  alert('✅ Scholarship data entry saved. The application now appears under Applications → Under Scrutiny.');
+  alert('Scholarship data entry saved. The application now appears under Applications → Under Scrutiny.');
   go('f-applications');
 }
 document.addEventListener('DOMContentLoaded',function(){ if(document.getElementById('schDob')) setTimeout(schInit,0); });
@@ -7171,7 +7150,7 @@ function onbSubmit(){
     const sec=document.getElementById('sec-personal'); if(sec) sec.scrollIntoView({behavior:'smooth'});
     return;
   }
-  // Fellow assignment is required on both tracks (Point 5) — a student must never be silently unassigned.
+  // Fellow assignment is required on both tracks — a student must never be silently unassigned.
   const asg = document.getElementById('onbAssignFellow');
   if(asg && !asg.value){
     alert('Assign Fellow is required — pick the Fellow who will own this student, or your own name if that is you.');
@@ -7179,7 +7158,7 @@ function onbSubmit(){
     return;
   }
   const a = (typeof campRecordAssignment==='function') ? campRecordAssignment() : null;
-  alert('✅ Onboarding submitted. A unique Student ID is generated and the eligibility engine has matched scholarships automatically.'+
+  alert('Onboarding submitted. A unique Student ID is generated and the eligibility engine has matched scholarships automatically.'+
     (a && typeof campAssignmentConfirmation==='function' ? campAssignmentConfirmation(a) : ''));
   go(CAMP_CONTEXT ? 'a-camp' : 'f-student');
 }
@@ -7273,7 +7252,7 @@ function filterAStu(){
   const role=p.get('role'); const screen=p.get('screen');
   const campParam=p.get('camp');
   if(role && ({student:1,fellow:1,admin:1,mentor:1})[role]){ loginAs(role); if(screen) go(screen); }
-  // ?camp=<CAMP-ID> is the camp's onboarding link (Point 5, Track 1): log in as the Fellow if no role
+  // ?camp=<CAMP-ID> is the camp's onboarding link: log in as the Fellow if no role
   // was given, then open the onboarding form with the camp's details pre-set.
   if(campParam && typeof campById==='function' && campById(campParam)){
     if(!role) loginAs('fellow');
