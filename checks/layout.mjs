@@ -6,7 +6,7 @@
 // wrapping, a tab outside the card (desktop, where the strip does not scroll), a headline line wrapping or
 // wider than its column, a project control or tag wrapping or outside the card, the header name or role
 // truncated or wrapped, header items outside the bar, overlapping or on two rows, a jump (#projects, #<project>)
-// landing under the sticky bar, a console error.
+// landing under the sticky bar or, where the page could scroll further, more than 48 px below it, a console error.
 // Height test (the one-screen rule): at 1280×800, 1440×900 and 1920×1080, for every project with the build
 // layer closed, the bottom of .project__actions is inside the first screen.
 // `node layout.mjs [--block-fonts] [width ...]`: --block-fonts loads the page without its web fonts.
@@ -195,7 +195,11 @@ export async function layoutProblems(page) {
   return [...found].map(([problem, state]) => `${problem}  [${state}]`);
 }
 
-/** Loads each jump link afresh (the skip link's target and every project): the target must land below the sticky bar. */
+/**
+ * Loads each jump link afresh (the skip link's target and every project): the target must land below the sticky bar,
+ * and near it (within 48 px) unless the page is already scrolled as far as it goes (the desktop card fits the first
+ * screen), so a link that did not scroll at all cannot pass.
+ */
 export async function jumpProblems(page) {
   const problems = [];
   const ids = await page.locator('section.project').evaluateAll((els) => els.map((el) => el.id));
@@ -203,11 +207,13 @@ export async function jumpProblems(page) {
     await page.goto('about:blank'); // otherwise the next URL is only a hash change, not a load
     await page.goto(`${BASE}/#${id}`, { waitUntil: 'load' });
     await settle(page);
-    const { top, bar } = await page.evaluate((target) => ({
+    const { top, bar, end } = await page.evaluate((target) => ({
       top: document.getElementById(target).getBoundingClientRect().top,
       bar: document.querySelector('.bar').getBoundingClientRect().bottom,
+      end: scrollY >= document.documentElement.scrollHeight - innerHeight - 1,
     }), id);
     if (top < bar - 1) problems.push(`jump to #${id} lands under the bar: target top ${Math.round(top)} px, bar bottom ${Math.round(bar)} px`);
+    else if (top > bar + 48 && !end) problems.push(`jump to #${id} stops short: target top ${Math.round(top)} px, more than 48 px below the bar (${Math.round(bar)} px)`);
   }
   return problems;
 }
