@@ -10,6 +10,7 @@
     "check:lint": "node lint.mjs",
     "check:contrast": "node contrast.mjs",
     "check:dead-css": "node dead-css.mjs",
+    "check:js-off": "node js-off.mjs",
     "check": "node run.mjs"
   },
   "devDependencies": {
