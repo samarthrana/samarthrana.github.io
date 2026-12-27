@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I check AI-built work · Samarth Rana</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="How Samarth Rana checks work that AI agents build: a separate verifier that wrote none of it, 27,800+ checks on one knowledge base, and a daily audit that tests itself.">
+<meta property="og:title" content="How I check AI-built work">
+<meta property="og:description" content="A separate verifier that wrote none of it, 27,800+ checks on one knowledge base, and a daily audit that tests itself before it reports.">
+<meta property="og:image" content="https://samarthrana.github.io/assets/og/how-i-check.png">
+<meta property="og:image:alt" content="How I check AI-built work: a separate verifier, 27,800+ checks, a daily audit with 25 planted faults">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Geist:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/reading.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the article</a>
+
+<header class="page-head night">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Back"><a href="/">← Samarth Rana</a></nav>
+    <div class="page-head__body">
+      <p class="page-head__kicker">How I work · Checking what AI agents build</p>
+      <h1>I never let the agent that built something be the one that checks it</h1>
+      <dl class="glance">
+        <div><dt>27,800+</dt><dd>checks on one AI-built knowledge base</dd></div>
+        <div><dt>8 agents</dt><dd>one of them a verifier that wrote none of it</dd></div>
+        <div><dt>25</dt><dd>planted faults the daily audit must catch first</dd></div>
+        <div><dt>7 faults</dt><dd>caught and fixed on a live dashboard</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<div class="wrap reading">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">On this page</h2>
+    <ol>
+      <li><a href="#built">What I built</a></li>
+      <li><a href="#decision">The decision</a></li>
+      <li><a href="#checked">What the verifier checked</a></li>
+      <li><a href="#audit">The daily audit</a></li>
+      <li><a href="#site">How this site is checked</a></li>
+    </ol>
+  </nav>
+
+  <article id="main">
+    <section id="built" aria-labelledby="built-h">
+      <h2 id="built-h">What I built</h2>
+      <p>A farmer programme needed its partners' field data uploaded in bulk, in eight different upload formats. The rules for those formats were spread across 16 spreadsheets: eight questionnaires and eight sheets of option codes.</p>
+      <p>I used Claude Code to turn those 16 specs into one knowledge base the team can look rules and codes up in. Eight agents split the work by role: programme context, geography, forms, upload formats, cross-references, a gap auditor, a reader, and a verifier.</p>
+    </section>
+
+    <section id="decision" aria-labelledby="decision-h">
+      <h2 id="decision-h">The decision</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="decision-h">
+        <table class="decisions">
+          <thead><tr><th scope="col">Easy path</th><th scope="col">What I chose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><s>Let each agent check its own work, then spot-check a few pages myself.</s></td>
+              <td>A separate verifier agent that wrote none of the knowledge base, running scripted checks against the original files.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>An agent that checks its own work tends to agree with itself. My own spot checks would cover a few pages out of thousands of rows. A verifier that never wrote a line has nothing to defend, and scripts don't get tired halfway through.</p>
+    </section>
+
+    <section id="checked" aria-labelledby="checked-h">
+      <h2 id="checked-h">What the verifier checked</h2>
+      <ul>
+        <li><strong>1,308 comparisons</strong>: it recounted rows, columns and option codes straight from the 16 specs and compared them with every count the knowledge base states.</li>
+        <li><strong>26,523 identifiers</strong>: every field name, column header and code in the knowledge base had to appear word for word in a source file, or be on a short, reviewed allow-list.</li>
+        <li><strong>166 sampled claims</strong>: it followed each claim's citation back to the cited sheet and rows.</li>
+        <li>It also checked every cross-reference, scanned for placeholders, and scanned for personal data (no names, no phone numbers).</li>
+      </ul>
+      <p class="callout">The first run did not pass. One sampled claim was wrong, and 28 open questions weren't tracked properly: 35 findings in all. Each went back to the agent that wrote that part, then I re-ran every check until all of them passed.</p>
+      <p>As a last test, one agent wrote 22 questions from the original files, and another answered them using only the knowledge base. It got 22 of 22, and the one weak spot the questions exposed was fixed.</p>
+    </section>
+
+    <section id="audit" aria-labelledby="audit-h">
+      <h2 id="audit-h">The daily audit</h2>
+      <p>On a CSR programme's impact dashboard, the client asked whether anyone was checking the data behind it. I built an audit that runs every day: it compares what the dashboard shows with the field data it comes from, about 2,500 checks in about 11 minutes.</p>
+      <p>Before it reports anything, the audit tests itself:</p>
+      <ul>
+        <li><strong>25 planted faults</strong>: each check runs on a copy of the day's data with one fault of its type planted. It must catch its fault, and no other check may change. If any check misses, the run stops.</li>
+        <li><strong>A second checker</strong>, written separately, has to agree with every verdict.</li>
+        <li>Client reports go out only from a run that passed. When a run didn't, the report was held.</li>
+      </ul>
+      <p>So far it has caught 7 dashboard faults, each traced to its cause and fixed. The <a href="/parivartan-dashboard-/hdfc-case-study.html">CSR dashboard case study</a> has the full story.</p>
+    </section>
+
+    <section id="site" aria-labelledby="site-h">
+      <h2 id="site-h">How this site is checked</h2>
+      <p>I built this portfolio with Claude Code and held it to the same rule. Before anything goes live, a set of scripted gates must pass: every link resolves and stays on my own accounts, every page is checked for accessibility, valid HTML, colour contrast and unused code, the layout is tested at every width from a small phone to a wide desktop, the pages read in full with JavaScript off, and a claim check matches every number on every page to its evidence.</p>
+      <p>The gates are in the site's source: <a href="https://github.com/samarthrana/samarthrana.github.io/blob/main/checks/README.md">what each check does</a>.</p>
+    </section>
+  </article>
+</div>
+
+<footer class="wrap site-foot">
+  <p>Built with Claude Code. <a href="https://github.com/samarthrana/samarthrana.github.io">View the source</a></p>
+</footer>
+</body>
+</html>
