@@ -1,5 +1,6 @@
 // Fails on: a samarthdris URL, an <a href> off the allow-list, a GitHub URL outside
-// samarthrana, a same-origin URL that is not 200, or a console error.
+// samarthrana, a same-origin URL that is not 200, a same-origin link whose #fragment names no id on its
+// page (in the HTML as served), or a console error.
 import { withPage } from './lib/browser.mjs';
 import { BASE, SITE, selected } from './pages.mjs';
 
@@ -18,6 +19,18 @@ async function status(url) {
   return statuses.get(url);
 }
 
+const sources = new Map();
+
+/** Whether the page `url` points into has an element with the id (or name) its #fragment names. */
+async function hasTarget(url) {
+  const id = decodeURIComponent(new URL(url).hash.slice(1));
+  if (!id || id === 'top') return true; // the browser scrolls these to the top without an element
+  const page = url.split('#')[0];
+  if (!sources.has(page)) sources.set(page, fetch(page).then((response) => response.text()));
+  const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\s(?:id|name)=["']?${escaped}["'\\s>]`).test(await sources.get(page));
+}
+
 /** Where an <a href> may point: this site, his GitHub, his LinkedIn, or an email address. */
 function allowed(url) {
   const { protocol, origin: target } = new URL(url);
@@ -34,7 +47,9 @@ async function problemWith(url, isLink) {
   const target = href.startsWith(`${SITE}/`) ? origin + href.slice(SITE.length) : href;
   if (new URL(target).origin !== origin && hostname !== 'github.com') return null;
   const code = await status(target.split('#')[0]);
-  return code === 200 ? null : `returns ${code}`;
+  if (code !== 200) return `returns ${code}`;
+  if (isLink && new URL(target).origin === origin && !(await hasTarget(target))) return 'no element with the id its # names';
+  return null;
 }
 
 let failures = 0;
