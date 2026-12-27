@@ -27,6 +27,8 @@ const INTERNAL = [
   /\bproduction\b/i,
   /wireframe/i,
   /\/api\/method|\bponytail\b|\bstub\b/i,
+  // Developer notes on screen: a backend field name, "mock here".
+  /\btrack_changes\b|\bmock here\b/i,
   // Script-built links never reach the DOM check below until their screen is opened.
   /wa\.me|whatsapp\.com/i,
 ];
