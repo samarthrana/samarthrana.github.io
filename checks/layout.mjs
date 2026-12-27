@@ -14,8 +14,8 @@ import { withPage } from './lib/browser.mjs';
 import { BASE } from './pages.mjs';
 import { SIZES } from './reading-layout.mjs';
 
-// The reading sizes plus two inside the desktop grid's narrowest range (1181–1215 px), where the intro column is
-// at its thinnest (233–268 px).
+// The reading sizes plus two at the narrow end of the desktop grid (1181 and 1200 px), where the intro column is
+// at its thinnest (281–300 px).
 const HUB_SIZES = [...SIZES, { width: 1181, height: 900 }, { width: 1200, height: 900 }];
 
 export const SCREENS = [
