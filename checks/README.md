@@ -23,7 +23,7 @@ Against the live site: `BASE_URL=https://samarthrana.github.io npm run check`
 
 | Gate | Fails on |
 |---|---|
-| `links` | a `samarthdris` or private-repo link, a GitHub link outside `samarthrana`, a same-origin or own-GitHub URL that is not 200, a console error, a missing page |
+| `links` | a `samarthdris` URL, an `<a href>` that is not on this site, `github.com/samarthrana`, his LinkedIn profile or `mailto:`, a GitHub URL outside `samarthrana`, a same-origin or own-GitHub URL that is not 200, a console error, a missing page |
 | `a11y` | any serious or critical axe-core violation, at 1366 and 390 px (reduced motion on) |
 | `html` | `html-validate:recommended` on the hub and reading pages |
 | `lint` | ESLint (`../eslint.config.js`) on `js/` and `checks/`; Stylelint (`../.stylelintrc.json`) on `css/`, with literal colours allowed only in `css/tokens.css` |

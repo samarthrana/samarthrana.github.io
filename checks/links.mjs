@@ -1,11 +1,11 @@
-// Fails on: a samarthdris or private-repo link, a GitHub link outside samarthrana,
-// a same-origin URL that is not 200, or a console error.
+// Fails on: a samarthdris URL, an <a href> off the allow-list, a GitHub URL outside
+// samarthrana, a same-origin URL that is not 200, or a console error.
 import { withPage } from './lib/browser.mjs';
 import { BASE, selected } from './pages.mjs';
 
 const LIVE = 'https://samarthrana.github.io';
 const OWN_GITHUB = /^https:\/\/github\.com\/samarthrana(\/|$)/i;
-const PRIVATE_REPOS = /HDFC-Impact-Dashboard|Content-Nav-Chetna/i;
+const OWN_LINKEDIN = /^https:\/\/(www\.)?linkedin\.com\/in\/samarth-rana\/?$/i;
 const origin = new URL(BASE).origin;
 const statuses = new Map();
 
@@ -19,9 +19,15 @@ async function status(url) {
   return statuses.get(url);
 }
 
-async function problemWith(url) {
+/** Where an <a href> may point: this site, his GitHub, his LinkedIn, or an email address. */
+function allowed(url) {
+  const { protocol, origin: target } = new URL(url);
+  return protocol === 'mailto:' || target === origin || target === LIVE || OWN_GITHUB.test(url) || OWN_LINKEDIN.test(url);
+}
+
+async function problemWith(url, isLink) {
   if (/samarthdris/i.test(url)) return 'links the samarthdris account';
-  if (PRIVATE_REPOS.test(url)) return 'links a private repo';
+  if (isLink && !allowed(url)) return 'link not on the allow-list';
   const { protocol, hostname, href } = new URL(url);
   if (!protocol.startsWith('http')) return null;
   if (hostname === 'github.com' && !OWN_GITHUB.test(href)) return 'GitHub link outside samarthrana';
@@ -38,22 +44,26 @@ for (const { path } of selected()) {
     const response = await page.goto(BASE + path, { waitUntil: 'load' });
     if (!response.ok()) return { missing: response.status() };
     await page.waitForTimeout(500);
+    const links = await page.evaluate(() => [...document.querySelectorAll('a[href], area[href]')]
+      // SVG anchors have an object for .href, so resolve the attribute.
+      .map((el) => new URL(el.getAttribute('href'), el.baseURI).href));
     const urls = await page.evaluate(() => [
-      ...[...document.querySelectorAll('a[href], area[href], link[href]:not([rel~="preconnect"]):not([rel~="dns-prefetch"])')].map((el) => el.href),
+      ...[...document.querySelectorAll('link[href]:not([rel~="preconnect"]):not([rel~="dns-prefetch"])')].map((el) => el.href),
       ...[...document.querySelectorAll('[src]')].map((el) => el.src),
       ...[...document.querySelectorAll('video[poster]')].map((el) => el.poster),
       ...[...document.querySelectorAll('meta[property="og:image"], meta[property="og:url"]')]
         .map((el) => new URL(el.content, location.href).href),
     ]);
-    return { urls, source: await response.text() };
+    return { links, urls, source: await response.text() };
   });
 
   const found = [];
   if (result.missing) {
     found.push(`page missing (${result.missing})`);
   } else {
-    for (const url of new Set(result.urls)) {
-      const problem = await problemWith(url);
+    const links = new Set(result.links);
+    for (const url of new Set([...links, ...result.urls])) {
+      const problem = await problemWith(url, links.has(url));
       if (problem) found.push(`${problem}: ${url}`);
     }
     // Links that only scripts build are not in the DOM yet, so also read the source.
