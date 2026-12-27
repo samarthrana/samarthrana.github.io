@@ -71,6 +71,8 @@ await test('tabs are built with the full ARIA wiring and the JS-only controls ap
   )), ORDER.map((id) => `tabpanel tab-${id}`));
   expect('still hidden', await page.locator('.viewer__tabs[hidden], .viewer__pos[hidden], .build-toggle[hidden], .project__next[hidden], #copy-email[hidden]').count(), 0);
   expect('entering on load', await page.locator('.is-entering').count(), 0);
+  // The tab already says "2 of 5"; a live readout would announce it twice.
+  expect('position readout: tag, aria-hidden', await page.locator('.viewer__pos').evaluate((el) => [el.tagName, el.getAttribute('aria-hidden')]), ['P', 'true']);
 });
 
 await test('clicking a tab shows that project and focuses the tab', async (page, expect) => {
