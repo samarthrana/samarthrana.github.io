@@ -2,7 +2,7 @@
 
 ## What this is
 
-Samarth Rana's portfolio: one screen that shows five client projects through their real product visuals. Each project shows the decision he made, the easy path he turned down, the result, and how the work was built and checked. The site is static HTML, CSS and a little vanilla JavaScript on GitHub Pages, with no framework and no build step. Every page can be read with JavaScript turned off; scripts only add the project tabs, the build-layer toggle, the copy-email button and the background dots.
+Samarth Rana's portfolio: one screen that shows five client projects through their real product visuals. Each project shows the decision he made, the easy path he turned down, the result, and how the work was built and checked. The site is static HTML, CSS and a little vanilla JavaScript on GitHub Pages, with no framework and no build step. The hub and the reading pages can be read with JavaScript turned off; scripts only add the project tabs, the build-layer toggle, the copy-email button and the background dots.
 
 The case studies and the PRD live in sibling repos on the same origin (`/idh-prd/`, `/parivartan-dashboard-/`). They link the shared stylesheets from this repo by absolute path, so the whole family uses one design system.
 

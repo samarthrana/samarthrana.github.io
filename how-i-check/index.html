@@ -80,7 +80,7 @@
         <li><strong>166 sampled claims</strong>: it followed each claim's citation back to the cited sheet and rows.</li>
         <li>It also checked every cross-reference, scanned for placeholders, and scanned for personal data (no names, no phone numbers).</li>
       </ul>
-      <p class="callout">The first run did not pass. One sampled claim was wrong, and 28 open questions weren't tracked properly: 35 findings in all. Each went back to the agent that wrote that part, then I re-ran every check until all of them passed.</p>
+      <p class="callout">The first run did not pass. Two checks failed: one sampled claim was wrong, and 28 open questions weren't tracked properly. The checks that passed flagged six more, which made 35 findings in all. Each went back to the agent that wrote that part, then I re-ran every check until all of them passed.</p>
       <p>As a last test, one agent wrote 22 questions from the original files, and another answered them using only the knowledge base. It got 22 of 22, and the one weak spot the questions exposed was fixed.</p>
     </section>
 
@@ -98,8 +98,8 @@
 
     <section id="site" aria-labelledby="site-h">
       <h2 id="site-h">How this site is checked</h2>
-      <p>I built this portfolio with Claude Code and held it to the same rule. Before anything goes live, a set of scripted gates must pass: every link resolves and stays on my own accounts, every page is checked for accessibility, valid HTML, colour contrast and unused code, the layout is tested at every width from a small phone to a wide desktop, the pages read in full with JavaScript off, and a claim check matches every number on every page to its evidence.</p>
-      <p>The gates are in the site's source: <a href="https://github.com/samarthrana/samarthrana.github.io/blob/main/checks/README.md">what each check does</a>.</p>
+      <p>I built this portfolio with Claude Code and held it to the same rule. Before anything goes live, a set of scripted gates must pass: every link resolves and stays on my own accounts, every page is checked for accessibility, and the site's own pages for valid HTML, contrast and unused code, the layout is tested at every width from a small phone to a wide desktop, the pages read in full with JavaScript off, and a claim check matches every number on every page to its evidence.</p>
+      <p>The gates are in the site's source (the claim check's term list stays private): <a href="https://github.com/samarthrana/samarthrana.github.io/blob/main/checks/README.md">what each check does</a>.</p>
     </section>
   </article>
 </main>
