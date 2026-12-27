@@ -1,0 +1,51 @@
+/* Design tokens: the single source of colour, type, spacing, radius and easing.
+   Names and values follow the design spec §6. Every other stylesheet uses var(--…) only. */
+:root {
+  /* Forest night: hub page and header bands */
+  --night: #0A1712;
+  --night-2: #12261D;
+  --night-rule: #1E3329;
+  --on-night: #E6F0EA;
+  --on-night-2: #A9C2B5;
+  --on-night-3: #8DA698;
+  --mint: #7DD8AC;
+  --dot: #4FA47E; /* decoration only */
+
+  /* Sage ivory: cards and reading surfaces */
+  --ivory: #E5E8CE;
+  --ivory-2: #EEF0DE;
+  --ivory-3: #DDE4CC;
+  --ivory-rule: #CDD3B4;
+  --ink: #1E2A1D;
+  --ink-2: #33402F;
+  --ink-3: #55604F;
+  --sage: #789575;   /* borders and markers only, never text */
+  --forest: #3E5A3B;
+  --on-forest: #FFF; /* text on --forest buttons (spec: "white text 7.7:1") */
+  --strike: #B4483E; /* strike-through on the "easy path" only */
+
+  /* Type */
+  --font-display: "Anton", "Arial Narrow", "Helvetica Neue Condensed", impact, sans-serif;
+  --font-head: "Epilogue", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Geist", "Segoe UI", system-ui, sans-serif;
+
+  /* Spacing: multiples of 4 px */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 48px;
+  --s-10: 64px;
+
+  /* Radii */
+  --r-control: 10px;
+  --r-card: 14px;
+  --r-panel: 18px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

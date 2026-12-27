@@ -27,6 +27,8 @@ Against the live site: `BASE_URL=https://samarthrana.github.io npm run check`
 | `a11y` | any serious or critical axe-core violation, at 1366 and 390 px (reduced motion on) |
 | `html` | `html-validate:recommended` on the hub and reading pages |
 | `lint` | ESLint (`../eslint.config.js`) on `js/` and `checks/`; Stylelint (`../.stylelintrc.json`) on `css/`, with literal colours allowed only in `css/tokens.css` |
+| `contrast` | a text pair from the design spec (§6) under 4.5:1 in `css/tokens.css`, or `--sage` used as a text colour anywhere in `css/` |
+| `dead-css` | a selector in `/css/*.css` or in a hub or reading page's inline `<style>` that matches nothing in any state (each project tab, build layer open, every `<details>` open; 1366 and 390 px). Hover, focus, pseudo-elements and `[aria-…]` conditions are stripped first; reduced-motion blocks are skipped |
 
 `run.mjs` also picks up later gates (`contrast`, `dead-css`, `layout`, `reading-layout`,
 `behaviour`, `js-off`, `prototype`, `head`) as soon as their `.mjs` file exists.

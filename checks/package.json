@@ -8,6 +8,8 @@
     "check:a11y": "node a11y.mjs",
     "check:html": "node html.mjs",
     "check:lint": "node lint.mjs",
+    "check:contrast": "node contrast.mjs",
+    "check:dead-css": "node dead-css.mjs",
     "check": "node run.mjs"
   },
   "devDependencies": {

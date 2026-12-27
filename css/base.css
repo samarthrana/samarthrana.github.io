@@ -1,0 +1,181 @@
+/* Base: element defaults, surfaces, focus, buttons, the sticky bar, the guide bar and the skip link.
+   Shared by every portfolio page (linked as /css/base.css after /css/tokens.css).
+   Fonts load from one Google Fonts <link> per page (display=swap); the stacks in tokens.css fall back cleanly. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--ivory);
+
+  /* Surface-dependent values; .night swaps them */
+  --focus: var(--forest);
+  --link: var(--forest);
+  --btn-primary-bg: var(--forest);
+  --btn-primary-ink: var(--on-forest);
+  --btn-line: var(--ivory-rule);
+}
+
+.night {
+  color: var(--on-night);
+  background: var(--night);
+
+  --focus: var(--mint);
+  --link: var(--mint);
+  --btn-primary-bg: var(--mint);
+  --btn-primary-ink: var(--night);
+  --btn-line: var(--night-rule);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: .18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Buttons (also used on links) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 40px;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--btn-line);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: inherit;
+  font: 600 .9375rem/1.2 var(--font-head);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .2s var(--ease), opacity .2s var(--ease);
+}
+
+.btn:hover {
+  opacity: .88;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  border-color: var(--btn-primary-bg);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+}
+
+.btn--ghost {
+  border-color: transparent;
+}
+
+/* Sticky top bar (hub) */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--s-6);
+  border-bottom: 1px solid var(--night-rule);
+  background: var(--night);
+  color: var(--on-night);
+}
+
+/* Guide bar: author, one line on how to use the page, back link (prototype and wireframe pages) */
+.guide-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  padding: var(--s-2) var(--s-5);
+  background: var(--night);
+  color: var(--on-night-2);
+  font: 400 .875rem/1.4 var(--font-body);
+
+  --focus: var(--mint);
+}
+
+.guide-bar a {
+  color: var(--mint);
+  font-weight: 500;
+}
+
+.guide-bar p {
+  flex: 1 1 24ch;
+  margin: 0;
+}
+
+/* Skip link: hidden until focused */
+.skip-link {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--s-2);
+  z-index: 20;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--mint);
+  color: var(--night);
+  font: 600 .9375rem/1.2 var(--font-head);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
