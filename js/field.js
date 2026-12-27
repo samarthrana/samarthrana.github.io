@@ -5,9 +5,8 @@ const DOTS = 140;
 const DRIFT_MS = 5000;
 const EASE_MS = 1500;
 
-/** Drift ~140 dots in --dot on `canvas`, then ease to rest; still under reduced motion and hidden tabs. */
+/** Drift ~140 dots in --dot on `canvas`, then ease to rest; paused in hidden tabs. main.js skips it under reduced motion. */
 export function initField(canvas) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const context = canvas.getContext('2d');
   const colour = getComputedStyle(document.documentElement).getPropertyValue('--dot').trim();
   // Positions are fractions of the canvas, speeds are pixels per second.
