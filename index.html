@@ -77,9 +77,9 @@
   <section class="viewer" id="projects" aria-labelledby="viewer-title">
     <header class="viewer__head">
       <h2 class="viewer__title" id="viewer-title">Pick a project</h2>
-      <output class="viewer__pos">1 of 5</output>
+      <output class="viewer__pos" hidden>1 of 5</output>
     </header>
-    <div class="viewer__tabs" role="tablist" aria-labelledby="viewer-title"></div>
+    <div class="viewer__tabs" role="tablist" hidden aria-labelledby="viewer-title"></div>
 
     <article class="project" id="portal" data-label="Scholarship portal" data-metric="38 screens">
       <p class="project__kicker">Scholarship and mentorship portal · 4 user roles · pre-sales to a signed contract to build</p>
@@ -109,12 +109,12 @@
           <p>Two exception flags. The other three are read from the work already done.</p>
         </div>
       </div>
-      <p class="project__result"><strong>Why:</strong> three of the five could already be read from how far each application had got, so keeping them by hand meant keeping status twice. Fewer clicks, fewer wrong statuses.</p>
+      <p class="project__result"><strong>Why:</strong> three of the five could already be read from how far each application had got, so the early design kept the same status in two places. Fewer clicks, fewer wrong statuses.</p>
       <p class="project__ask">Ask me about <strong>why two flags beat five statuses</strong></p>
       <div class="project__actions">
         <a class="btn btn--primary" href="samavesh-prototype/?role=admin&amp;screen=a-home">Try the prototype</a>
-        <button class="build-toggle" type="button" aria-expanded="false" aria-controls="build-portal">How it was built</button>
-        <button class="project__next" type="button">Next: Farmer platform <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        <button class="build-toggle" type="button" hidden aria-expanded="false" aria-controls="build-portal">How it was built</button>
+        <button class="project__next" type="button" hidden>Next: Farmer platform <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
       </div>
       <section class="project__build" id="build-portal">
         <h4>How it was built and checked</h4>
@@ -156,8 +156,8 @@
       <div class="project__actions">
         <a class="btn btn--primary" href="/idh-prd/prd.html">Read the PRD</a>
         <a class="btn" href="/idh-prd/idh-case-study.html">Case study</a>
-        <button class="build-toggle" type="button" aria-expanded="false" aria-controls="build-farmer">How it was built</button>
-        <button class="project__next" type="button">Next: Health app <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        <button class="build-toggle" type="button" hidden aria-expanded="false" aria-controls="build-farmer">How it was built</button>
+        <button class="project__next" type="button" hidden>Next: Health app <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
       </div>
       <section class="project__build" id="build-farmer">
         <h4>How it was built and checked</h4>
@@ -183,7 +183,7 @@
       </ul>
       <figure class="project__visual">
         <img src="assets/products/health-flow.webp" width="680" height="1400" loading="lazy" decoding="async" alt="Health app home screen for the SNEHA programme: a beneficiary total and three category cards">
-        <figcaption>App flow preview with demo data, one of 119 screens.</figcaption>
+        <figcaption>App flow preview, demo data.</figcaption>
       </figure>
       <div class="fork">
         <div class="fork__easy">
@@ -199,8 +199,8 @@
       <p class="project__ask">Ask me about <strong>why calculate instead of letting workers choose</strong></p>
       <div class="project__actions">
         <a class="btn btn--primary" href="/health-app-flows/">App flow previews</a>
-        <button class="build-toggle" type="button" aria-expanded="false" aria-controls="build-health">How it was built</button>
-        <button class="project__next" type="button">Next: AI workflow <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        <button class="build-toggle" type="button" hidden aria-expanded="false" aria-controls="build-health">How it was built</button>
+        <button class="project__next" type="button" hidden>Next: AI workflow <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
       </div>
       <section class="project__build" id="build-health">
         <h4>How it was built and checked</h4>
@@ -225,7 +225,7 @@
       <figure class="project__visual">
         <ol class="pipeline">
           <li>16 specs</li>
-          <li>8 agents write the knowledge base</li>
+          <li>Specialist agents write the knowledge base</li>
           <li><strong>A separate verifier checks it</strong></li>
           <li>The team relies on it</li>
         </ol>
@@ -238,7 +238,7 @@
             <tr><td>Identifier fidelity</td><td>26,523 spans</td><td>Pass</td></tr>
           </tbody>
           <tfoot>
-            <tr><td colspan="3">First pass: 35 findings sent back to the agents that wrote them. All gates re-run: pass.</td></tr>
+            <tr><td colspan="3">First pass: two other gates failed, and 35 findings went back to the agents that wrote them. Every gate re-run: pass.</td></tr>
           </tfoot>
         </table>
         <figcaption>From the verifier's report: do the counts match the source files, and is every code and identifier copied exactly? Counts only, no programme data.</figcaption>
@@ -257,15 +257,14 @@
       <p class="project__ask">Ask me about <strong>why the checker must never be the author</strong></p>
       <div class="project__actions">
         <a class="btn btn--primary" href="/how-i-check/">How I check AI-built work</a>
-        <button class="build-toggle" type="button" aria-expanded="false" aria-controls="build-ai">How it was built</button>
-        <button class="project__next" type="button">Next: CSR dashboard <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        <button class="build-toggle" type="button" hidden aria-expanded="false" aria-controls="build-ai">How it was built</button>
+        <button class="project__next" type="button" hidden>Next: CSR dashboard <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
       </div>
       <section class="project__build" id="build-ai">
         <h4>How it was built and checked</h4>
         <ul>
           <li>16 form and bulk-upload specs turned into one knowledge base</li>
-          <li>8 specialist subagents wrote it</li>
-          <li>A separate verifier, which wrote none of it, checked every file against the source files</li>
+          <li>An 8-agent Claude Code workflow: specialist agents wrote it, and a separate verifier, which wrote none of it, checked every file against the source files</li>
           <li>The first pass failed two gates; the findings went back to the agents that wrote them, then every gate was re-run and passed</li>
           <li>27,800+ automated checks ran before anyone relied on it</li>
         </ul>
@@ -274,7 +273,7 @@
 
     <article class="project" id="csr" data-label="CSR dashboard" data-metric="7 faults caught">
       <p class="project__kicker">Impact dashboard · corporate CSR programme</p>
-      <h3 class="project__title">Rebuilt the dashboard around partners' questions, then built a daily audit of its numbers</h3>
+      <h3 class="project__title">Redesigned the dashboard around partners' questions, then built an audit of the live numbers</h3>
       <ul class="project__tags" hidden>
         <li>Partner feedback</li>
         <li>Data mapping</li>
@@ -293,23 +292,23 @@
         </div>
         <div class="fork__chosen">
           <h4>What I chose</h4>
-          <p>A daily audit that tests itself before it reports, with a second, independent checker that has to agree.</p>
+          <p>An automated audit of the live numbers that tests itself before it reports, with a second, independent checker that has to agree.</p>
         </div>
       </div>
       <p class="project__result"><strong>Result:</strong> about 2,500 checks a run, and 7 faults caught and fixed.</p>
-      <p class="project__ask">Ask me about <strong>what the daily audit checks</strong></p>
+      <p class="project__ask">Ask me about <strong>what the audit checks</strong></p>
       <div class="project__actions">
         <a class="btn btn--primary" href="/parivartan-dashboard-/hdfc-case-study.html">Case study</a>
         <a class="btn" href="/parivartan-dashboard-/">Wireframe</a>
-        <button class="build-toggle" type="button" aria-expanded="false" aria-controls="build-csr">How it was built</button>
-        <button class="project__next" type="button">Next: Scholarship portal <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        <button class="build-toggle" type="button" hidden aria-expanded="false" aria-controls="build-csr">How it was built</button>
+        <button class="project__next" type="button" hidden>Next: Scholarship portal <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
       </div>
       <section class="project__build" id="build-csr">
         <h4>How it was built and checked</h4>
         <ul>
           <li>The new views came from what partner organisations raised at the client's national programme dissemination</li>
           <li>My data-mapping spec made project-level scores computable for the first time, and the client accepted the wireframe</li>
-          <li>Every day the audit runs about 2,500 checks on the live dashboard's numbers</li>
+          <li>Each run makes about 2,500 checks on the live dashboard's numbers</li>
           <li>It checks itself first: every run, it must catch 25 planted faults before any report goes out</li>
           <li>An independent second checker has to agree with every verdict</li>
           <li>It has caught 7 faults, each one fixed</li>

@@ -1,6 +1,7 @@
 // With JavaScript off the hub must still be the whole portfolio: all five projects visible
 // in order, each build layer open, every proof and contact link present. Content with the
-// `hidden` attribute (the skill tags until they are signed off) is exempt.
+// `hidden` attribute (the skill tags until they are signed off) is exempt, and the controls
+// that only work with JS (tabs, position, build toggles, Next) must stay hidden.
 import { withPage } from './lib/browser.mjs';
 import { BASE } from './pages.mjs';
 
@@ -18,6 +19,7 @@ const LINKS = [
   '/parivartan-dashboard-/',
   'https://github.com/samarthrana/samarthrana.github.io',
 ];
+const JS_ONLY = '.viewer__tabs, .viewer__pos, .build-toggle, .project__next';
 
 const { result: problems } = await withPage(async (page) => {
   const response = await page.goto(`${BASE}/`, { waitUntil: 'load' });
@@ -47,6 +49,9 @@ const { result: problems } = await withPage(async (page) => {
     const link = page.locator(`a[href="${href}"]`);
     if (!(await link.count())) found.push(`no link to ${href}`);
     else if (!(await link.filter({ visible: true }).count())) found.push(`link to ${href} is not visible`);
+  }
+  for (const control of await page.locator(JS_ONLY).filter({ visible: true }).all()) {
+    found.push(`.${await control.getAttribute('class')} is visible but needs JavaScript`);
   }
   return found;
 }, { javaScriptEnabled: false, width: 1366 });
