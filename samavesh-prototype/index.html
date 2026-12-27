@@ -657,7 +657,7 @@ img{max-width:100%}
 /* form nav */
 .fnav{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:20px;border-top:1px solid var(--line)}
 
-/* ---------- DocType form (Frappe single-page pattern; horizontal anchor tabs above body) ---------- */
+/* ---------- Single-page record form (horizontal anchor tabs above the body) ---------- */
 .dt-form{display:block;max-width:1100px}
 .dt-form.simple{max-width:780px}
 .dt-anchors{
@@ -2315,7 +2315,7 @@ img{max-width:100%}
             <div class="fg"><label>Geography</label><input value="Pune, Maharashtra" /></div>
             <div class="fg"><label>Languages</label><input value="Marathi, Hindi, English" /></div>
             <div class="fg"><label>Mode</label><select><option>Volunteer</option><option selected>Facilitator</option></select></div>
-            <div class="fg"><label>Monthly hour commitment</label><input type="number" value="8" /><span class="hint">Hard cap — bookings beyond this are blocked (FR-MENT-012).</span></div>
+            <div class="fg"><label>Monthly hour commitment</label><input type="number" value="8" /><span class="hint">Hard cap — bookings beyond this are blocked.</span></div>
           </div>
         </div>
 </section>
@@ -6732,7 +6732,7 @@ function editScholarship(i){
 }
 
 // Generic lb-tools helpers (the Filter / Sort / refresh icon-buttons that appear in list-view toolbars).
-function listFilter(){ alert('Filter — advanced multi-column filter (Frappe-style). In this demo, use the chip strip below to filter by status.'); }
+function listFilter(){ alert('Filter — advanced multi-column filter. In this demo, use the chip strip below to filter by status.'); }
 function listSort(){ alert('Sort — choose a column and direction. In this demo, the table sorts by Created date descending.'); }
 function listRefresh(btn){
   const ic = btn.querySelector('svg');
@@ -6871,7 +6871,7 @@ function pickBranch(el,which){
   if(document['_schForm_spy']) document['_schForm_spy']();
 }
 
-// ===== Scholarship Data Entry form (Frappe DocType pattern) =====
+// ===== Scholarship Data Entry form (single-page form, anchor tabs) =====
 // Student lookup : the Fellow enters the student's email and the profile fields fill from
 // the onboarding record. Only the demo student Aarti has a full record.
 function schStudentRecords(){ var r={}; r[MY_ONBOARDING.fields.onbEmail]=MY_ONBOARDING.fields; return r; }
@@ -7042,7 +7042,7 @@ function onState(sel){
   else{mh.style.display='none';if(other)other.style.display='';}
 }
 
-// ===== Onboarding form (Frappe DocType pattern) =====
+// ===== Onboarding form (single-page form, anchor tabs) =====
 // Gender list shared by the forms.
 const GENDER_MASTER = [
   {code:'M',   en:'Male'},

@@ -18,8 +18,8 @@ const INTERNAL = [
   /\bRBAC\b|\bBRD\b|\bMoM\b|\bOI-\d|\bmForm\b/,
   /\b(Point|Task|ID|Module) \d/,
   /user decision|watch-item|redacted/i,
-  // Requirement IDs: BR-01, BR-MENT-07, ONB-08. Camp IDs such as SIR-02/09/26 are demo data.
-  /\bBR-\d/,
+  // Requirement IDs: BR-01, FR-MENT-012, ONB-08. Camp IDs such as SIR-02/09/26 are demo data.
+  /\b(?:BR|FR|OI)(?:-[A-Z]+)*-?\d+\b/,
   /\b(?:BR(?:-[A-Z]+)?|OI|FR|[A-Z]{3,4})-\d{2}\b(?![/-])/,
   // Build notes. The page is a demo, so it has no need for "production" or "wireframe" at all,
   // which also catches "Production: POST to …" and "production renders …".
