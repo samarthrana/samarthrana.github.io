@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I check AI-built work · Samarth Rana</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="How Samarth Rana checks work that AI agents build: a separate verifier that wrote none of it, 27,800+ checks on one knowledge base, and a daily audit that tests itself.">
+<meta name="description" content="How Samarth Rana checks work that AI agents build: a separate verifier that wrote none of it, 27,800+ checks on one knowledge base, and an audit that tests itself before it reports.">
 <meta property="og:title" content="How I check AI-built work">
-<meta property="og:description" content="A separate verifier that wrote none of it, 27,800+ checks on one knowledge base, and a daily audit that tests itself before it reports.">
+<meta property="og:description" content="A separate verifier that wrote none of it, 27,800+ checks on one knowledge base, and an audit that tests itself before it reports.">
 <meta property="og:image" content="https://samarthrana.github.io/assets/og/how-i-check.png">
-<meta property="og:image:alt" content="How I check AI-built work: a separate verifier, 27,800+ checks, a daily audit with 25 planted faults">
+<meta property="og:image:alt" content="How I check AI-built work: a separate verifier, 27,800+ checks, an audit with 25 planted faults">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
       <dl class="glance">
         <div><dt>27,800+</dt><dd>checks on one AI-built knowledge base</dd></div>
         <div><dt>8 agents</dt><dd>one of them a verifier that wrote none of it</dd></div>
-        <div><dt>25</dt><dd>planted faults the daily audit must catch first</dd></div>
+        <div><dt>25</dt><dd>planted faults the audit must catch before it reports</dd></div>
         <div><dt>7 faults</dt><dd>caught and fixed on a live dashboard</dd></div>
       </dl>
     </div>
@@ -44,7 +44,7 @@
       <li><a href="#built">What I built</a></li>
       <li><a href="#decision">The decision</a></li>
       <li><a href="#checked">What the verifier checked</a></li>
-      <li><a href="#audit">The daily audit</a></li>
+      <li><a href="#audit">The dashboard audit</a></li>
       <li><a href="#site">How this site is checked</a></li>
     </ol>
   </nav>
@@ -85,11 +85,11 @@
     </section>
 
     <section id="audit" aria-labelledby="audit-h">
-      <h2 id="audit-h">The daily audit</h2>
-      <p>On a CSR programme's impact dashboard, the client asked whether anyone was checking the data behind it. I built an audit that runs every day: it compares what the dashboard shows with the field data it comes from, about 2,500 checks in about 11 minutes.</p>
-      <p>Before it reports anything, the audit tests itself:</p>
+      <h2 id="audit-h">The dashboard audit</h2>
+      <p>On a CSR programme's impact dashboard, the client asked whether anyone was checking the data behind it. I built an audit that compares what the dashboard shows with the field data it comes from: about 2,500 checks a run, in about 11 minutes.</p>
+      <p>Before it reports anything, each run tests itself:</p>
       <ul>
-        <li><strong>25 planted faults</strong>: each check runs on a copy of the day's data with one fault of its type planted. It must catch its fault, and no other check may change. If any check misses, the run stops.</li>
+        <li><strong>25 planted faults</strong>: each check runs on a copy of that run's data with one fault of its type planted. It must catch its fault, and no other check may change. If any check misses, the run stops.</li>
         <li><strong>A second checker</strong>, written separately, has to agree with every verdict.</li>
         <li>Client reports go out only from a run that passed. When a run didn't, the report was held.</li>
       </ul>
