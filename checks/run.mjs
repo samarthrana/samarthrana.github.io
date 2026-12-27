@@ -1,6 +1,5 @@
-// `npm run check`: every gate that exists yet, in order. All run; any failure fails the whole.
+// `npm run check`: every gate, in order. All run; any failure (a missing gate file too) fails the whole.
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { BASE } from './pages.mjs';
 
@@ -15,7 +14,6 @@ try {
 
 const failed = GATES.filter((gate) => {
   const file = fileURLToPath(new URL(`${gate}.mjs`, import.meta.url));
-  if (!existsSync(file)) return false;
   console.log(`\n== ${gate}`);
   return spawnSync(process.execPath, [file], { stdio: 'inherit' }).status !== 0;
 });

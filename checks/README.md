@@ -36,9 +36,6 @@ Against the live site: `BASE_URL=https://samarthrana.github.io npm run check`
 | `prototype` | in `samavesh-prototype/`: an internal team note, requirement ID, build note (`production`, `wireframe`, `/api/method`) or `wa.me` address anywhere in the source, an emoji (source or CSS generated content), a WhatsApp link, a missing or covered guide bar, sideways scroll, the `?role=admin&screen=a-home` deep link or any workflow screen link landing on the sign-in card or another screen, a block stuck invisible under reduced motion, the app's bottom nav on the sign-in page, a console error. Client organisation names are checked by the private claim check, not here |
 | `head` | a page without the doctype, `lang="en"`, `noindex, nofollow`, description, `og:title`, `og:description`, `og:image:alt` or favicon, or whose `og:image` is not an absolute `samarthrana.github.io` URL, does not load, or is not a 1200×627 PNG |
 
-`run.mjs` also picks up later gates (`contrast`, `dead-css`, `layout`, `reading-layout`,
-`behaviour`, `js-off`, `prototype`, `head`) as soon as their `.mjs` file exists.
-
 `pages.mjs` lists the pages and their kind. `artifact` pages (the prototype, the wireframe,
 the app flows) are exempt from `html` and `lint`, but not from `links` or `a11y`.
 `lib/browser.mjs` is the shared Playwright wrapper: `withPage(fn, options)` resolves to
