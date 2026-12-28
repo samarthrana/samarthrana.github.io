@@ -1,8 +1,9 @@
 /* Hub: the one-screen portfolio page. Sticky bar, intro and "How I work" on the left, the project card
    (sage ivory, one project at a time) on the right; the card moves under the intro below 1181 px.
    Linked after /css/tokens.css and /css/base.css. Tokens only, no literal colours.
-   The one-screen rule: at 1280×800 and up, a project's actions sit inside the first screen with the build
-   layer closed. --visual-h sizes every product visual from the screen height to make that hold. */
+   Laptops: wide product visuals show their whole picture, and on a screen too short for the whole card the
+   actions row stays pinned to the bottom of the screen, so the proof links are always one click away.
+   --visual-h is the height of the phone screen's frame. */
 
 body {
   --gutter: var(--s-8);
@@ -353,7 +354,7 @@ body {
   white-space: nowrap;
 }
 
-/* Product visual: sized from the screen height (--visual-h), on an ivory-2 backdrop */
+/* Product visual: the whole picture at the card's width, on an ivory-2 backdrop */
 .project__visual {
   margin: 0;
   border: 1px solid var(--ivory-rule);
@@ -364,15 +365,8 @@ body {
 .project__visual > img,
 .project__visual > video {
   width: 100%;
-  max-height: var(--visual-h);
+  height: auto;
   border-radius: calc(var(--r-card) - 1px) calc(var(--r-card) - 1px) 0 0;
-  object-fit: cover;
-  object-position: top;
-}
-
-/* Sized before its metadata loads, so nothing moves */
-.project__visual > video {
-  aspect-ratio: 960 / 600;
 }
 
 /* The tall phone screen rises from the bottom of its frame, cropped */
@@ -381,6 +375,8 @@ body {
   height: calc(var(--visual-h) - var(--s-4));
   margin: var(--s-4) auto 0;
   border-radius: var(--r-control) var(--r-control) 0 0;
+  object-fit: cover;
+  object-position: top;
 }
 
 .project__visual figcaption {
@@ -533,6 +529,21 @@ body {
   gap: var(--s-2);
 }
 
+/* Laptops and tablets: when the card is taller than the screen, the row stays pinned to the bottom of the screen
+   (inside its own project only, so it never covers the next one). Phones scroll normally: a pinned row of two
+   lines would take too much of a small screen. */
+@media (width >= 700px) {
+  .project__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-inline: calc(-1 * var(--s-5));
+    padding: var(--s-2) var(--s-5);
+    border-top: 1px solid var(--ivory-rule);
+    background: var(--ivory);
+  }
+}
+
 .build-toggle,
 .project__next {
   display: inline-flex;
@@ -662,13 +673,6 @@ body {
 
 .site-foot a {
   color: var(--on-night);
-}
-
-/* Desktop: visuals take the height the first screen has left */
-@media (width >= 1181px) {
-  body {
-    --visual-h: clamp(150px, 100dvh - 610px, 440px);
-  }
 }
 
 /* Common laptop widths: the card keeps its 820 px (the tabs need about 810), so the intro gets the room */

@@ -7,8 +7,10 @@
 // wider than its column, a project control or tag wrapping or outside the card, the header name or role
 // truncated or wrapped, header items outside the bar, overlapping or on two rows, a jump (#projects, #<project>)
 // landing under the sticky bar or, where the page could scroll further, more than 48 px below it, a console error.
-// Height test (the one-screen rule): at 1280×800, 1440×900 and 1920×1080, for every project with the build
-// layer closed, the bottom of .project__actions is inside the first screen.
+// Laptop test: at the page area real laptops leave after the browser bars and taskbar (SCREENS), for every project
+// with the build layer closed: the actions row is inside the first screen (pinned to its bottom when the card is
+// taller), every wide visual shows at least 95% of its picture, the phone screen at least 60%, and at least
+// 150 px of the visual is seen above the actions row without scrolling.
 // `node layout.mjs [--block-fonts] [width ...]`: --block-fonts loads the page without its web fonts.
 import { withPage } from './lib/browser.mjs';
 import { BASE } from './pages.mjs';
@@ -18,11 +20,23 @@ import { SIZES } from './reading-layout.mjs';
 // at its thinnest (281–300 px).
 const HUB_SIZES = [...SIZES, { width: 1181, height: 900 }, { width: 1200, height: 900 }];
 
+// Page area (innerWidth × innerHeight), not screen size: a screen loses about 135 px to the taskbar and the browser's
+// tab strip and address bar. 1280×580 is a 1920×1080 screen at 150% scaling (Samarth's laptop), 1366×630 a
+// 1366×768 laptop, 1280×665 a 1280×800 one, 1536×730 a 1920×1080 screen at 125%, 1440×790 a 1440×900 Mac,
+// 1920×945 a 1920×1080 screen at 100%; 1440×900 and 1920×1080 are those screens in full-screen mode.
 export const SCREENS = [
-  { width: 1280, height: 800 },
+  { width: 1280, height: 580 },
+  { width: 1366, height: 630 },
+  { width: 1280, height: 665 },
+  { width: 1536, height: 730 },
+  { width: 1440, height: 790 },
+  { width: 1920, height: 945 },
   { width: 1440, height: 900 },
   { width: 1920, height: 1080 },
 ];
+
+export const MIN_SHOWN = { wide: 0.95, phone: 0.6 };
+export const MIN_SEEN_PX = 150;
 
 /** Runs in the page: problems with the hub as it is drawn right now (empty = clean). */
 export function hubProblems() {
@@ -218,7 +232,8 @@ export async function jumpProblems(page) {
   return problems;
 }
 
-/** The one-screen rule: per project (build closed), where .project__actions ends against the viewport height. */
+/** The laptop test: per project (build closed), where the actions row sits, how much of each visual's picture its
+    box shows, and how much of the visual is seen above the actions row at the top of the page. */
 export async function heightMeasures(page, { tags = false } = {}) {
   await page.evaluate((show) => document.querySelectorAll('.project__tags').forEach((list) => { list.hidden = !show; }), tags);
   const measures = [];
@@ -228,12 +243,25 @@ export async function heightMeasures(page, { tags = false } = {}) {
     measures.push(await page.evaluate(() => {
       scrollTo(0, 0);
       const project = document.querySelector('.project:not([hidden])');
-      // The rule must be met by sizing, never by hiding: the visual and the fork have to be on screen.
+      // Nothing may be met by hiding: the visual and the fork have to be drawn.
       const shown = (el) => (el?.checkVisibility() ? Math.round(el.getBoundingClientRect().height) : 0);
+      const actions = project.querySelector('.project__actions').getBoundingClientRect();
+      const figure = project.querySelector('.project__visual').getBoundingClientRect();
+      // Share of the picture the box shows: box height over the height the picture would need at the box's width
+      // (from the width and height attributes, so a lazy image that has not loaded still counts).
+      const media = [...project.querySelectorAll('.project__visual > img, .project__visual > video')].map((el) => {
+        const box = el.getBoundingClientRect();
+        const [w, h] = ['width', 'height'].map((name) => Number(el.getAttribute(name)));
+        const need = box.width * h / w;
+        return { kind: h > w ? 'phone' : 'wide', share: need ? box.height / need : 0 };
+      });
       return {
         id: project.id,
-        bottom: Math.ceil(project.querySelector('.project__actions').getBoundingClientRect().bottom),
+        top: Math.floor(actions.top),
+        bottom: Math.ceil(actions.bottom),
         height: innerHeight,
+        seen: Math.round(Math.min(actions.top, figure.bottom) - figure.top),
+        media,
         visual: shown(project.querySelector('.project__visual')),
         fork: shown(project.querySelector('.fork')),
       };
@@ -283,10 +311,19 @@ async function main() {
         await open(page);
         return heightMeasures(page, { tags });
       }, { ...size, reducedMotion: true, blockFonts });
-      const line = result.map(({ id, bottom }) => `${id} ${bottom}`).join(' · ');
-      const over = result.filter(({ bottom, height }) => bottom > height).map(({ id, bottom, height }) => `one screen: ${id} actions end at ${bottom} px, below the ${height} px screen${tags ? ' (tags shown)' : ''}`);
-      over.push(...result.filter(({ visual, fork }) => !visual || !fork).map(({ id }) => `one screen: ${id} has its visual or fork hidden`));
-      report(`height @ ${size.width}×${size.height}${tags ? ', tags shown' : ''}: ${line}`, [...over, ...consoleProblems(errors)]);
+      const pct = (share) => `${Math.round(share * 100)}%`;
+      const line = result.map(({ id, seen, media }) => `${id} seen ${seen}px${media.map(({ share }) => ` shows ${pct(share)}`).join('')}`).join(' · ');
+      const problems = [];
+      const when = tags ? ' (tags shown)' : '';
+      for (const { id, top, bottom, height, seen, media, visual, fork } of result) {
+        if (bottom > height || top < 0) problems.push(`laptop: ${id} actions at ${top}–${bottom} px, outside the ${height} px screen${when}`);
+        if (!visual || !fork) problems.push(`laptop: ${id} has its visual or fork hidden`);
+        if (seen < MIN_SEEN_PX) problems.push(`laptop: only ${seen} px of ${id}'s visual is seen above the actions, under ${MIN_SEEN_PX} px${when}`);
+        for (const { kind, share } of media) {
+          if (share < MIN_SHOWN[kind]) problems.push(`laptop: ${id}'s ${kind} visual shows ${pct(share)} of its picture, under ${pct(MIN_SHOWN[kind])}${when}`);
+        }
+      }
+      report(`laptop @ ${size.width}×${size.height}${tags ? ', tags shown' : ''}: ${line}`, [...problems, ...consoleProblems(errors)]);
     }
   }
 

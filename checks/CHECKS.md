@@ -14,7 +14,7 @@ Dated results of every gate, run against the local origin (`node serve.mjs`, htt
 | lint | all pass (eslint, stylelint) |
 | contrast | all pass |
 | dead-css | no unused selectors (168 checked) |
-| layout | all pass: 19 widths from 1920 to 320 plus 1181 and 1200, tablet portrait and landscape, every project with the build layer closed and open, skill tags hidden and shown, copy-email states, jump targets; one-screen rule at 1280×800, 1440×900 and 1920×1080 |
+| layout | all pass: 19 widths from 1920 to 320 plus 1181 and 1200, tablet portrait and landscape, every project with the build layer closed and open, skill tags hidden and shown, copy-email states, jump targets; laptop test at 8 real page areas from 1280×580 to 1920×1080 (actions row on the first screen, wide visuals show ≥95% of the picture, the phone ≥60%, ≥150 px of the visual seen above the actions): wide 100%, phone 65%, least seen 196 px (1280×580, tags shown) |
 | layout, web fonts blocked (`--block-fonts 1366 768 390`) | all pass |
 | reading-layout | all pass |
 | behaviour | all 52 pass (includes first-paint layout shift with `main.js` held 400 ms: CLS 0.003 at 1350×940 and 1440×900, 0.005 at 412×823 on `/#farmer`) |
@@ -46,7 +46,7 @@ Static mode is not used for the verdict: it reads only the HTML file, so it repo
 
 | Rule | Pages | Decision |
 |---|---|---|
-| FAIL 58: more than about 80 words on one screen | all five | Waived. The case studies, PRD and How I check are long-form reading pages by design. On the hub, the 261 words are the intro, the facts and the selected project's first layer, which the one-screen rule asks for. |
+| FAIL 58: more than about 80 words on one screen | all five | Waived. The case studies, PRD and How I check are long-form reading pages by design. On the hub, the 261 words are the intro, the facts and the selected project's first layer. |
 | REFLEX 39b: controls 40 px, not 44 to 52 | hub | Waived. One height for every control; the Unslop audit judged 40 px right for this layout. Hit targets meet WCAG 2.5.8. |
 | REFLEX 44c: hero ends at 436 to 526 px of 900 | all | Waived. On the hub that measure is the facts block only; the left column runs to about 704 px beside a card ending near 846. On reading pages the head is short on purpose so the article starts on the first screen. |
 | REFLEX 59: 41 to 48 px between sections | all | Waived. On the spacing scale; reading pages keep sections close so the argument reads as one piece. |
