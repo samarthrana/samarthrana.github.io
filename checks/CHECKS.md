@@ -38,6 +38,8 @@ Fallback probe (not a gate): with `viewer.js` failing to parse, `main.js` return
 
 SEO fails only `is-crawlable`, which is intended: every page is `noindex, nofollow`.
 
+Re-run 28 Dec 2026 after the visuals fix (whole pictures, pinned actions row, tags shown) and the IDH footer change: every score and CLS value identical to the table.
+
 Before the final fix wave the hub scored 78 on desktop performance (CLS 0.56: the project card moved when the script collapsed the stacked no-JavaScript layout) and How I check scored 98 on accessibility (no `<main>`). Both are fixed above.
 
 ### Hallmark sloplint 2.0.0 (`--render`, 1440 px)
