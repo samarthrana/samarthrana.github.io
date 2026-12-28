@@ -14,7 +14,7 @@ Dated results of every gate, run against the local origin (`node serve.mjs`, htt
 | lint | all pass (eslint, stylelint) |
 | contrast | all pass |
 | dead-css | no unused selectors (168 checked) |
-| layout | all pass: 19 widths from 1920 to 320 plus 1181 and 1200, tablet portrait and landscape, every project with the build layer closed and open, skill tags hidden and shown, copy-email states, jump targets; laptop test at 8 real page areas from 1280×580 to 1920×1080 (actions row on the first screen, wide visuals show ≥95% of the picture, the phone ≥60%, ≥150 px of the visual seen above the actions): wide 100%, phone 65%, least seen 196 px (1280×580, tags shown) |
+| layout | all pass: 19 widths from 1920 to 320 plus 1181 and 1200, tablet portrait and landscape, every project with the build layer closed and open, skill tags shown (as shipped, signed off 28 Dec) and hidden, copy-email states, jump targets; laptop test at 8 real page areas from 1280×580 to 1920×1080 (actions row on the first screen, wide visuals show ≥95% of the picture, the phone ≥60%, ≥150 px of the visual seen above the actions): wide 100%, phone 65%, least seen 196 px (1280×580, tags shown) |
 | layout, web fonts blocked (`--block-fonts 1366 768 390`) | all pass |
 | reading-layout | all pass |
 | behaviour | all 52 pass (includes first-paint layout shift with `main.js` held 400 ms: CLS 0.003 at 1350×940 and 1440×900, 0.005 at 412×823 on `/#farmer`) |

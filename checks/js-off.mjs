@@ -1,6 +1,6 @@
 // With JavaScript off the hub must still be the whole portfolio: all five projects visible
 // in order, each build layer open, every proof and contact link present. Content with the
-// `hidden` attribute (the skill tags until they are signed off) is exempt, and the controls
+// `hidden` attribute is exempt, and the controls
 // that only work with JS (tabs, position, build toggles, Next, Copy email) must stay hidden.
 import { withPage } from './lib/browser.mjs';
 import { BASE, ORDER } from './pages.mjs';

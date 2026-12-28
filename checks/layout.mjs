@@ -1,6 +1,6 @@
 // Layout gate for the hub, at every width the reading pages are held to (plus tablet portrait and landscape).
 // Every project is shown by clicking its real tab, with the build layer closed and open (the real toggle),
-// with the skill tags as shipped (hidden) and unhidden (to prove they would fit), then with the
+// with the skill tags hidden and as shipped (shown), then with the
 // clipboard refused (the email address replaces the Copy email button). Reduced motion is on.
 // Fails on: sideways page scroll, an element whose content spills its box, tab text past its padding or
 // wrapping, a tab outside the card (desktop, where the strip does not scroll), a headline line wrapping or
@@ -195,7 +195,7 @@ export async function layoutProblems(page) {
       }
     }
   }
-  await page.evaluate(() => document.querySelectorAll('.project__tags').forEach((list) => { list.hidden = true; }));
+  await page.evaluate(() => document.querySelectorAll('.project__tags').forEach((list) => { list.hidden = false; }));
   // Copied: the button shows its success state for 1.8 s.
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.click('#copy-email');
